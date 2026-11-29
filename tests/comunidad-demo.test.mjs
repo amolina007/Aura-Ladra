@@ -7,3 +7,30 @@ const rows=JSON.parse(await readFile(new URL('../data/comunidad-demo.json',impor
 function setup(host){const dom=new JSDOM('<div data-animal-group="descubrir"></div>',{url:`https://${host}/ladra/`,runScripts:'outside-only'});dom.window.fetch=async()=>({ok:true,json:async()=>rows});dom.window.HTMLDialogElement.prototype.showModal=function(){this.open=true;};dom.window.HTMLDialogElement.prototype.close=function(){this.open=false;};dom.window.eval(code);return dom;}
 test('24 perfiles, fotos y ofertas sin crear cuentas o contactos reales',async()=>{const d=setup('dev.convergenciaaura.cl');await d.window.ladraDemo.ready;assert.equal(d.window.document.querySelectorAll('[data-demo-profile]').length,24);assert.equal(d.window.ladraDemo.servicios.length+d.window.ladraDemo.productos.length,24);for(const r of rows){assert.match(r.foto,/^assets\/demo\/perfil-\d{2}\.webp$/);assert.ok(r.precio>0);}d.window.ladraDemo.abrir(rows[0].id);assert.equal(d.window.document.querySelectorAll('.demo-badge').length,1);assert.equal(d.window.document.querySelectorAll('form').length,0);assert.equal(d.window.document.querySelectorAll('a[href^="tel:"]').length,0);d.window.close();});
 test('producción no carga ni muestra perfiles ficticios',async()=>{const d=setup('convergenciaaura.cl');await d.window.ladraDemo.ready;assert.equal(d.window.ladraDemo.personas.length,0);assert.equal(d.window.document.querySelectorAll('[data-demo-profile]').length,0);d.window.close();});
+const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+const feedCode=(await readFile(new URL('../js/feed.js',import.meta.url),'utf8')).replace("import('./feed-interacciones-ui.mjs')",'Promise.resolve({})');
+const redCode=await readFile(new URL('../js/descubrir.js',import.meta.url),'utf8');
+async function app(saved=null){
+ const d=new JSDOM(html,{url:'https://dev.convergenciaaura.cl/ladra/#red',runScripts:'outside-only'});const w=d.window;
+ w.fetch=async()=>({ok:true,json:async()=>rows});w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};w.HTMLDialogElement.prototype.close=function(){this.open=false;};
+ if(saved)for(const [k,v] of Object.entries(saved))w.localStorage.setItem(k,v);
+ w.eval(feedCode);w.eval(redCode);w.eval(code);await w.ladraDemo.ready;return d;
+}
+test('feed integra 24 publicaciones con fotos, sin controles de autor ni llamadas remotas',async()=>{
+ const d=await app();const w=d.window;const posts=w.document.querySelectorAll('[data-post-id^="demo-post-"]');assert.equal(posts.length,24);assert.equal(w.auraLadraFeed.posts().filter(p=>p.demo).length,24);
+ for(const post of posts){assert.equal(post.querySelectorAll('.fd-medio img').length,1);assert.ok(post.querySelector('.fd-texto').textContent.length>30);assert.equal(post.querySelectorAll('.fd-local,[data-feed-editar],[data-feed-eliminar]').length,0);assert.equal(post.querySelectorAll('[data-demo-follow]').length,1);}
+ assert.equal(w.document.querySelector('[data-feed-lista]').textContent.includes('Guardada solo'),false);w.close();
+});
+test('seguir, recargar y dejar de seguir actualiza Mi red, feed y perfil',async()=>{
+ let d=await app();let w=d.window;w.document.querySelector('.demo-community [data-demo-follow="demo-01"]').click();
+ assert.equal(w.ladraDemo.seguidos().length,1);assert.equal(w.document.querySelector('[data-animal-group="seguidos"]').hidden,false);
+ assert.equal(w.document.querySelectorAll('[data-animal-grid="seguidos"] [data-demo-profile="demo-01"]').length,1);
+ assert.equal(w.document.querySelector('[data-post-id="demo-post-demo-01"] [data-demo-follow]').getAttribute('aria-pressed'),'true');
+ const saved=Object.fromEntries(Object.keys(w.localStorage).map(k=>[k,w.localStorage.getItem(k)]));w.close();d=await app(saved);w=d.window;
+ assert.equal(w.ladraDemo.seguidos().length,1);w.ladraDemo.abrir('demo-01');assert.equal(w.document.querySelector('.demo-profile [data-demo-follow]').textContent,'Siguiendo');assert.equal(w.document.querySelectorAll('.demo-badge').length,1);
+ w.document.querySelector('.demo-profile [data-demo-follow]').click();assert.equal(w.ladraDemo.seguidos().length,0);assert.equal(w.document.querySelectorAll('[data-animal-grid="seguidos"] [data-demo-profile]').length,0);w.close();
+});
+test('seguimientos demo quedan separados por cuenta y no duplican mascotas',async()=>{
+ const d=await app();const w=d.window;let user='cuenta-a';w.auraLadraRed={sesion:()=>({user:{id:user}})};w.ladraDemo.seguir('demo-02');assert.equal(w.ladraDemo.seguidos().length,1);
+ user='cuenta-b';assert.equal(w.ladraDemo.seguidos().length,0);user='cuenta-a';assert.equal(w.ladraDemo.seguidos().length,1);w.ladraDemo.seguir('demo-02');assert.equal(w.ladraDemo.seguidos().length,0);assert.equal(w.ladraDemo.seguir('inexistente'),false);w.close();
+});

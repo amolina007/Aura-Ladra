@@ -71,7 +71,7 @@
 
   const vigentes = () => {
     const limite = Date.now() - HORAS_HISTORIA * 3600000;
-    return [...compartidos, ...remotos, ...estado.posts.filter(p => sesion && mias.some(m => m.id === p.mascota?.id) && !remotos.some(r => r.id === p.id))].filter((p) => !estado.extra.denuncias.includes(p.id) && (p.tipo !== 'historia' || new Date(p.creado).getTime() > limite));
+    return [...(window.ladraDemo?.publicaciones || []), ...compartidos, ...remotos, ...estado.posts.filter(p => sesion && mias.some(m => m.id === p.mascota?.id) && !remotos.some(r => r.id === p.id))].filter((p) => !estado.extra.denuncias.includes(p.id) && (p.tipo !== 'historia' || new Date(p.creado).getTime() > limite));
   };
   const destinoComentarios = p => p.compartido
     ? { medioId: String(p.id).replace(/^medio-/, '') }
@@ -270,9 +270,11 @@
     const art = el('article', 'fd-post');
     art.dataset.postId = p.id;
     const cab = el('header', 'fd-cab');
-    const quien = el('div', 'fd-quien');
+    const quien = el(p.demo ? 'button' : 'div', 'fd-quien');
+    if(p.demo){quien.type='button';quien.dataset.demoProfile=p.perfilId;quien.classList.add('fd-demo-profile');}
     quien.append(el('strong', '', limpiar(p.mascota.nombre)), el('small', '', p.compartido ? `Compartido en su perfil · ${hace(p.creado)}` : `de ${limpiar(p.autor || 'su familia')} · ${hace(p.creado)}`));
     cab.append(avatar(p.mascota), quien);
+    if(p.demo){const persona=window.ladraDemo?.personas.find(x=>x.id===p.perfilId);if(persona)cab.append(window.ladraDemo.botonSeguir(persona));}
     const acciones = el('div', 'fd-acciones');
     const gusta = estado.extra.megusta.includes(p.id);
     const like = el('button', `fd-btn${gusta ? ' on' : ''}`);
@@ -305,7 +307,7 @@
     if (!personal) art.append(acciones);
     if (!personal && comentarios) art.append(comentarios.panel);
     if (p.remoto && p.autorId === sesion?.user.id) art.append(controlesPropios(p));
-    else if (!p.remoto && !p.compartido) {
+    else if (!p.remoto && !p.compartido && !p.demo) {
       art.append(el('p', 'fd-local', 'Guardada solo en este navegador.'));
       art.append(controlesPropios(p));
     }
@@ -330,6 +332,8 @@
     renderHistorias();
     renderLista();
   };
+
+  document.addEventListener('comunidad-demo:lista', render);
 
   // Leemos los medios existentes: no duplicamos archivos ni publicaciones en la base.
   const cargarCompartidos = async () => {

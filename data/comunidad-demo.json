@@ -9,7 +9,11 @@
     "precio": 28000,
     "zona": "Ciudad Satélite",
     "foto": "assets/demo/perfil-01.webp",
-    "negocio": "Manto Suave"
+    "negocio": "Manto Suave",
+    "publicacion": {
+      "texto": "Milo encontró su rincón favorito para descansar después del paseo. ¿El tuyo también se queda junto a la ventana?",
+      "creado_en": "2026-11-29T14:00:00+00:00"
+    }
   },
   {
     "id": "demo-02",
@@ -21,7 +25,11 @@
     "precio": 25000,
     "zona": "El Abrazo",
     "foto": "assets/demo/perfil-02.webp",
-    "negocio": "Vet del Patio"
+    "negocio": "Vet del Patio",
+    "publicacion": {
+      "texto": "Nala supervisa cada planta del patio. Su momento favorito es cuando llega el sol de la tarde.",
+      "creado_en": "2026-11-29T14:03:00+00:00"
+    }
   },
   {
     "id": "demo-03",
@@ -34,7 +42,11 @@
     "zona": "Los Héroes",
     "foto": "assets/demo/perfil-03.webp",
     "negocio": "Bocados del Patio",
-    "producto_foto": "assets/demo/producto-03.webp"
+    "producto_foto": "assets/demo/producto-03.webp",
+    "publicacion": {
+      "texto": "Bruno disfrutó de una salida tranquila por el barrio. Hoy practicamos esperar antes de cruzar.",
+      "creado_en": "2026-11-29T14:06:00+00:00"
+    }
   },
   {
     "id": "demo-04",
@@ -46,7 +58,11 @@
     "precio": 8000,
     "zona": "Maipú Centro",
     "foto": "assets/demo/perfil-04.webp",
-    "negocio": "Pasos y Patas"
+    "negocio": "Pasos y Patas",
+    "publicacion": {
+      "texto": "Kira volvió feliz de su paseo: olfatear cada árbol también es parte de la aventura.",
+      "creado_en": "2026-11-29T14:09:00+00:00"
+    }
   },
   {
     "id": "demo-05",
@@ -58,7 +74,11 @@
     "precio": 22000,
     "zona": "La Farfana",
     "foto": "assets/demo/perfil-05.webp",
-    "negocio": "Casa Felina"
+    "negocio": "Casa Felina",
+    "publicacion": {
+      "texto": "Simón se adueñó del cojín más cómodo de la casa. Aquí nadie discute su elección.",
+      "creado_en": "2026-11-29T14:12:00+00:00"
+    }
   },
   {
     "id": "demo-06",
@@ -70,7 +90,11 @@
     "precio": 18000,
     "zona": "El Rosal",
     "foto": "assets/demo/perfil-06.webp",
-    "negocio": "Mimos de Barrio"
+    "negocio": "Mimos de Barrio",
+    "publicacion": {
+      "texto": "Lola estrenó su cepillado y después quiso jugar con todo el mundo.",
+      "creado_en": "2026-11-29T14:15:00+00:00"
+    }
   },
   {
     "id": "demo-07",
@@ -83,7 +107,11 @@
     "zona": "Ciudad Satélite",
     "foto": "assets/demo/perfil-07.webp",
     "negocio": "Horno de Patitas",
-    "producto_foto": "assets/demo/producto-07.webp"
+    "producto_foto": "assets/demo/producto-07.webp",
+    "publicacion": {
+      "texto": "Toby salió a explorar con su nariz de detective. Nunca se le escapa un aroma nuevo.",
+      "creado_en": "2026-11-29T14:18:00+00:00"
+    }
   },
   {
     "id": "demo-08",
@@ -95,7 +123,11 @@
     "precio": 10000,
     "zona": "El Abrazo",
     "foto": "assets/demo/perfil-08.webp",
-    "negocio": "Cerca de tu Gato"
+    "negocio": "Cerca de tu Gato",
+    "publicacion": {
+      "texto": "Oliva nos acompañó en una mañana de lectura. Le basta una manta para estar contenta.",
+      "creado_en": "2026-11-29T14:21:00+00:00"
+    }
   },
   {
     "id": "demo-09",
@@ -107,7 +139,11 @@
     "precio": 23000,
     "zona": "Los Héroes",
     "foto": "assets/demo/perfil-09.webp",
-    "negocio": "Pelo y Mimos"
+    "negocio": "Pelo y Mimos",
+    "publicacion": {
+      "texto": "Benito hizo una pausa a la sombra durante el paseo. Sus patitas cortas también necesitan descanso.",
+      "creado_en": "2026-11-29T14:24:00+00:00"
+    }
   },
   {
     "id": "demo-10",
@@ -119,7 +155,11 @@
     "precio": 27000,
     "zona": "Maipú Centro",
     "foto": "assets/demo/perfil-10.webp",
-    "negocio": "Bigotes Vet"
+    "negocio": "Bigotes Vet",
+    "publicacion": {
+      "texto": "Frida eligió la caja antes que su cama. Ya sabemos cuál fue su regalo favorito.",
+      "creado_en": "2026-11-29T14:27:00+00:00"
+    }
   },
   {
     "id": "demo-11",
@@ -132,7 +172,11 @@
     "zona": "La Farfana",
     "foto": "assets/demo/perfil-11.webp",
     "negocio": "Sabor de Huella",
-    "producto_foto": "assets/demo/producto-11.webp"
+    "producto_foto": "assets/demo/producto-11.webp",
+    "publicacion": {
+      "texto": "Rocco y su cara de felicidad al ver la correa. Hoy tocó paseo largo y agua fresca al volver.",
+      "creado_en": "2026-11-29T14:30:00+00:00"
+    }
   },
   {
     "id": "demo-12",
@@ -144,7 +188,11 @@
     "precio": 7000,
     "zona": "El Rosal",
     "foto": "assets/demo/perfil-12.webp",
-    "negocio": "Ruta de Patas"
+    "negocio": "Ruta de Patas",
+    "publicacion": {
+      "texto": "Mía pasó la mañana persiguiendo su ratoncito de tela. Ahora está lista para una siesta.",
+      "creado_en": "2026-11-29T14:33:00+00:00"
+    }
   },
   {
     "id": "demo-13",
@@ -156,7 +204,11 @@
     "precio": 9000,
     "zona": "Ciudad Satélite",
     "foto": "assets/demo/perfil-13.webp",
-    "negocio": "En Buenas Patas"
+    "negocio": "En Buenas Patas",
+    "publicacion": {
+      "texto": "Canelo disfrutó de un paseo suave, sin apuro y con muchas paradas para olfatear.",
+      "creado_en": "2026-11-29T14:36:00+00:00"
+    }
   },
   {
     "id": "demo-14",
@@ -168,7 +220,11 @@
     "precio": 30000,
     "zona": "El Abrazo",
     "foto": "assets/demo/perfil-14.webp",
-    "negocio": "NutriVet Barrio"
+    "negocio": "NutriVet Barrio",
+    "publicacion": {
+      "texto": "Uma encontró un lugar tranquilo para mirar el jardín. Es la reina de las tardes silenciosas.",
+      "creado_en": "2026-11-29T14:39:00+00:00"
+    }
   },
   {
     "id": "demo-15",
@@ -180,7 +236,11 @@
     "precio": 30000,
     "zona": "Los Héroes",
     "foto": "assets/demo/perfil-15.webp",
-    "negocio": "Barba y Patas"
+    "negocio": "Barba y Patas",
+    "publicacion": {
+      "texto": "Otto nos acompañó a tomar aire al patio. Es imposible resistirse a esos bigotes.",
+      "creado_en": "2026-11-29T14:42:00+00:00"
+    }
   },
   {
     "id": "demo-16",
@@ -193,7 +253,11 @@
     "zona": "Maipú Centro",
     "foto": "assets/demo/perfil-16.webp",
     "negocio": "Bocados de Pavo",
-    "producto_foto": "assets/demo/producto-16.webp"
+    "producto_foto": "assets/demo/producto-16.webp",
+    "publicacion": {
+      "texto": "Lía apareció justo a tiempo para su sesión de juego. La cañita con plumas nunca falla.",
+      "creado_en": "2026-11-29T14:45:00+00:00"
+    }
   },
   {
     "id": "demo-17",
@@ -205,7 +269,11 @@
     "precio": 24000,
     "zona": "La Farfana",
     "foto": "assets/demo/perfil-17.webp",
-    "negocio": "Manto Sereno"
+    "negocio": "Manto Sereno",
+    "publicacion": {
+      "texto": "Pipo terminó el paseo con las orejas al viento y muchas ganas de volver a casa.",
+      "creado_en": "2026-11-29T14:48:00+00:00"
+    }
   },
   {
     "id": "demo-18",
@@ -217,7 +285,11 @@
     "precio": 10000,
     "zona": "El Rosal",
     "foto": "assets/demo/perfil-18.webp",
-    "negocio": "Huellas Activas"
+    "negocio": "Huellas Activas",
+    "publicacion": {
+      "texto": "Sasha exploró una ruta nueva con su correa. Volvimos temprano para evitar el calor.",
+      "creado_en": "2026-11-29T14:51:00+00:00"
+    }
   },
   {
     "id": "demo-19",
@@ -229,7 +301,11 @@
     "precio": 35000,
     "zona": "Ciudad Satélite",
     "foto": "assets/demo/perfil-19.webp",
-    "negocio": "Vet en Casa"
+    "negocio": "Vet en Casa",
+    "publicacion": {
+      "texto": "Gala estrenó un rascador junto a la ventana. Ya tiene un nuevo puesto de observación.",
+      "creado_en": "2026-11-29T14:54:00+00:00"
+    }
   },
   {
     "id": "demo-20",
@@ -242,7 +318,11 @@
     "zona": "El Abrazo",
     "foto": "assets/demo/perfil-20.webp",
     "negocio": "La Galleta Canina",
-    "producto_foto": "assets/demo/producto-20.webp"
+    "producto_foto": "assets/demo/producto-20.webp",
+    "publicacion": {
+      "texto": "Chispa aprendió a buscar su pelota entre las hojas. Cada salida se convierte en un juego.",
+      "creado_en": "2026-11-29T14:57:00+00:00"
+    }
   },
   {
     "id": "demo-21",
@@ -254,7 +334,11 @@
     "precio": 11000,
     "zona": "Los Héroes",
     "foto": "assets/demo/perfil-21.webp",
-    "negocio": "Visitas con Cariño"
+    "negocio": "Visitas con Cariño",
+    "publicacion": {
+      "texto": "Dante nos regaló una pausa en medio de la semana. Un paseo corto y buena compañía.",
+      "creado_en": "2026-11-29T15:00:00+00:00"
+    }
   },
   {
     "id": "demo-22",
@@ -266,7 +350,11 @@
     "precio": 26000,
     "zona": "Maipú Centro",
     "foto": "assets/demo/perfil-22.webp",
-    "negocio": "Bienestar Vet"
+    "negocio": "Bienestar Vet",
+    "publicacion": {
+      "texto": "Nina decidió acompañarnos mientras ordenábamos. Le encanta estar cerca, a su manera.",
+      "creado_en": "2026-11-29T15:03:00+00:00"
+    }
   },
   {
     "id": "demo-23",
@@ -278,7 +366,11 @@
     "precio": 32000,
     "zona": "La Farfana",
     "foto": "assets/demo/perfil-23.webp",
-    "negocio": "Baño de Bosque"
+    "negocio": "Baño de Bosque",
+    "publicacion": {
+      "texto": "Balú volvió del paseo y encontró su pelota favorita. Parece que todavía le queda energía.",
+      "creado_en": "2026-11-29T15:06:00+00:00"
+    }
   },
   {
     "id": "demo-24",
@@ -291,6 +383,10 @@
     "zona": "El Rosal",
     "foto": "assets/demo/perfil-24.webp",
     "negocio": "Mar de Bigotes",
-    "producto_foto": "assets/demo/producto-24.webp"
+    "producto_foto": "assets/demo/producto-24.webp",
+    "publicacion": {
+      "texto": "Cleo eligió un rincón al sol para descansar. En esta casa las siestas se toman muy en serio.",
+      "creado_en": "2026-11-29T15:09:00+00:00"
+    }
   }
 ]

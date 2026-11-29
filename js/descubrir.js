@@ -141,20 +141,16 @@
     const lista = $('[data-desc-guardados-wrap]');
     if (lista) lista.hidden = !hayCuenta();
     if (!grupo || !grid) return;
-    grupo.hidden = !hayCuenta();
-    if (!hayCuenta()) { grid.replaceChildren(); return; }
-    aviso.hidden = disponible;
+    const demos = window.ladraDemo?.seguidos?.() || [];
+    grupo.hidden = !hayCuenta() && !demos.length;
+    aviso.hidden = !hayCuenta() || disponible;
     aviso.textContent = disponible ? '' : 'Seguir y guardar perfiles estará disponible próximamente.';
-    const animales = (R()?.animales?.() || []).filter((a) => estado.get(a.id)?.seguido);
-    if (!animales.length) {
-      grid.replaceChildren(el('p', 'empty-state', disponible ? 'Aún no sigues a ningún animal. Abre un perfil en Descubrir y toca «Seguir».' : 'Cuando esté disponible, aquí verás los animales que sigues.'));
-      return;
-    }
-    grid.replaceChildren(...animales.map((animal) => {
-      const tile = R().tarjeta(animal);
-      agregarAvatarDueno(tile, animal);
-      return tile;
-    }));
+    const animales = hayCuenta() ? (R()?.animales?.() || []).filter(a=>estado.get(a.id)?.seguido) : [];
+    const cards = animales.map(animal => {const tile=R().tarjeta(animal);agregarAvatarDueno(tile,animal);return tile;});
+    cards.push(...demos.map(p=>window.ladraDemo.tarjeta(p)));
+    grid.replaceChildren(...cards);
+    if(!cards.length && hayCuenta())grid.append(el('p','empty-state','Aún no sigues a ningún animal. Abre un perfil en Descubrir y toca «Seguir».'));
+
   }
 
   // ---------- Botones en la ficha del animal ----------
@@ -235,6 +231,7 @@
   document.addEventListener('red:cambio', () => { if (R() && !R().filtro) R().filtro = predicado; redibujarSeguidos(); insertarBarra(); });
   document.addEventListener('sesion:cambio', () => { perfilesDueno.clear(); insertarBarra(); vigilarSesion(); });
   document.addEventListener('mascota:perfil', insertarBarra);
+  document.addEventListener('comunidad-demo:cambio', redibujarSeguidos);
   // La sesión llega de forma asíncrona: cuando cambia, recargamos el estado y elegimos la pestaña.
   let sesionPrevia = null;
   const vigilarSesion = () => {
