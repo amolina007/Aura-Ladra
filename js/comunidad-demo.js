@@ -1,0 +1,39 @@
+// Catálogo ficticio exclusivo de dev. No crea identidades Auth, mensajes ni puntos.
+(() => {
+  'use strict';
+  const enabled = ['dev.convergenciaaura.cl','dev--auraladra-convergencia-aura.netlify.app','localhost','127.0.0.1'].includes(location.hostname);
+  const api = window.ladraDemo = { personas: [], servicios: [], productos: [], ready: Promise.resolve() };
+  if (!enabled) return;
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money = n => '$' + Number(n).toLocaleString('es-CL');
+  const photo = p => new URL(p.foto, document.baseURI).href;
+  let dialog;
+  api.abrir = id => {
+    const p = api.personas.find(p => p.id === id);
+    if (!p) return;
+    if (!dialog) {
+      dialog = document.createElement('dialog'); dialog.className = 'demo-profile';
+      dialog.setAttribute('aria-labelledby','demo-profile-name'); document.body.append(dialog);
+      dialog.addEventListener('click', e => { if (e.target === dialog || e.target.closest('[data-demo-close]')) dialog.close(); });
+    }
+    dialog.innerHTML = `<button class="demo-close" aria-label="Cerrar perfil" data-demo-close>×</button><img class="demo-portrait" src="${esc(photo(p))}" alt="${esc(p.nombre)} junto a ${esc(p.mascota)}"><div class="demo-profile-body"><div class="demo-profile-heading"><h2 id="demo-profile-name">${esc(p.nombre)}</h2><span class="demo-badge">Demo</span></div><p class="demo-muted">${esc(p.zona)} · Maipú</p><h3>Mi mascota</h3><div class="demo-pet-line"><img src="${esc(photo(p))}" alt="${esc(p.mascota)}"><div><strong>${esc(p.mascota)}</strong><p class="demo-muted">${p.especie === 'gato' ? 'Gato' : 'Perro'} · ${esc(p.zona)}</p></div></div><h3>${esc(p.negocio)}</h3><p>${esc(p.categoria)}</p><div class="demo-offer"><strong>${esc(p.oferta)}</strong><span>${money(p.precio)}</span></div><p class="demo-muted">${p.categoria === 'Comida' ? 'Porciones pequeñas, ingredientes simples y entrega coordinada en el barrio.' : 'Atención personalizada, con horario acordado y cuidado para cada mascota.'}</p></div>`;
+    if (!dialog.open) dialog.showModal();
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-demo-profile]'); if (b) api.abrir(b.dataset.demoProfile); });
+  api.ready = fetch(new URL('data/comunidad-demo.json', document.baseURI)).then(r => {if (!r.ok) throw Error('Catálogo no disponible');return r.json();}).then(rows => {
+    api.personas = rows;
+    const cats = {Veterinaria:'veterinaria',Peluquería:'estetica',Paseos:'paseos',Cuidado:'cuidado'};
+    api.servicios = rows.filter(p => p.categoria !== 'Comida').map(p => ({id:p.id,propietario_id:p.id,publicado:true,titulo:p.oferta,prestador:p.negocio,categoria:cats[p.categoria],zona:p.zona,modalidad:p.categoria === 'Paseos' ? 'aire_libre' : 'local',precio_clp:p.precio,precio_tipo:'desde',foto_url:photo(p),descripcion:p.oferta}));
+    api.productos = rows.filter(p => p.categoria === 'Comida').map(p => ({id:p.id,vendedor_alias:p.negocio,titulo:p.oferta,descripcion:p.oferta,categoria:'alimento',condicion:'nuevo',precio_clp:p.precio,comuna:'Maipú',entrega:'Coordinada en el barrio',foto_path:p.producto_foto || p.foto,stock:8,estado:'publicado',variantes:'Porción individual'}));
+    const parent = document.querySelector('[data-animal-group="descubrir"]');
+    if (parent) {
+      const section = document.createElement('section');section.className='demo-community';section.setAttribute('aria-label','Personas y mascotas');parent.append(section);
+      const render = () => {
+        const form = document.querySelector('[data-desc-filtros]');const q = (form?.elements.q.value || '').toLocaleLowerCase('es');const zone=(form?.elements.zona.value||'').toLocaleLowerCase('es');const species=form?.elements.especie.value;
+        const filtered=rows.filter(p => `${p.nombre} ${p.mascota} ${p.categoria}`.toLocaleLowerCase('es').includes(q) && `${p.zona} Maipú`.toLocaleLowerCase('es').includes(zone) && (!species || p.especie === species));
+        section.innerHTML=`<h3>Personas y mascotas</h3><div class="demo-grid">${filtered.map(p=>`<button class="demo-person" data-demo-profile="${esc(p.id)}"><img src="${esc(photo(p))}" alt="${esc(p.nombre)} y ${esc(p.mascota)}" loading="lazy"><span class="demo-person-body"><strong>${esc(p.mascota)}</strong><span>${esc(p.nombre)}</span><small>${esc(p.zona)}</small></span></button>`).join('')}</div>`;
+      };
+      render();const form=document.querySelector('[data-desc-filtros]');form?.addEventListener('input',render);form?.addEventListener('change',render);form?.addEventListener('reset',()=>setTimeout(render,0));
+    }
+  }).catch(() => {});
+})();

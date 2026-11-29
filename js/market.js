@@ -28,6 +28,7 @@
   const price = p => Number(p.precio_clp) === 0 ? 'Gratis' : `$${money.format(Number(p.precio_clp))}`;
   const photoUrl = async (path) => {
     if (!path) return '';
+    if (/^assets\/demo\/(?:perfil|producto)-\d{2}\.webp$/.test(path)) return new URL(path,document.baseURI).href;
     const {data,error} = await db.storage.from(bucket).createSignedUrl(path, 3600);
     if (error) throw error;
     return data.signedUrl;
@@ -61,12 +62,14 @@
   };
   const loadProducts = async () => {
     const user = await currentUser().catch(() => null);
+    await window.ladraDemo?.ready;
     status.textContent = 'Cargando productos…';
     const {data,error} = await db.schema('ladra').from('market_productos')
       .select('id,vendedor_alias,titulo,descripcion,categoria,condicion,precio_clp,comuna,entrega,foto_path,fotos,stock,variantes,estado,creado_en')
       .eq('estado','publicado').order('creado_en',{ascending:false}).limit(120);
+    if (error && window.ladraDemo?.productos.length) { products = [...window.ladraDemo.productos]; await renderProducts(); return; }
     if (error) { products=[]; status.textContent = 'No pudimos cargar los productos. Vuelve a intentarlo.'; list.innerHTML = '<button class="button button-ghost" type="button" data-market-retry>Actualizar</button>'; return; }
-    products = data || [];
+    products = [...(data || []), ...(window.ladraDemo?.productos || [])];
     await renderProducts();
   };
   const renderMine = async () => {
@@ -97,6 +100,7 @@
   const openProduct = async (id) => {
     const p = products.find(x=>x.id===id) || ownProducts.find(x=>x.id===id);
     if (!p || !detail) return;
+    if (p.id.startsWith('demo-')) { window.ladraDemo?.abrir(p.id); return; }
     active=p;
     let gallery=[];for(const path of (p.fotos?.length?p.fotos:[p.foto_path]).filter(Boolean)){try{gallery.push(await photoUrl(path));}catch{}}
     const isOwn = ownProducts.some(x=>x.id===id);

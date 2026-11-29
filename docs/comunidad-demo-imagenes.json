@@ -1,0 +1,146 @@
+[
+  {
+    "perfil": 1,
+    "persona": "a 29 year old Chilean woman with curly dark hair",
+    "mascota": "golden retriever",
+    "producto": null
+  },
+  {
+    "perfil": 2,
+    "persona": "a 35 year old Chilean man with short hair and glasses",
+    "mascota": "black and white cat",
+    "producto": null
+  },
+  {
+    "perfil": 3,
+    "persona": "a 31 year old Chilean woman with short brown hair",
+    "mascota": "small brown terrier",
+    "producto": "Bocados de pollo"
+  },
+  {
+    "perfil": 4,
+    "persona": "a 27 year old Chilean man with curly hair",
+    "mascota": "border collie",
+    "producto": null
+  },
+  {
+    "perfil": 5,
+    "persona": "a 42 year old Chilean woman with long brown hair",
+    "mascota": "orange cat",
+    "producto": null
+  },
+  {
+    "perfil": 6,
+    "persona": "a 38 year old Chilean man with a beard",
+    "mascota": "white poodle",
+    "producto": null
+  },
+  {
+    "perfil": 7,
+    "persona": "a 25 year old Chilean woman with freckles",
+    "mascota": "beagle",
+    "producto": "Galletas de avena"
+  },
+  {
+    "perfil": 8,
+    "persona": "a 33 year old Chilean man with wavy brown hair",
+    "mascota": "calico cat",
+    "producto": null
+  },
+  {
+    "perfil": 9,
+    "persona": "a 28 year old Chilean woman with straight black hair",
+    "mascota": "dachshund",
+    "producto": null
+  },
+  {
+    "perfil": 10,
+    "persona": "a 45 year old Chilean man with salt pepper beard",
+    "mascota": "grey tabby cat",
+    "producto": null
+  },
+  {
+    "perfil": 11,
+    "persona": "a 36 year old Chilean woman with glasses",
+    "mascota": "labrador",
+    "producto": "Premios de salmón"
+  },
+  {
+    "perfil": 12,
+    "persona": "a 24 year old Chilean man with dark hair",
+    "mascota": "white cat",
+    "producto": null
+  },
+  {
+    "perfil": 13,
+    "persona": "a 50 year old Chilean woman with silver streaked hair",
+    "mascota": "brown mixed breed dog",
+    "producto": null
+  },
+  {
+    "perfil": 14,
+    "persona": "a 32 year old Chilean man with glasses",
+    "mascota": "siamese cat",
+    "producto": null
+  },
+  {
+    "perfil": 15,
+    "persona": "a 40 year old Chilean woman with dark curls",
+    "mascota": "schnauzer",
+    "producto": null
+  },
+  {
+    "perfil": 16,
+    "persona": "a 41 year old Chilean man with a close beard",
+    "mascota": "ginger cat",
+    "producto": "Bocaditos de pavo"
+  },
+  {
+    "perfil": 17,
+    "persona": "a 26 year old Chilean woman with dark ponytail",
+    "mascota": "cocker spaniel",
+    "producto": null
+  },
+  {
+    "perfil": 18,
+    "persona": "a 30 year old Chilean man with long tied hair",
+    "mascota": "husky",
+    "producto": null
+  },
+  {
+    "perfil": 19,
+    "persona": "a 37 year old Chilean woman with shoulder length hair",
+    "mascota": "black cat",
+    "producto": null
+  },
+  {
+    "perfil": 20,
+    "persona": "a 29 year old Chilean man with light brown hair",
+    "mascota": "jack russell terrier",
+    "producto": "Premios de zapallo"
+  },
+  {
+    "perfil": 21,
+    "persona": "a 34 year old Chilean woman with round glasses",
+    "mascota": "shiba inu",
+    "producto": null
+  },
+  {
+    "perfil": 22,
+    "persona": "a 46 year old Chilean man with curly grey hair",
+    "mascota": "tortoiseshell cat",
+    "producto": null
+  },
+  {
+    "perfil": 23,
+    "persona": "a 23 year old Chilean woman with long dark curls",
+    "mascota": "chocolate labrador",
+    "producto": null
+  },
+  {
+    "perfil": 24,
+    "persona": "a 39 year old Chilean man with dark beard",
+    "mascota": "ragdoll cat",
+    "producto": "Snacks de pescado"
+  }
+]

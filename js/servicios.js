@@ -145,15 +145,16 @@
     ready = false;
     status.textContent = 'Cargando servicios…';
     try {
+      await window.ladraDemo?.ready;
       if (!db) throw new Error('Sin conexión');
       const result = await db.from('servicios').select('*').order('creado_en', { ascending: false }).limit(200);
       if (version !== epoch) return;
       if (result.error) throw result.error;
-      services = result.data || []; ready = true;
+      services = [...(result.data || []), ...(window.ladraDemo?.servicios || [])]; ready = true;
       status.textContent = `${services.filter(s => s.publicado).length} servicios publicados${services.length === 200 ? ' · Se muestran las 200 publicaciones más recientes.' : ''}`;
     } catch (error) {
       if (version !== epoch) return;
-      services = [];
+      services = window.ladraDemo?.servicios || [];
       status.textContent = errorText(error, 'No pudimos cargar los servicios. Revisa tu conexión y pulsa “Actualizar servicios”.');
     }
     renderCatalog();
@@ -163,6 +164,7 @@
   function openService(id, from) {
     selected = services.find(s => s.id === id);
     if (!selected) return;
+    if (selected.id.startsWith('demo-')) { window.ladraDemo?.abrir(selected.id); return; }
     renderDetail(); show(dialog, from);
   }
 
