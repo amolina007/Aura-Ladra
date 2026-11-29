@@ -1,0 +1,146 @@
+[
+  {
+    "clave": "demo-01",
+    "nombre": "Valentina Ríos",
+    "alias": "valentina_rios_01",
+    "foto": "perfil-01.webp"
+  },
+  {
+    "clave": "demo-02",
+    "nombre": "Tomás Araya",
+    "alias": "tomas_araya_02",
+    "foto": "perfil-02.webp"
+  },
+  {
+    "clave": "demo-03",
+    "nombre": "Camila Soto",
+    "alias": "camila_soto_03",
+    "foto": "perfil-03.webp"
+  },
+  {
+    "clave": "demo-04",
+    "nombre": "Diego Vera",
+    "alias": "diego_vera_04",
+    "foto": "perfil-04.webp"
+  },
+  {
+    "clave": "demo-05",
+    "nombre": "Fernanda León",
+    "alias": "fernanda_leon_05",
+    "foto": "perfil-05.webp"
+  },
+  {
+    "clave": "demo-06",
+    "nombre": "Nicolás Campos",
+    "alias": "nicolas_campos_06",
+    "foto": "perfil-06.webp"
+  },
+  {
+    "clave": "demo-07",
+    "nombre": "Javiera Solís",
+    "alias": "javiera_solis_07",
+    "foto": "perfil-07.webp"
+  },
+  {
+    "clave": "demo-08",
+    "nombre": "Matías Lagos",
+    "alias": "matias_lagos_08",
+    "foto": "perfil-08.webp"
+  },
+  {
+    "clave": "demo-09",
+    "nombre": "Antonia Paredes",
+    "alias": "antonia_paredes_09",
+    "foto": "perfil-09.webp"
+  },
+  {
+    "clave": "demo-10",
+    "nombre": "Sebastián Mena",
+    "alias": "sebastian_mena_10",
+    "foto": "perfil-10.webp"
+  },
+  {
+    "clave": "demo-11",
+    "nombre": "Daniela Fuentes",
+    "alias": "daniela_fuentes_11",
+    "foto": "perfil-11.webp"
+  },
+  {
+    "clave": "demo-12",
+    "nombre": "Felipe Vidal",
+    "alias": "felipe_vidal_12",
+    "foto": "perfil-12.webp"
+  },
+  {
+    "clave": "demo-13",
+    "nombre": "Paula Núñez",
+    "alias": "paula_nunez_13",
+    "foto": "perfil-13.webp"
+  },
+  {
+    "clave": "demo-14",
+    "nombre": "Gabriel Peña",
+    "alias": "gabriel_pena_14",
+    "foto": "perfil-14.webp"
+  },
+  {
+    "clave": "demo-15",
+    "nombre": "Francisca Valle",
+    "alias": "francisca_valle_15",
+    "foto": "perfil-15.webp"
+  },
+  {
+    "clave": "demo-16",
+    "nombre": "Andrés Salas",
+    "alias": "andres_salas_16",
+    "foto": "perfil-16.webp"
+  },
+  {
+    "clave": "demo-17",
+    "nombre": "Constanza Bravo",
+    "alias": "constanza_bravo_17",
+    "foto": "perfil-17.webp"
+  },
+  {
+    "clave": "demo-18",
+    "nombre": "Ignacio Marín",
+    "alias": "ignacio_marin_18",
+    "foto": "perfil-18.webp"
+  },
+  {
+    "clave": "demo-19",
+    "nombre": "Catalina Duarte",
+    "alias": "catalina_duarte_19",
+    "foto": "perfil-19.webp"
+  },
+  {
+    "clave": "demo-20",
+    "nombre": "Vicente Mora",
+    "alias": "vicente_mora_20",
+    "foto": "perfil-20.webp"
+  },
+  {
+    "clave": "demo-21",
+    "nombre": "Josefa Salcedo",
+    "alias": "josefa_salcedo_21",
+    "foto": "perfil-21.webp"
+  },
+  {
+    "clave": "demo-22",
+    "nombre": "Cristóbal Reyes",
+    "alias": "cristobal_reyes_22",
+    "foto": "perfil-22.webp"
+  },
+  {
+    "clave": "demo-23",
+    "nombre": "Isidora Tapia",
+    "alias": "isidora_tapia_23",
+    "foto": "perfil-23.webp"
+  },
+  {
+    "clave": "demo-24",
+    "nombre": "Benjamín Silva",
+    "alias": "benjamin_silva_24",
+    "foto": "perfil-24.webp"
+  }
+]
