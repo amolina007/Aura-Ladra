@@ -275,12 +275,14 @@
   document.addEventListener('comunidad-demo:lista', render);
 
   // Leemos los medios existentes: no duplicamos archivos ni publicaciones en la base.
-  const cargarCompartidos = async ({automatico=false}={}) => {
+  const cargarCompartidos = async ({automatico=false,forzar=false}={}) => {
     const db = window.auraLadraDb;
     if (!db) return;
+    const cuenta=sesion?.user.id;
+    if(!forzar&&cargaActual?.turno===carga&&cargaActual.pendientes>0&&cargaActual.cuenta===cuenta)return;
     const turno = ++carga;
     window.clearTimeout(proximoIntento);proximoIntento=null;if(!automatico)intentosCarga=0;
-    const cuenta=sesion?.user.id;const trabajo=cargaActual={turno,pendientes:2};render();
+    const trabajo=cargaActual={turno,cuenta,pendientes:2};render();
     const vigente=()=>turno===carga&&cuenta===sesion?.user.id;
     const incorporar=async(nombre,leer,guardar)=>{
       try{const filas=await leer();if(!vigente())return;guardar(filas);fuentesFallidas.delete(nombre);}
@@ -311,7 +313,7 @@
       proximoIntento=window.setTimeout(()=>{if(vigente())cargarCompartidos({automatico:true});},retraso);
     }
   };
-  document.addEventListener('trucos:actualizados', cargarCompartidos);
+  document.addEventListener('trucos:actualizados', () => cargarCompartidos({forzar:true}));
   document.addEventListener('vista:cambio', (event) => {
     if (['feed','feed-ladra'].includes(event.detail?.vista)) cargarCompartidos();
   });
@@ -502,6 +504,7 @@
     window.auraLadraDb?.auth.onAuthStateChange((_ev, s) => {
       const cambio = sesion?.user.id !== s?.user.id;
       sesion = s;
+      if(!cambio)return;
       if (cambio) {
         carga++;window.clearTimeout(proximoIntento);fuentesFallidas.clear();mias = []; compartidos = []; remotos = [];
         if (dialog.open) dialog.close();

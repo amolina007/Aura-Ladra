@@ -39,3 +39,11 @@ test('Una denegación o un cambio de cuenta retira las publicaciones anteriores'
  d.dispatchEvent(new w.CustomEvent('vista:cambio',{detail:{vista:'feed-ladra'}}));await esperar(()=>d.querySelector('[data-feed-reintentar]'));assert.equal(d.querySelectorAll('.fd-post').length,1);
  cambiarSesion('SIGNED_IN',{user:{id:'otra-cuenta'}});assert.equal(d.querySelectorAll('.fd-post').length,1);
 });
+test('Entrar varias veces al feed y renovar la misma sesión no duplica lecturas pendientes',async t=>{
+ let terminar,lecturas=0;const pendiente=new Promise(r=>{terminar=r;});
+ const {w,d,cambiarSesion}=app(t,{publicaciones:()=>{lecturas++;return pendiente;}});
+ await esperar(()=>lecturas===1);
+ for(let i=0;i<4;i++){d.dispatchEvent(new w.CustomEvent('vista:cambio',{detail:{vista:'feed-ladra'}}));cambiarSesion('INITIAL_SESSION',null);}
+ await tick();assert.equal(lecturas,1);terminar([real]);await esperar(()=>d.querySelector('[data-post-id="real-leia"]'));
+ cambiarSesion('TOKEN_REFRESHED',null);await tick();assert.equal(lecturas,1);
+});
