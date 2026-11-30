@@ -81,3 +81,11 @@ test('Visitar sin sesión permite leer comentarios y pide entrar al intentar pub
  n.querySelector('.feed-accion-comentarios').click();await esperar(()=>n.textContent.includes('paulita_n'));
  n.querySelector('textarea').value='Sin sesión';n.querySelector('form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));assert.match(n.textContent,/Inicia sesión para participar/);assert.equal(s.comentarios.length,1);assert.equal(n.querySelector('a').getAttribute('href'),'https://dev.convergenciaaura.cl/core/mi-perfil.html');
 });
+test('Renovar la misma sesión conserva comentarios y borrador; cambiar de cuenta los retira',async t=>{
+ const {db}=base();let notificar;db.auth.onAuthStateChange=fn=>{notificar=fn;};
+ const {w,d}=pagina(t,db),host=d.querySelector('#social');await w.probarSocial.montarInteracciones(host,{...demo},db);
+ await esperar(()=>host.textContent.includes('Me gusta · 6'));host.querySelector('.feed-accion-comentarios').click();await esperar(()=>host.textContent.includes('paulita_n'));
+ const campo=host.querySelector('textarea');campo.value='Borrador que quiero conservar';
+ for(const evento of ['TOKEN_REFRESHED','SIGNED_IN']){notificar(evento,{user:{id:usuario}});await tick();assert.equal(host.querySelector('textarea'),campo);assert.equal(campo.value,'Borrador que quiero conservar');assert.equal(host.querySelector('.feed-comentarios-panel').hidden,false);}
+ notificar('SIGNED_OUT',null);await tick();assert.notEqual(host.querySelector('textarea'),campo);assert.equal(host.querySelector('textarea').value,'');assert.equal(host.querySelector('.feed-comentarios-panel').hidden,true);
+});

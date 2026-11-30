@@ -233,7 +233,7 @@ function estadoCliente(cliente){
  },{rootMargin:'160px'});
  e.listo=cliente.auth.getSession().then(({data})=>{if(e.version===0)e.uid=data?.session?.user?.id||null;}).catch(()=>{});
  cliente.auth.onAuthStateChange((_evento,sesion)=>{
-  e.version++;e.uid=sesion?.user?.id||null;
+  e.version++;const siguiente=sesion?.user?.id||null;if(siguiente===e.uid)return;e.uid=siguiente;
   for(const [n,{item}] of e.hosts){if(!n.isConnected){e.hosts.delete(n);continue;}item.interacciones={};n.replaceChildren(crearInteracciones(item,()=>e.uid,cliente));}
   setTimeout(()=>{for(const [n,{item}] of e.hosts)if(n.isConnected)montarInteracciones(n,item,cliente);},0);
  });return e;
