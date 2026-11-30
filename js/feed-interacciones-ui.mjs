@@ -225,11 +225,11 @@ export function crearInteracciones(item, obtenerUsuarioId, cliente) {
 const sesiones=new WeakMap();
 function estadoCliente(cliente){
  if(sesiones.has(cliente))return sesiones.get(cliente);
- const e={uid:null,hosts:new Map(),version:0,cola:[],activas:0};sesiones.set(cliente,e);
+ const e={uid:null,hosts:new Map(),objetivos:new Map(),version:0,cola:[],activas:0};sesiones.set(cliente,e);
  e.programar=trabajo=>{e.cola.push(trabajo);e.bombear();};
  e.bombear=()=>{while(e.activas<2&&e.cola.length){const trabajo=e.cola.shift();e.activas++;Promise.resolve().then(trabajo).catch(()=>{}).finally(()=>{e.activas--;e.bombear();});}};
  if(typeof IntersectionObserver==='function')e.observador=new IntersectionObserver(entries=>{
-  for(const entry of entries)if(entry.isIntersecting){e.observador.unobserve(entry.target);const r=e.hosts.get(entry.target);if(r)e.programar(r.cargar);}
+  for(const entry of entries)if(entry.isIntersecting){e.observador.unobserve(entry.target);const r=e.hosts.get(e.objetivos.get(entry.target));if(r)e.programar(r.cargar);}
  },{rootMargin:'160px'});
  e.listo=cliente.auth.getSession().then(({data})=>{if(e.version===0)e.uid=data?.session?.user?.id||null;}).catch(()=>{});
  cliente.auth.onAuthStateChange((_evento,sesion)=>{
@@ -241,7 +241,7 @@ function estadoCliente(cliente){
 function estilos(){const url=new URL('../css/feed-interacciones.css',import.meta.url).href;if(document.querySelector('link[data-feed-interacciones-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href=url;l.dataset.feedInteraccionesCss='';document.head.append(l);}
 export async function montarInteracciones(nodo,item,cliente) {
  estilos();const e=estadoCliente(cliente);await e.listo;if(!nodo.isConnected)return;
- for(const host of e.hosts.keys())if(!host.isConnected){e.observador?.unobserve(host);e.hosts.delete(host);}
+ for(const host of e.hosts.keys())if(!host.isConnected){const objetivo=host.closest('.fd-post,.demo-profile-post')||host;e.observador?.unobserve(objetivo);e.objetivos.delete(objetivo);e.hosts.delete(host);}
  const controles=crearInteracciones(item,()=>e.uid,cliente),estado=el('p','feed-interacciones-estado','Cargando Me gusta y comentarios…');
  nodo.replaceChildren(controles,estado);
  const cargar=async()=>{
@@ -253,5 +253,5 @@ export async function montarInteracciones(nodo,item,cliente) {
   else{estado.textContent='No se pudieron actualizar los contadores. ';const reintentar=el('button','feed-accion','Reintentar');reintentar.type='button';reintentar.onclick=()=>{reintentar.disabled=true;e.programar(cargar);};estado.append(reintentar);}
  };
  e.hosts.set(nodo,{item,cargar});
- if(e.observador)e.observador.observe(nodo);else e.programar(cargar);
+ if(e.observador){const objetivo=nodo.closest('.fd-post,.demo-profile-post')||nodo;e.objetivos.set(objetivo,nodo);e.observador.observe(objetivo);}else e.programar(cargar);
 }

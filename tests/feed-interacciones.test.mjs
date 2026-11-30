@@ -68,9 +68,11 @@ test('Cargar contadores no borra el comentario escrito y solo consulta tarjetas 
  const {db}=base(),pendientes=[],instancias=[];let activas=0,maximo=0;
  class Observador{constructor(fn){this.fn=fn;this.nodos=[];instancias.push(this);}observe(n){this.nodos.push(n);}unobserve(){} }
  const {w,d}=pagina(t,db,{observador:Observador,contadores:async(_db,[item])=>{activas++;maximo=Math.max(maximo,activas);return new Promise(r=>pendientes.push(()=>{activas--;r([{...item,me_gusta:6,comentarios:1}]);}));}});
- const nodos=Array.from({length:4},()=>d.body.appendChild(d.createElement('div')));
+ const tarjetas=Array.from({length:4},()=>{const n=d.createElement('article');n.className='fd-post';d.body.append(n);return n;});
+ const nodos=tarjetas.map(n=>n.appendChild(d.createElement('div')));
  await Promise.all(nodos.map(n=>w.probarSocial.montarInteracciones(n,{...demo},db)));assert.equal(pendientes.length,0);
- instancias[0].fn(nodos.map(target=>({target,isIntersecting:true})));await tick();assert.equal(pendientes.length,2);
+ assert.equal(instancias[0].nodos[0],tarjetas[0],'Consulta al ver la foto, antes de llegar a los botones');
+ instancias[0].fn(tarjetas.map(target=>({target,isIntersecting:true})));await tick();assert.equal(pendientes.length,2);
  const texto=nodos[0].querySelector('textarea');texto.value='Sigo escribiendo';pendientes.shift()();await tick();assert.equal(nodos[0].querySelector('textarea'),texto);assert.equal(texto.value,'Sigo escribiendo');assert.match(nodos[0].textContent,/Me gusta · 6/);
  while(activas){pendientes.shift()();await tick();}assert.equal(maximo,2);
 });

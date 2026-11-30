@@ -34,6 +34,7 @@
   let errorMedios = false;
   let sesion = null;
   let mias = []; // mascotas propias [{id, nombre, especie, foto_url}]
+  const tarjetasLista = new Map();
 
   // ---------- Utilidades ----------
   const uuid = () => (window.crypto?.randomUUID ? window.crypto.randomUUID() : `id-${Date.now()}-${Math.random().toString(16).slice(2)}`);
@@ -231,12 +232,26 @@
   const renderLista = () => {
     const posts = vigentes().filter((p) => p.tipo === 'post').sort((a, b) => new Date(b.creado) - new Date(a.creado));
     if (!posts.length) {
+      tarjetasLista.clear();
       const v = el('div', 'fd-vacio');
       v.append(el('p', '', 'Todavía no hay publicaciones.'), el('p', 'fd-vacio-sub', sesion && mias.length ? 'Sé la primera persona en publicar algo de tu mascota.' : 'Inicia sesión y publica algo de tu mascota.'));
       listaEl.replaceChildren(v);
       return;
     }
-    listaEl.replaceChildren(...posts.map(p => tarjeta(p)));
+    // Incorporar publicaciones nuevas sin cerrar comentarios ni perder borradores.
+    const ids=new Set(posts.map(p=>p.id));
+    for(const id of tarjetasLista.keys())if(!ids.has(id))tarjetasLista.delete(id);
+    const nodos=posts.map(p=>{
+      const huella=[p.tipo,p.autor,p.autorId,p.mascota?.id,p.mascota?.nombre,p.mascota?.foto_url,p.imagen,p.video,p.titulo,p.texto,p.estado,p.creado,p.likes,p.remoto,p.compartido,p.demo,p.perfilId,sesion?.user.id,estado.extra.megusta.includes(p.id)];
+      let anterior=tarjetasLista.get(p.id);
+      if(!anterior||!huella.every((v,i)=>v===anterior.huella[i])){
+        anterior={huella,nodo:tarjeta(p)};tarjetasLista.set(p.id,anterior);
+      }
+      return anterior.nodo;
+    });
+    nodos.forEach((n,i)=>{if(listaEl.children[i]!==n)listaEl.insertBefore(n,listaEl.children[i]||null);});
+    const conservar=new Set(nodos);
+    for(const n of [...listaEl.children])if(!conservar.has(n))n.remove();
   };
 
   const render = () => {

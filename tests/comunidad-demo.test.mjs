@@ -34,6 +34,15 @@ test('seguimientos demo quedan separados por cuenta y no duplican mascotas',asyn
  const d=await app();const w=d.window;let user='cuenta-a';w.auraLadraRed={sesion:()=>({user:{id:user}})};w.ladraDemo.seguir('demo-02');assert.equal(w.ladraDemo.seguidos().length,1);
  user='cuenta-b';assert.equal(w.ladraDemo.seguidos().length,0);user='cuenta-a';assert.equal(w.ladraDemo.seguidos().length,1);w.ladraDemo.seguir('demo-02');assert.equal(w.ladraDemo.seguidos().length,0);assert.equal(w.ladraDemo.seguir('inexistente'),false);w.close();
 });
+test('Incorporar otras publicaciones conserva la tarjeta, el panel abierto y el texto sin enviar',async()=>{
+ const d=await app(),w=d.window,lista=w.document.querySelector('[data-feed-lista]'),primera=lista.firstElementChild;
+ const panel=w.document.createElement('section'),campo=w.document.createElement('textarea');panel.append(campo);primera.querySelector('[data-feed-social]').append(panel);campo.value='Sigo escribiendo';campo.focus();
+ const post=w.ladraDemo.publicaciones.find(p=>p.id===primera.dataset.postId);w.ladraDemo.publicaciones.push({...post,id:'nueva-publicacion',texto:'Una nueva publicación',creado:'2026-12-01T00:00:00Z'});
+ w.document.dispatchEvent(new w.Event('comunidad-demo:lista'));
+ assert.equal(primera.isConnected,true);assert.equal(campo.value,'Sigo escribiendo');assert.equal(w.document.activeElement,campo);assert.equal(panel.hidden,false);
+ assert.equal(lista.firstElementChild.dataset.postId,'nueva-publicacion');
+ post.texto='Texto editado';w.document.dispatchEvent(new w.Event('comunidad-demo:lista'));assert.equal(primera.isConnected,false,'Una edición explícita sí actualiza su tarjeta');w.close();
+});
 
  test('Historial fijo con dos fotos por mascota, IDs únicos y fechas de distintos meses',async()=>{
  const d=setup('dev.convergenciaaura.cl');await d.window.ladraDemo.ready;const posts=d.window.ladraDemo.publicaciones;
