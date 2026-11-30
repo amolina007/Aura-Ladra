@@ -31,7 +31,11 @@
   let lectura = 0;
   let operacion = null;
   let carga = 0;
-  let errorMedios = false;
+  const fuentesFallidas = new Map();
+  let cargaActual = null, proximoIntento = null, intentosCarga = 0;
+  const errorTemporal = error => ![401,403].includes(Number(error?.status)) && !['42501','28000','PGRST301'].includes(error?.code)
+    && (Number(error?.status)>=500 || ['PGRST002','PGRST003','57014','57P01','57P03','08006'].includes(error?.code)
+      || ['TypeError','TimeoutError','AbortError'].includes(error?.name) || (!error?.code && /fetch|network|timeout|timed out|abort/i.test(error?.message||'')));
   let sesion = null;
   let mias = []; // mascotas propias [{id, nombre, especie, foto_url}]
   const tarjetasLista = new Map();
@@ -256,8 +260,14 @@
 
   const render = () => {
     publicarBtn.hidden = !(sesion && mias.length);
-    demoEl.hidden = !errorMedios;
-    demoEl.textContent = errorMedios ? 'No pudimos cargar todas las publicaciones. Vuelve a Inicio para reintentar.' : '';
+    const pendiente=cargaActual?.turno===carga&&cargaActual.pendientes>0;
+    demoEl.hidden = !pendiente && fuentesFallidas.size===0;
+    demoEl.replaceChildren();
+    if(pendiente)demoEl.append(document.createTextNode('Cargando publicaciones de la comunidad…'));
+    else if(fuentesFallidas.size){
+      demoEl.append(document.createTextNode('No pudimos actualizar todas las publicaciones. '));
+      const boton=el('button','fd-btn','Reintentar publicaciones');boton.type='button';boton.dataset.feedReintentar='';boton.onclick=()=>cargarCompartidos();demoEl.append(boton);
+    }
     renderHistorias();
     renderLista();
   };
@@ -265,20 +275,28 @@
   document.addEventListener('comunidad-demo:lista', render);
 
   // Leemos los medios existentes: no duplicamos archivos ni publicaciones en la base.
-  const cargarCompartidos = async () => {
+  const cargarCompartidos = async ({automatico=false}={}) => {
     const db = window.auraLadraDb;
     if (!db) return;
     const turno = ++carga;
-    try {
-      const publicaciones = await datos.cargar();
-      const { data, error } = await db.from('medios_mascota')
+    window.clearTimeout(proximoIntento);proximoIntento=null;if(!automatico)intentosCarga=0;
+    const cuenta=sesion?.user.id;const trabajo=cargaActual={turno,pendientes:2};render();
+    const vigente=()=>turno===carga&&cuenta===sesion?.user.id;
+    const incorporar=async(nombre,leer,guardar)=>{
+      try{const filas=await leer();if(!vigente())return;guardar(filas);fuentesFallidas.delete(nombre);}
+      catch(error){if(!vigente())return;fuentesFallidas.set(nombre,error);if(!errorTemporal(error))guardar([]);}
+      finally{if(vigente()){trabajo.pendientes--;render();document.dispatchEvent(new CustomEvent('feed:cambio'));}}
+    };
+    // Cada lectura incorpora sus resultados en cuanto responde: ninguna bloquea a la otra.
+    await Promise.allSettled([
+      incorporar('publicaciones',()=>datos.cargar(),filas=>{remotos=filas;}),
+      incorporar('medios',async()=>{
+        const {data,error}=await db.from('medios_mascota')
         .select('id,tipo,titulo,estado,descripcion,ruta_archivo,creado_en,animales!inner(id,nombre,especie,foto_url,estado,mostrar_en_red)')
         .eq('animales.estado', 'publicado').eq('animales.mostrar_en_red', true)
         .order('creado_en', { ascending: false }).limit(100);
-      if (turno !== carga) return;
-      if (error) throw error;
-      remotos = publicaciones;
-      compartidos = (data || []).map((item) => {
+        if(error)throw error;return data||[];
+      },filas=>{compartidos=filas.map((item)=>{
         const url = db.storage.from('mascotas-medios').getPublicUrl(item.ruta_archivo).data.publicUrl;
         return {
           id: `medio-${item.id}`, tipo: 'post', compartido: true, mascota: item.animales,
@@ -286,19 +304,16 @@
           imagen: item.tipo === 'foto' ? url : '', video: item.tipo === 'video' ? url : '',
           creado: item.creado_en, likes: 0,
         };
-      });
-      errorMedios = false;
-    } catch {
-      if (turno !== carga) return;
-      compartidos = [];
-      errorMedios = true;
+      });})
+    ]);
+    if(vigente()&&[...fuentesFallidas.values()].some(errorTemporal)&&intentosCarga<2){
+      const retraso=[1500,5000][intentosCarga++];
+      proximoIntento=window.setTimeout(()=>{if(vigente())cargarCompartidos({automatico:true});},retraso);
     }
-    render();
-    document.dispatchEvent(new CustomEvent('feed:cambio'));
   };
   document.addEventListener('trucos:actualizados', cargarCompartidos);
   document.addEventListener('vista:cambio', (event) => {
-    if (event.detail?.vista === 'feed') cargarCompartidos();
+    if (['feed','feed-ladra'].includes(event.detail?.vista)) cargarCompartidos();
   });
 
   // ---------- Publicar, editar y encuadrar ----------
@@ -488,16 +503,16 @@
       const cambio = sesion?.user.id !== s?.user.id;
       sesion = s;
       if (cambio) {
-        carga++; mias = []; compartidos = []; remotos = [];
+        carga++;window.clearTimeout(proximoIntento);fuentesFallidas.clear();mias = []; compartidos = []; remotos = [];
         if (dialog.open) dialog.close();
       }
       render(); window.setTimeout(cargarCompartidos, 0);
     });
     render();
+    cargarCompartidos();
   };
   render();
   iniciar();
-  cargarCompartidos();
 
   // Para otras secciones (calendario): publicaciones visibles.
   window.auraLadraFeed = {

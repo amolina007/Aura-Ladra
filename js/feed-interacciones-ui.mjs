@@ -238,7 +238,7 @@ function estadoCliente(cliente){
   setTimeout(()=>{for(const [n,{item}] of e.hosts)if(n.isConnected)montarInteracciones(n,item,cliente);},0);
  });return e;
 }
-function estilos(){const url=new URL('../css/feed-interacciones.css',import.meta.url).href;if(document.querySelector('link[data-feed-interacciones-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href=url;l.dataset.feedInteraccionesCss='';document.head.append(l);}
+function estilos(){const url=new URL('../css/feed-interacciones.css?v=ladra-claro-1',import.meta.url).href;if(document.querySelector('link[data-feed-interacciones-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href=url;l.dataset.feedInteraccionesCss='';document.head.append(l);}
 export async function montarInteracciones(nodo,item,cliente) {
  estilos();const e=estadoCliente(cliente);await e.listo;if(!nodo.isConnected)return;
  for(const host of e.hosts.keys())if(!host.isConnected){const objetivo=host.closest('.fd-post,.demo-profile-post')||host;e.observador?.unobserve(objetivo);e.objetivos.delete(objetivo);e.hosts.delete(host);}
