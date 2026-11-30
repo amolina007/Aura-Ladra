@@ -48,6 +48,11 @@
       const text=document.createElement('p');text.textContent=post.texto;
       const date=document.createElement('time');date.dateTime=post.creado_en;date.textContent=new Date(post.creado_en).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric',timeZone:'America/Santiago'});
       article.append(img,text,date);gallery.append(article);
+      if(window.auraLadraDb){
+        const i=publicaciones(p).indexOf(post),clave=`demo-post-${p.id}${i===0?'':'-'+post.id}`;
+        const social=document.createElement('div');article.append(social);
+        setTimeout(()=>import('./feed-interacciones-ui.mjs').then(m=>m.montarInteracciones(social,{sitio:'ladra',publicacion_id:clave,demo_clave:clave},window.auraLadraDb)).catch(()=>{social.textContent='No se pudieron cargar las interacciones.';}),0);
+      }
     }
     dialog.querySelector('.demo-profile-body').append(gallery);
     if (!dialog.open) dialog.showModal();

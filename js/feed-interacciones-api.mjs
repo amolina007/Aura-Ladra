@@ -1,3 +1,4 @@
+import {clienteDemo,estadoDemo} from './feed-demo-interacciones.mjs';
 // Comparte identidad y permisos del cliente del sitio. Nunca crea otra sesión.
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const first=data=>Array.isArray(data)?data[0]:data;
@@ -20,7 +21,12 @@ async function comentarios(db,item,uid){
  if(noticia(item))return (must(await native(db,'public').from('atlas_dev_news_comments').select('id,body,author_name,created_at,user_id').eq('article_id',item.noticia_id).order('created_at',{ascending:false}).limit(50))||[]).reverse().map(c=>({id:c.id,alias:c.author_name||perfil,contenido:c.body,creado_en:c.created_at,propio:c.user_id===uid}));
  if(item.sitio==='muro00')return (must(await native(db,'public').rpc('history_wall_comments',{p_post:item.publicacion_id,p_limit:50}))||[]).map(c=>({id:c.id,alias:c.author_name,contenido:c.body,creado_en:c.created_at,propio:c.is_mine}));
  if(item.sitio==='respuestas'){const d=await leerRespuestas(db,item);return (d.comments||[]).map(c=>({id:c.id,alias:c.author,contenido:c.body,creado_en:c.created_at,propio:false}));}
- if(item.sitio==='ladra')return (must(await native(db,'ladra').from('comentarios_feed').select(uid?'id,autor_id,texto,creado_en':'id,texto,creado_en').eq(ladraDestino(item),item.publicacion_id).order('creado_en',{ascending:false}).limit(50))||[]).reverse().map(c=>({id:c.id,alias:c.autor_id===uid?'Tú':'Comunidad',contenido:c.texto,creado_en:c.creado_en,propio:c.autor_id===uid}));
+ if(item.sitio==='ladra'){
+  const rows=must(await native(db,'ladra').from('comentarios_feed').select(uid?'id,autor_id,texto,creado_en':'id,texto,creado_en').eq(ladraDestino(item),item.publicacion_id).order('creado_en',{ascending:false}).limit(50))||[];
+  const ids=[...new Set(rows.map(c=>c.autor_id).filter(Boolean))];let aliases=new Map();
+  if(ids.length){try{const r=await native(db,'core').from('perfiles').select('id,alias').in('id',ids);if(!r.error)aliases=new Map((r.data||[]).map(p=>[p.id,p.alias]));}catch{/* Un perfil privado no oculta el comentario público. */}}
+  return rows.reverse().map(c=>({id:c.id,alias:c.autor_id===uid?'Tú':aliases.get(c.autor_id)||'Comunidad',contenido:c.texto,creado_en:c.creado_en,propio:c.autor_id===uid}));
+ }
  if(item.sitio==='armonia')return (must(await native(db,'musica').from('comentarios').select('id,autor_id,texto,creado_en').eq('publicacion_id',item.publicacion_id).order('creado_en',{ascending:false}).limit(50))||[]).reverse().map(c=>({id:c.id,alias:c.autor_id===uid?'Tú':'Comunidad',contenido:c.texto,creado_en:c.creado_en,propio:c.autor_id===uid}));
  return generico(db,item,'comentarios');
 }
@@ -30,6 +36,7 @@ async function videoRitmos(db,item){
  if(!video)throw {code:'22023',message:'El video ya no está disponible.'};return video;
 }
 async function stats(db,item,uid){
+ if(item.demo_clave)return estadoDemo(db,item,uid);
  if(noticia(item)){
   const n=first(must(await native(db,'public').rpc('atlas_dev_news_counts',{article_ids:[item.noticia_id]})))||{};
   const mine=uid?must(await native(db,'public').from('atlas_dev_news_likes').select('article_id').eq('article_id',item.noticia_id).eq('user_id',uid).limit(1)):[];
@@ -77,9 +84,9 @@ async function borrar(db,item,id,uid){
  if(item.sitio==='ladra'||item.sitio==='armonia'){const m=item.sitio==='armonia';return must(await native(db,m?'musica':'ladra').from(m?'comentarios':'comentarios_feed').delete().eq('id',id).eq('autor_id',uid));}
  return generico(db,item,'eliminar',{p_comentario_id:id});
 }
-export function crearClienteInteracciones(db,item,getUid){return {async rpc(nombre,p){try{await publico(db,item);const uid=uidActual(getUid);let data;if(nombre==='feed_toggle_me_gusta')data=await like(db,item,uid,p.p_activo);else if(nombre==='feed_comentar')data=await comentar(db,item,uid,p.p_contenido);else if(nombre==='feed_comentarios')data=await comentarios(db,item,uid);else if(nombre==='feed_comentario_eliminar')data=await borrar(db,item,p.p_comentario_id,uid);else throw {code:'22023'};return {data,error:null};}catch(error){return {data:null,error};}}};}
+export function crearClienteInteracciones(db,item,getUid){if(item.demo_clave)return clienteDemo(db,item,getUid);return {async rpc(nombre,p){try{await publico(db,item);const uid=uidActual(getUid);let data;if(nombre==='feed_toggle_me_gusta')data=await like(db,item,uid,p.p_activo);else if(nombre==='feed_comentar')data=await comentar(db,item,uid,p.p_contenido);else if(nombre==='feed_comentarios')data=await comentarios(db,item,uid);else if(nombre==='feed_comentario_eliminar')data=await borrar(db,item,p.p_comentario_id,uid);else throw {code:'22023'};return {data,error:null};}catch(error){return {data:null,error};}}};}
 // Solo los elementos de la página visible. Fallos de una fuente no bloquean otras.
 export async function cargarContadores(db,items,uid){
- const resultado=await Promise.allSettled(items.slice(0,12).map(async item=>{await publico(db,item);return {...await stats(db,item,uid),sitio:item.sitio,publicacion_id:item.publicacion_id};}));
+ const resultado=await Promise.allSettled(items.slice(0,12).map(async item=>{if(!item.demo_clave)await publico(db,item);return {...await stats(db,item,uid),sitio:item.sitio,publicacion_id:item.publicacion_id};}));
  return resultado.filter(r=>r.status==='fulfilled').map(r=>r.value);
 }

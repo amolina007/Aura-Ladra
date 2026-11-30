@@ -9,6 +9,8 @@ export function crearInteracciones(item, obtenerUsuarioId, cliente) {
     let likes = Number(datos.me_gusta) || 0;
     let comentarios = Number(datos.comentarios) || 0;
     let gusta = Boolean(datos.me_gusta_mio);
+    let likesConocidos = Number.isFinite(datos.me_gusta);
+    let comentariosConocidos = Number.isFinite(datos.comentarios);
     let cargados = false;
     let enviandoLike = false;
 
@@ -26,7 +28,7 @@ export function crearInteracciones(item, obtenerUsuarioId, cliente) {
     botonComentarios.type = 'button';
     botonComentarios.setAttribute('aria-expanded', 'false');
     panel.hidden = true;
-    campo.maxLength = 1000;
+    campo.maxLength = item.demo_clave ? 1000 : 500;
     campo.rows = 3;
     campo.placeholder = 'Escribe un comentario…';
     campo.setAttribute('aria-label', 'Escribe un comentario público');
@@ -35,19 +37,24 @@ export function crearInteracciones(item, obtenerUsuarioId, cliente) {
     estado.setAttribute('aria-live', 'polite');
 
     function actualizarAcciones() {
-      item.interacciones={...item.interacciones,me_gusta:likes,me_gusta_mio:gusta,comentarios};
-      botonLike.textContent = `${gusta ? '♥ Te gusta' : '♡ Me gusta'} · ${likes}`;
+      item.interacciones={...item.interacciones,...(likesConocidos?{me_gusta:likes,me_gusta_mio:gusta}:{}),...(comentariosConocidos?{comentarios}:{})};
+      botonLike.textContent = `${gusta ? '♥ Te gusta' : '♡ Me gusta'} · ${likesConocidos ? likes : '…'}`;
+      botonLike.disabled = enviandoLike || !likesConocidos;
       botonLike.classList.toggle('activo', gusta);
       botonLike.setAttribute('aria-pressed', String(gusta));
-      botonComentarios.textContent = `Comentar · ${comentarios}`;
+      botonComentarios.textContent = `Comentar · ${comentariosConocidos ? comentarios : '…'}`;
     }
+    contenedor.actualizarContadores = datos => {
+      likes=Number(datos.me_gusta)||0;comentarios=Number(datos.comentarios)||0;gusta=Boolean(datos.me_gusta_mio);
+      likesConocidos=true;comentariosConocidos=true;actualizarAcciones();
+    };
 
     function avisoInicioSesion() {
       estado.replaceChildren(
         document.createTextNode('Inicia sesión para participar. '),
       );
       const enlace = el('a', '', 'Entrar');
-      enlace.href = new URL('/mi-perfil.html', 'https://dev.core.convergenciaaura.cl').href;
+      enlace.href = location.hostname==='dev.convergenciaaura.cl' ? new URL('/core/mi-perfil.html',location.origin).href : new URL('/mi-perfil.html', 'https://dev.core.convergenciaaura.cl').href;
       estado.append(enlace);
     }
 
@@ -78,6 +85,14 @@ export function crearInteracciones(item, obtenerUsuarioId, cliente) {
             comentarios = Math.max(0, comentarios - 1);
             actualizarAcciones();
             estado.textContent = 'Comentario eliminado.';
+            if(item.demo_clave){
+              const deshacer=el('button','feed-comentario-borrar','Deshacer');deshacer.type='button';estado.append(' ',deshacer);
+              deshacer.onclick=async()=>{deshacer.disabled=true;try{
+                const r=await db.rpc('feed_comentario_restaurar',{p_comentario_id:comentario.id});if(r.error)throw r.error;
+                if(cuentaBorrar!==obtenerUsuarioId())return;
+                listaComentarios.append(mostrarComentario(r.data));comentarios++;actualizarAcciones();estado.textContent='Comentario restaurado.';
+              }catch{deshacer.disabled=false;}};
+            }
           } catch {
             borrar.disabled = false;
             estado.textContent = 'No se pudo eliminar el comentario. Intenta de nuevo.';
@@ -105,6 +120,8 @@ export function crearInteracciones(item, obtenerUsuarioId, cliente) {
         if (!listaComentarios.childElementCount) {
           listaComentarios.append(el('p', 'feed-comentarios-vacio', 'Sé la primera persona en comentar.'));
         }
+        const cantidad=Array.isArray(data)?data.length:0;
+        comentarios=Math.max(comentarios,cantidad);comentariosConocidos=comentariosConocidos||cantidad<50;actualizarAcciones();
         cargados = true;
       } catch {
         listaComentarios.replaceChildren(el('p', 'feed-comentarios-error', 'No se pudieron cargar los comentarios.'));
@@ -131,13 +148,14 @@ export function crearInteracciones(item, obtenerUsuarioId, cliente) {
         if(obtenerUsuarioId()!==usuarioLike)return;
         gusta = Boolean(data?.me_gusta);
         likes = Number(data?.conteo) || 0;
+        likesConocidos = true;
         actualizarAcciones();
         estado.textContent = '';
       } catch(error) {
         if(obtenerUsuarioId()!==usuarioLike)return;
         estado.textContent = error?.code==='42501'
           ? 'No se pudo autorizar el Me gusta con tu cuenta. Comprueba tu sesión; si continúa, avisa a soporte.'
-          : error?.code==='22023' ? 'Esta publicación no está disponible para dar Me gusta desde Core.'
+          : error?.code==='22023' ? 'Esta publicación no está disponible para dar Me gusta.'
           : 'No se pudo actualizar el Me gusta. Intenta de nuevo.';
       } finally {
         enviandoLike = false;
@@ -146,7 +164,6 @@ export function crearInteracciones(item, obtenerUsuarioId, cliente) {
     });
 
     botonComentarios.addEventListener('click', async () => {
-      item.versionInteracciones=(item.versionInteracciones||0)+1;
       panel.hidden = !panel.hidden;
       botonComentarios.setAttribute('aria-expanded', String(!panel.hidden));
       if (!panel.hidden && !cargados) await cargarComentarios();
@@ -208,19 +225,33 @@ export function crearInteracciones(item, obtenerUsuarioId, cliente) {
 const sesiones=new WeakMap();
 function estadoCliente(cliente){
  if(sesiones.has(cliente))return sesiones.get(cliente);
- const e={uid:null,hosts:new Map(),version:0};sesiones.set(cliente,e);
- e.listo=cliente.auth.getSession().then(({data})=>{if(e.version===0)e.uid=data?.session?.user?.id||null;});
+ const e={uid:null,hosts:new Map(),version:0,cola:[],activas:0};sesiones.set(cliente,e);
+ e.programar=trabajo=>{e.cola.push(trabajo);e.bombear();};
+ e.bombear=()=>{while(e.activas<2&&e.cola.length){const trabajo=e.cola.shift();e.activas++;Promise.resolve().then(trabajo).catch(()=>{}).finally(()=>{e.activas--;e.bombear();});}};
+ if(typeof IntersectionObserver==='function')e.observador=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){e.observador.unobserve(entry.target);const r=e.hosts.get(entry.target);if(r)e.programar(r.cargar);}
+ },{rootMargin:'160px'});
+ e.listo=cliente.auth.getSession().then(({data})=>{if(e.version===0)e.uid=data?.session?.user?.id||null;}).catch(()=>{});
  cliente.auth.onAuthStateChange((_evento,sesion)=>{
   e.version++;e.uid=sesion?.user?.id||null;
-  for(const [n,item] of e.hosts){if(!n.isConnected){e.hosts.delete(n);continue;}item.interacciones={};n.replaceChildren(crearInteracciones(item,()=>e.uid,cliente));}
-  setTimeout(()=>{for(const [n,item] of e.hosts)if(n.isConnected)montarInteracciones(n,item,cliente);},0);
+  for(const [n,{item}] of e.hosts){if(!n.isConnected){e.hosts.delete(n);continue;}item.interacciones={};n.replaceChildren(crearInteracciones(item,()=>e.uid,cliente));}
+  setTimeout(()=>{for(const [n,{item}] of e.hosts)if(n.isConnected)montarInteracciones(n,item,cliente);},0);
  });return e;
 }
 function estilos(){const url=new URL('../css/feed-interacciones.css',import.meta.url).href;if(document.querySelector('link[data-feed-interacciones-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href=url;l.dataset.feedInteraccionesCss='';document.head.append(l);}
 export async function montarInteracciones(nodo,item,cliente) {
  estilos();const e=estadoCliente(cliente);await e.listo;if(!nodo.isConnected)return;
- for(const host of e.hosts.keys())if(!host.isConnected)e.hosts.delete(host);
- e.hosts.set(nodo,item);const cuenta=e.uid;const stats=await cargarContadores(cliente,[item],cuenta);
- if(cuenta!==e.uid||!nodo.isConnected)return;
- item.interacciones=stats[0]||{};nodo.replaceChildren(crearInteracciones(item,()=>e.uid,cliente));
+ for(const host of e.hosts.keys())if(!host.isConnected){e.observador?.unobserve(host);e.hosts.delete(host);}
+ const controles=crearInteracciones(item,()=>e.uid,cliente),estado=el('p','feed-interacciones-estado','Cargando Me gusta y comentarios…');
+ nodo.replaceChildren(controles,estado);
+ const cargar=async()=>{
+  if(!nodo.isConnected||nodo.firstElementChild!==controles)return;
+  const cuenta=e.uid,version=item.versionInteracciones||0;estado.textContent='Cargando Me gusta y comentarios…';
+  const stats=await cargarContadores(cliente,[item],cuenta);
+  if(cuenta!==e.uid||!nodo.isConnected||nodo.firstElementChild!==controles)return;
+  if(stats[0]){if(version===(item.versionInteracciones||0))controles.actualizarContadores(stats[0]);estado.remove();}
+  else{estado.textContent='No se pudieron actualizar los contadores. ';const reintentar=el('button','feed-accion','Reintentar');reintentar.type='button';reintentar.onclick=()=>{reintentar.disabled=true;e.programar(cargar);};estado.append(reintentar);}
+ };
+ e.hosts.set(nodo,{item,cargar});
+ if(e.observador)e.observador.observe(nodo);else e.programar(cargar);
 }
