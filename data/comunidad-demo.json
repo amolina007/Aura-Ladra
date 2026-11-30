@@ -11,9 +11,29 @@
     "foto": "assets/demo/perfil-01.webp",
     "negocio": "Manto Suave",
     "publicacion": {
-      "texto": "Milo encontró su rincón favorito para descansar después del paseo. ¿El tuyo también se queda junto a la ventana?",
-      "creado_en": "2026-11-29T14:00:00+00:00"
-    }
+      "texto": "Un ratito con Milo en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-10-12T14:15:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-01.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Milo en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-10-12T14:15:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-01.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-01.webp",
+        "texto": "La pelota quedó olvidada y Milo se instaló junto a mí. Así terminan algunos paseos en casa.",
+        "creado_en": "2026-11-07T16:06:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-01.webp",
+      "assets/demo/cotidiana-01.webp"
+    ]
   },
   {
     "id": "demo-02",
@@ -27,9 +47,29 @@
     "foto": "assets/demo/perfil-02.webp",
     "negocio": "Vet del Patio",
     "publicacion": {
-      "texto": "Nala supervisa cada planta del patio. Su momento favorito es cuando llega el sol de la tarde.",
-      "creado_en": "2026-11-29T14:03:00+00:00"
-    }
+      "texto": "Un ratito con Nala en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-09-27T17:57:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-02.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Nala en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-09-27T17:57:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-02.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-02.webp",
+        "texto": "Compré una cosa para la cocina y Nala se quedó con la caja. Negocio redondo para ella.",
+        "creado_en": "2026-10-05T09:52:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-02.webp",
+      "assets/demo/cotidiana-02.webp"
+    ]
   },
   {
     "id": "demo-03",
@@ -44,9 +84,29 @@
     "negocio": "Bocados del Patio",
     "producto_foto": "assets/demo/producto-03.webp",
     "publicacion": {
-      "texto": "Bruno disfrutó de una salida tranquila por el barrio. Hoy practicamos esperar antes de cruzar.",
-      "creado_en": "2026-11-29T14:06:00+00:00"
-    }
+      "texto": "Un ratito con Bruno en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-09-21T13:07:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-03.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Bruno en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-09-21T13:07:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-03.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-03.webp",
+        "texto": "Una pausa en la plaza con Bruno, que sigue encontrando cosas interesantes en mi manga.",
+        "creado_en": "2026-10-13T16:30:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-03.webp",
+      "assets/demo/cotidiana-03.webp"
+    ]
   },
   {
     "id": "demo-04",
@@ -60,9 +120,29 @@
     "foto": "assets/demo/perfil-04.webp",
     "negocio": "Pasos y Patas",
     "publicacion": {
-      "texto": "Kira volvió feliz de su paseo: olfatear cada árbol también es parte de la aventura.",
-      "creado_en": "2026-11-29T14:09:00+00:00"
-    }
+      "texto": "Un ratito con Kira en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-09-25T15:18:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-04.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Kira en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-09-25T15:18:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-04.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-04.webp",
+        "texto": "Parada para tomar agua con Kira antes de volver. Hoy paseamos sin apuro.",
+        "creado_en": "2026-11-03T12:24:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-04.webp",
+      "assets/demo/cotidiana-04.webp"
+    ]
   },
   {
     "id": "demo-05",
@@ -76,9 +156,29 @@
     "foto": "assets/demo/perfil-05.webp",
     "negocio": "Casa Felina",
     "publicacion": {
-      "texto": "Simón se adueñó del cojín más cómodo de la casa. Aquí nadie discute su elección.",
-      "creado_en": "2026-11-29T14:12:00+00:00"
-    }
+      "texto": "Un ratito con Simón en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-11-08T13:24:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-05.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Simón en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-11-08T13:24:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-05.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-05.webp",
+        "texto": "Simón encontró una manta y empezó su rutina de amasar. Yo quedé de acompañante.",
+        "creado_en": "2026-11-10T09:30:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-05.webp",
+      "assets/demo/cotidiana-05.webp"
+    ]
   },
   {
     "id": "demo-06",
@@ -92,9 +192,29 @@
     "foto": "assets/demo/perfil-06.webp",
     "negocio": "Mimos de Barrio",
     "publicacion": {
-      "texto": "Lola estrenó su cepillado y después quiso jugar con todo el mundo.",
-      "creado_en": "2026-11-29T14:15:00+00:00"
-    }
+      "texto": "Un ratito con Lola en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-09-29T16:38:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-06.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Lola en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-09-29T16:38:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-06.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-06.webp",
+        "texto": "Después del paseo tocó secar las patitas de Lola. La toalla siempre termina en el suelo.",
+        "creado_en": "2026-11-01T10:43:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-06.webp",
+      "assets/demo/cotidiana-06.webp"
+    ]
   },
   {
     "id": "demo-07",
@@ -109,9 +229,29 @@
     "negocio": "Horno de Patitas",
     "producto_foto": "assets/demo/producto-07.webp",
     "publicacion": {
-      "texto": "Toby salió a explorar con su nariz de detective. Nunca se le escapa un aroma nuevo.",
-      "creado_en": "2026-11-29T14:18:00+00:00"
-    }
+      "texto": "Un ratito con Toby en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-10-23T19:51:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-07.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Toby en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-10-23T19:51:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-07.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-07.webp",
+        "texto": "Toby revisando las hojas del barrio. Yo pensaba caminar más rápido, pero él tenía otros planes.",
+        "creado_en": "2026-11-27T10:04:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-07.webp",
+      "assets/demo/cotidiana-07.webp"
+    ]
   },
   {
     "id": "demo-08",
@@ -125,9 +265,29 @@
     "foto": "assets/demo/perfil-08.webp",
     "negocio": "Cerca de tu Gato",
     "publicacion": {
-      "texto": "Oliva nos acompañó en una mañana de lectura. Le basta una manta para estar contenta.",
-      "creado_en": "2026-11-29T14:21:00+00:00"
-    }
+      "texto": "Un ratito con Oliva en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-10-18T09:48:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-08.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Oliva en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-10-18T09:48:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-08.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-08.webp",
+        "texto": "Cinco páginas leídas y Oliva ya se acomodó encima. Parece que el sillón es de los dos.",
+        "creado_en": "2026-11-20T14:59:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-08.webp",
+      "assets/demo/cotidiana-08.webp"
+    ]
   },
   {
     "id": "demo-09",
@@ -141,9 +301,29 @@
     "foto": "assets/demo/perfil-09.webp",
     "negocio": "Pelo y Mimos",
     "publicacion": {
-      "texto": "Benito hizo una pausa a la sombra durante el paseo. Sus patitas cortas también necesitan descanso.",
-      "creado_en": "2026-11-29T14:24:00+00:00"
-    }
+      "texto": "Un ratito con Benito en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-11-16T20:32:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-09.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Benito en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-11-16T20:32:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-09.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-09.webp",
+        "texto": "Benito acompañándome mientras me amarraba las zapatillas. Listos para seguir un ratito más.",
+        "creado_en": "2026-11-28T09:11:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-09.webp",
+      "assets/demo/cotidiana-09.webp"
+    ]
   },
   {
     "id": "demo-10",
@@ -157,9 +337,29 @@
     "foto": "assets/demo/perfil-10.webp",
     "negocio": "Bigotes Vet",
     "publicacion": {
-      "texto": "Frida eligió la caja antes que su cama. Ya sabemos cuál fue su regalo favorito.",
-      "creado_en": "2026-11-29T14:27:00+00:00"
-    }
+      "texto": "Un ratito con Frida en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-10-24T12:16:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-10.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Frida en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-10-24T12:16:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-10.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-10.webp",
+        "texto": "Frida vino a revisar lo que estaba haciendo y se quedó sobre el cuaderno. Fin de la jornada.",
+        "creado_en": "2026-11-18T14:30:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-10.webp",
+      "assets/demo/cotidiana-10.webp"
+    ]
   },
   {
     "id": "demo-11",
@@ -174,9 +374,29 @@
     "negocio": "Sabor de Huella",
     "producto_foto": "assets/demo/producto-11.webp",
     "publicacion": {
-      "texto": "Rocco y su cara de felicidad al ver la correa. Hoy tocó paseo largo y agua fresca al volver.",
-      "creado_en": "2026-11-29T14:30:00+00:00"
-    }
+      "texto": "Un ratito con Rocco en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-09-28T09:18:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-11.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Rocco en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-09-28T09:18:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-11.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-11.webp",
+        "texto": "Pausa en el pasto con Rocco. Una manta, agua y un rato sin hacer nada.",
+        "creado_en": "2026-11-21T10:46:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-11.webp",
+      "assets/demo/cotidiana-11.webp"
+    ]
   },
   {
     "id": "demo-12",
@@ -190,9 +410,29 @@
     "foto": "assets/demo/perfil-12.webp",
     "negocio": "Ruta de Patas",
     "publicacion": {
-      "texto": "Mía pasó la mañana persiguiendo su ratoncito de tela. Ahora está lista para una siesta.",
-      "creado_en": "2026-11-29T14:33:00+00:00"
-    }
+      "texto": "Un ratito con Mía en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-09-20T16:47:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-12.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Mía en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-09-20T16:47:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-12.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-12.webp",
+        "texto": "El ratoncito de tela sigue siendo el favorito de Mía. Se nos pasó la tarde jugando.",
+        "creado_en": "2026-10-02T17:04:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-12.webp",
+      "assets/demo/cotidiana-12.webp"
+    ]
   },
   {
     "id": "demo-13",
@@ -206,9 +446,29 @@
     "foto": "assets/demo/perfil-13.webp",
     "negocio": "En Buenas Patas",
     "publicacion": {
-      "texto": "Canelo disfrutó de un paseo suave, sin apuro y con muchas paradas para olfatear.",
-      "creado_en": "2026-11-29T14:36:00+00:00"
-    }
+      "texto": "Un ratito con Canelo en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-09-26T12:57:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-13.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Canelo en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-09-26T12:57:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-13.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-13.webp",
+        "texto": "Canelo se quedó apoyado en mi rodilla. Estos ratitos en la puerta de casa son los mejores.",
+        "creado_en": "2026-10-03T12:16:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-13.webp",
+      "assets/demo/cotidiana-13.webp"
+    ]
   },
   {
     "id": "demo-14",
@@ -222,9 +482,29 @@
     "foto": "assets/demo/perfil-14.webp",
     "negocio": "NutriVet Barrio",
     "publicacion": {
-      "texto": "Uma encontró un lugar tranquilo para mirar el jardín. Es la reina de las tardes silenciosas.",
-      "creado_en": "2026-11-29T14:39:00+00:00"
-    }
+      "texto": "Un ratito con Uma en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-09-19T09:04:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-14.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Uma en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-09-19T09:04:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-14.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-14.webp",
+        "texto": "Uma supervisando la preparación del té desde su banquito. No se pierde nada.",
+        "creado_en": "2026-11-26T17:11:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-14.webp",
+      "assets/demo/cotidiana-14.webp"
+    ]
   },
   {
     "id": "demo-15",
@@ -238,9 +518,29 @@
     "foto": "assets/demo/perfil-15.webp",
     "negocio": "Barba y Patas",
     "publicacion": {
-      "texto": "Otto nos acompañó a tomar aire al patio. Es imposible resistirse a esos bigotes.",
-      "creado_en": "2026-11-29T14:42:00+00:00"
-    }
+      "texto": "Un ratito con Otto en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-10-07T13:48:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-15.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Otto en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-10-07T13:48:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-15.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-15.webp",
+        "texto": "Tarde de cepillo con Otto en el patio. Después toca barrer, pero él quedó feliz.",
+        "creado_en": "2026-10-16T15:49:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-15.webp",
+      "assets/demo/cotidiana-15.webp"
+    ]
   },
   {
     "id": "demo-16",
@@ -255,9 +555,29 @@
     "negocio": "Bocados de Pavo",
     "producto_foto": "assets/demo/producto-16.webp",
     "publicacion": {
-      "texto": "Lía apareció justo a tiempo para su sesión de juego. La cañita con plumas nunca falla.",
-      "creado_en": "2026-11-29T14:45:00+00:00"
-    }
+      "texto": "Un ratito con Lía en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-11-05T09:44:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-16.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Lía en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-11-05T09:44:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-16.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-16.webp",
+        "texto": "Lía se instaló en mis piernas justo cuando iba a levantarme. Supongo que puedo esperar.",
+        "creado_en": "2026-11-17T10:37:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-16.webp",
+      "assets/demo/cotidiana-16.webp"
+    ]
   },
   {
     "id": "demo-17",
@@ -271,9 +591,29 @@
     "foto": "assets/demo/perfil-17.webp",
     "negocio": "Manto Sereno",
     "publicacion": {
-      "texto": "Pipo terminó el paseo con las orejas al viento y muchas ganas de volver a casa.",
-      "creado_en": "2026-11-29T14:48:00+00:00"
-    }
+      "texto": "Un ratito con Pipo en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-10-04T14:15:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-17.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Pipo en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-10-04T14:15:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-17.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-17.webp",
+        "texto": "El viento le despeinó todas las orejas a Pipo. Nos quedamos un rato más a la sombra.",
+        "creado_en": "2026-11-23T17:16:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-17.webp",
+      "assets/demo/cotidiana-17.webp"
+    ]
   },
   {
     "id": "demo-18",
@@ -287,9 +627,29 @@
     "foto": "assets/demo/perfil-18.webp",
     "negocio": "Huellas Activas",
     "publicacion": {
-      "texto": "Sasha exploró una ruta nueva con su correa. Volvimos temprano para evitar el calor.",
-      "creado_en": "2026-11-29T14:51:00+00:00"
-    }
+      "texto": "Un ratito con Sasha en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-09-18T13:06:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-18.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Sasha en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-09-18T13:06:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-18.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-18.webp",
+        "texto": "Descanso con Sasha después de caminar por el barrio. Ella ya está lista para otra vuelta.",
+        "creado_en": "2026-10-21T16:46:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-18.webp",
+      "assets/demo/cotidiana-18.webp"
+    ]
   },
   {
     "id": "demo-19",
@@ -303,9 +663,29 @@
     "foto": "assets/demo/perfil-19.webp",
     "negocio": "Vet en Casa",
     "publicacion": {
-      "texto": "Gala estrenó un rascador junto a la ventana. Ya tiene un nuevo puesto de observación.",
-      "creado_en": "2026-11-29T14:54:00+00:00"
-    }
+      "texto": "Un ratito con Gala en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-11-24T10:19:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-19.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Gala en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-11-24T10:19:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-19.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-19.webp",
+        "texto": "Gala y yo mirando pasar la tarde por la ventana. Nuestro panorama más tranquilo.",
+        "creado_en": "2026-11-29T13:46:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-19.webp",
+      "assets/demo/cotidiana-19.webp"
+    ]
   },
   {
     "id": "demo-20",
@@ -320,9 +700,29 @@
     "negocio": "La Galleta Canina",
     "producto_foto": "assets/demo/producto-20.webp",
     "publicacion": {
-      "texto": "Chispa aprendió a buscar su pelota entre las hojas. Cada salida se convierte en un juego.",
-      "creado_en": "2026-11-29T14:57:00+00:00"
-    }
+      "texto": "Un ratito con Chispa en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-10-11T09:48:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-20.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Chispa en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-10-11T09:48:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-20.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-20.webp",
+        "texto": "Chispa todavía quería jugar cuando yo ya estaba cansado. La pelota ganó otra vez.",
+        "creado_en": "2026-10-31T17:24:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-20.webp",
+      "assets/demo/cotidiana-20.webp"
+    ]
   },
   {
     "id": "demo-21",
@@ -336,9 +736,29 @@
     "foto": "assets/demo/perfil-21.webp",
     "negocio": "Visitas con Cariño",
     "publicacion": {
-      "texto": "Dante nos regaló una pausa en medio de la semana. Un paseo corto y buena compañía.",
-      "creado_en": "2026-11-29T15:00:00+00:00"
-    }
+      "texto": "Un ratito con Dante en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-10-01T09:29:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-21.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Dante en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-10-01T09:29:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-21.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-21.webp",
+        "texto": "Una pausa con Dante después del paseo. Nos quedamos mirando el barrio antes de volver a casa.",
+        "creado_en": "2026-10-27T11:43:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-21.webp",
+      "assets/demo/cotidiana-21.webp"
+    ]
   },
   {
     "id": "demo-22",
@@ -352,9 +772,29 @@
     "foto": "assets/demo/perfil-22.webp",
     "negocio": "Bienestar Vet",
     "publicacion": {
-      "texto": "Nina decidió acompañarnos mientras ordenábamos. Le encanta estar cerca, a su manera.",
-      "creado_en": "2026-11-29T15:03:00+00:00"
-    }
+      "texto": "Un ratito con Nina en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-09-23T11:50:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-22.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Nina en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-09-23T11:50:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-22.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-22.webp",
+        "texto": "Nina encontró la bolsa de papel mientras ordenaba. Ahora tengo una ayudante muy ocupada.",
+        "creado_en": "2026-11-13T15:10:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-22.webp",
+      "assets/demo/cotidiana-22.webp"
+    ]
   },
   {
     "id": "demo-23",
@@ -368,9 +808,29 @@
     "foto": "assets/demo/perfil-23.webp",
     "negocio": "Baño de Bosque",
     "publicacion": {
-      "texto": "Balú volvió del paseo y encontró su pelota favorita. Parece que todavía le queda energía.",
-      "creado_en": "2026-11-29T15:06:00+00:00"
-    }
+      "texto": "Un ratito con Balú en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-11-12T17:36:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-23.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Balú en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-11-12T17:36:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-23.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-23.webp",
+        "texto": "Balú llegó con su pelota y me interrumpió justo a tiempo. Salimos a estirar las piernas.",
+        "creado_en": "2026-11-19T19:22:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-23.webp",
+      "assets/demo/cotidiana-23.webp"
+    ]
   },
   {
     "id": "demo-24",
@@ -385,8 +845,28 @@
     "negocio": "Mar de Bigotes",
     "producto_foto": "assets/demo/producto-24.webp",
     "publicacion": {
-      "texto": "Cleo eligió un rincón al sol para descansar. En esta casa las siestas se toman muy en serio.",
-      "creado_en": "2026-11-29T15:09:00+00:00"
-    }
+      "texto": "Un ratito con Cleo en el patio. De esos momentos sencillos que dan ganas de guardar.",
+      "creado_en": "2026-10-29T15:55:00-03:00",
+      "id": "01",
+      "foto": "assets/demo/perfil-24.webp"
+    },
+    "publicaciones": [
+      {
+        "texto": "Un ratito con Cleo en el patio. De esos momentos sencillos que dan ganas de guardar.",
+        "creado_en": "2026-10-29T15:55:00-03:00",
+        "id": "01",
+        "foto": "assets/demo/perfil-24.webp"
+      },
+      {
+        "id": "02",
+        "foto": "assets/demo/cotidiana-24.webp",
+        "texto": "Cleo se tomó su tiempo para elegir un lugar al sol. Al final se quedó a mi lado.",
+        "creado_en": "2026-11-25T09:43:00-03:00"
+      }
+    ],
+    "fotos": [
+      "assets/demo/perfil-24.webp",
+      "assets/demo/cotidiana-24.webp"
+    ]
   }
 ]

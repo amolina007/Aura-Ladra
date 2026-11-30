@@ -1,0 +1,175 @@
+{
+  "herramienta": "image_gen integrada, sin API externa",
+  "uso": "Contenido ficticio exclusivo de dev. Fechas ilustrativas solicitadas por el usuario, no hechos reales.",
+  "prompt_comun": "Identity-preserve, photorealistic-natural. One new candid amateur smartphone social photo landscape 4:3. Preserve exact adult face, hair, age, glasses and exact pet coat, markings and build from reference. Change pose, clothes and everyday context in Maipu Chile. Imperfect composition, ordinary clutter, mild grain and handheld softness. No studio light, cinematic bokeh, beauty smoothing, words, watermarks, branding, dates, collages or split panels. Coherent anatomy.",
+  "variantes": [
+    {
+      "perfil": "demo-01",
+      "referencia": "assets/demo/perfil-01.webp",
+      "escena": "living-room floor with tennis ball and golden retriever; warm faded filter",
+      "archivo": "assets/demo/cotidiana-01.webp",
+      "sha256": "e1c9ab10c28beec826722657a9a6c2373b75db71f24b3a463dbb59bbbadc33f4"
+    },
+    {
+      "perfil": "demo-02",
+      "referencia": "assets/demo/perfil-02.webp",
+      "escena": "kitchen table with black and white cat in cardboard box",
+      "archivo": "assets/demo/cotidiana-02.webp",
+      "sha256": "b55d1de07b8e75e104f7dad6a8c50c3a693294a6fbab450133721f00685c1e61"
+    },
+    {
+      "perfil": "demo-03",
+      "referencia": "assets/demo/perfil-03.webp",
+      "escena": "park bench with terrier sniffing her sleeve",
+      "archivo": "assets/demo/cotidiana-03.webp",
+      "sha256": "3335ac77713e16943615c6b24656ee32643c7b8dca2a2dbd3b10dd625de45bde"
+    },
+    {
+      "perfil": "demo-04",
+      "referencia": "assets/demo/perfil-04.webp",
+      "escena": "grass rest and border collie drinking water",
+      "archivo": "assets/demo/cotidiana-04.webp",
+      "sha256": "60a30b39e9d0c5b8ecd600804f128fd82fe08577a76782e3a614ba4fe2a049ff"
+    },
+    {
+      "perfil": "demo-05",
+      "referencia": "assets/demo/perfil-05.webp",
+      "escena": "sofa and orange cat kneading blanket; warm faded filter",
+      "archivo": "assets/demo/cotidiana-05.webp",
+      "sha256": "053cdc2c54ba71219359c6152bc7100275c26570ffff08071c6726b8c27440e0"
+    },
+    {
+      "perfil": "demo-06",
+      "referencia": "assets/demo/perfil-06.webp",
+      "escena": "muddy patio doorway and white poodle with towel",
+      "archivo": "assets/demo/cotidiana-06.webp",
+      "sha256": "33b160b772266d1044d269b71cb71b629e69f5899626fc8cf04648795235f833"
+    },
+    {
+      "perfil": "demo-07",
+      "referencia": "assets/demo/perfil-07.webp",
+      "escena": "beagle sniffing leaves on neighborhood walk",
+      "archivo": "assets/demo/cotidiana-07.webp",
+      "sha256": "f9c4f4476c39dbd58f95a5823fa26efa9067d4c3bd0ed7e0fabe6f6b3e967386"
+    },
+    {
+      "perfil": "demo-08",
+      "referencia": "assets/demo/perfil-08.webp",
+      "escena": "reading on armchair with calico cat; cool soft filter",
+      "archivo": "assets/demo/cotidiana-08.webp",
+      "sha256": "c7b9e43766cabd85ea4eb77ca32bc70b5845308e5ee2544703ca1d19466c31e2"
+    },
+    {
+      "perfil": "demo-09",
+      "referencia": "assets/demo/perfil-09.webp",
+      "escena": "tying shoelace beside dachshund",
+      "archivo": "assets/demo/cotidiana-09.webp",
+      "sha256": "737d68c3ff64697b3194c0fb3d8a1afba0431f128005135a36dd4961973e4efd"
+    },
+    {
+      "perfil": "demo-10",
+      "referencia": "assets/demo/perfil-10.webp",
+      "escena": "home desk with tabby cat on notebook",
+      "archivo": "assets/demo/cotidiana-10.webp",
+      "sha256": "ddc1b9228ac3633e456991d881d932863dfae221092555762e461b10304fd5da"
+    },
+    {
+      "perfil": "demo-11",
+      "referencia": "assets/demo/perfil-11.webp",
+      "escena": "blanket picnic with yellow Labrador",
+      "archivo": "assets/demo/cotidiana-11.webp",
+      "sha256": "e2c53964244a0542ffe111f6f4ef657510e1def9b755f9eed527a7e9a336b7d1"
+    },
+    {
+      "perfil": "demo-12",
+      "referencia": "assets/demo/perfil-12.webp",
+      "escena": "floor play with white cat and fabric mouse",
+      "archivo": "assets/demo/cotidiana-12.webp",
+      "sha256": "dc3f4d8effd71a07fb535fbb4189b7bb9d5fea766bbf476f1d60a6ad1c5171cc"
+    },
+    {
+      "perfil": "demo-13",
+      "referencia": "assets/demo/perfil-13.webp",
+      "escena": "front doorstep with mixed breed dog; warm faded filter",
+      "archivo": "assets/demo/cotidiana-13.webp",
+      "sha256": "a5b068737537776566e5478f7482472fd36b94eec9fa221d1baa437ff51c1334"
+    },
+    {
+      "perfil": "demo-14",
+      "referencia": "assets/demo/perfil-14.webp",
+      "escena": "making tea while Siamese cat watches",
+      "archivo": "assets/demo/cotidiana-14.webp",
+      "sha256": "eb08967a717d3d6535a3d04c3e0db803ba7427dc3f08ec1b59389996f7d0fc9f"
+    },
+    {
+      "perfil": "demo-15",
+      "referencia": "assets/demo/perfil-15.webp",
+      "escena": "brushing schnauzer on patio; desaturated filter",
+      "archivo": "assets/demo/cotidiana-15.webp",
+      "sha256": "3c717e372a74306a98f185eeb02b7fe760a43aa442c76aa6c7f9bd33a7534481"
+    },
+    {
+      "perfil": "demo-16",
+      "referencia": "assets/demo/perfil-16.webp",
+      "escena": "couch rest with ginger cat",
+      "archivo": "assets/demo/cotidiana-16.webp",
+      "sha256": "7dacb5036a50f3a4c18353b614aa67c5a26bd4f96be84a885219ac1d90bcaf9e"
+    },
+    {
+      "perfil": "demo-17",
+      "referencia": "assets/demo/perfil-17.webp",
+      "escena": "cocker spaniel with wind in ears",
+      "archivo": "assets/demo/cotidiana-17.webp",
+      "sha256": "e02c2185e35b37146b8992afc4740cd917da9ee1ffe30e98c5fbcb89d8f33806"
+    },
+    {
+      "perfil": "demo-18",
+      "referencia": "assets/demo/perfil-18.webp",
+      "escena": "park bench water break with husky",
+      "archivo": "assets/demo/cotidiana-18.webp",
+      "sha256": "a5d2507e410798af2922371a7b2b9d05fd100eee26b2509f5fe05af6fd519c00"
+    },
+    {
+      "perfil": "demo-19",
+      "referencia": "assets/demo/perfil-19.webp",
+      "escena": "window watching with black cat; vintage warm filter",
+      "archivo": "assets/demo/cotidiana-19.webp",
+      "sha256": "a2e7b49bd77442c1b4b8afee73951c344cde4afd4227ce5bed5ef28505e97a32"
+    },
+    {
+      "perfil": "demo-20",
+      "referencia": "assets/demo/perfil-20.webp",
+      "escena": "Jack Russell offering a tennis ball",
+      "archivo": "assets/demo/cotidiana-20.webp",
+      "sha256": "e6e4ecb015809910426b26543ebbafd9fcc2bcbf107f50b172f09a58458b61b1"
+    },
+    {
+      "perfil": "demo-21",
+      "referencia": "assets/demo/perfil-21.webp",
+      "escena": "sidewalk rest with shiba inu; cool faded filter",
+      "archivo": "assets/demo/cotidiana-21.webp",
+      "sha256": "d95646c783355f376a817f49a307f1a5c1b5539bef0134a7502bee0f928f1c35"
+    },
+    {
+      "perfil": "demo-22",
+      "referencia": "assets/demo/perfil-22.webp",
+      "escena": "tortoiseshell exploring paper shopping bag",
+      "archivo": "assets/demo/cotidiana-22.webp",
+      "sha256": "72bd6b90d2a71e5e5b27344e8ad648bb9f967a5fb0331b9adb43bc8149d1ef3f"
+    },
+    {
+      "perfil": "demo-23",
+      "referencia": "assets/demo/perfil-23.webp",
+      "escena": "chocolate Labrador playing ball at park",
+      "archivo": "assets/demo/cotidiana-23.webp",
+      "sha256": "f738a08c4f657e12c4878723d3bed3fc8c066c95f4075263fb3943e6a4d36a93"
+    },
+    {
+      "perfil": "demo-24",
+      "referencia": "assets/demo/perfil-24.webp",
+      "escena": "reading with ragdoll cat on couch",
+      "archivo": "assets/demo/cotidiana-24.webp",
+      "sha256": "3800e488871227591a4bc707749b508364031cea45a15101d54e06c58873b541"
+    }
+  ]
+}

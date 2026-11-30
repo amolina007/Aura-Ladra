@@ -16,8 +16,8 @@ async function app(saved=null){
  if(saved)for(const [k,v] of Object.entries(saved))w.localStorage.setItem(k,v);
  w.eval(feedCode);w.eval(redCode);w.eval(code);await w.ladraDemo.ready;return d;
 }
-test('feed integra 24 publicaciones con fotos, sin controles de autor ni llamadas remotas',async()=>{
- const d=await app();const w=d.window;const posts=w.document.querySelectorAll('[data-post-id^="demo-post-"]');assert.equal(posts.length,24);assert.equal(w.auraLadraFeed.posts().filter(p=>p.demo).length,24);
+test('feed integra 48 publicaciones con fotos, sin controles de autor ni llamadas remotas',async()=>{
+ const d=await app();const w=d.window;const posts=w.document.querySelectorAll('[data-post-id^="demo-post-"]');assert.equal(posts.length,48);assert.equal(w.auraLadraFeed.posts().filter(p=>p.demo).length,48);
  for(const post of posts){assert.equal(post.querySelectorAll('.fd-medio img').length,1);assert.ok(post.querySelector('.fd-texto').textContent.length>30);assert.equal(post.querySelectorAll('.fd-local,[data-feed-editar],[data-feed-eliminar]').length,0);assert.equal(post.querySelectorAll('[data-demo-follow]').length,1);}
  assert.equal(w.document.querySelector('[data-feed-lista]').textContent.includes('Guardada solo'),false);w.close();
 });
@@ -34,3 +34,11 @@ test('seguimientos demo quedan separados por cuenta y no duplican mascotas',asyn
  const d=await app();const w=d.window;let user='cuenta-a';w.auraLadraRed={sesion:()=>({user:{id:user}})};w.ladraDemo.seguir('demo-02');assert.equal(w.ladraDemo.seguidos().length,1);
  user='cuenta-b';assert.equal(w.ladraDemo.seguidos().length,0);user='cuenta-a';assert.equal(w.ladraDemo.seguidos().length,1);w.ladraDemo.seguir('demo-02');assert.equal(w.ladraDemo.seguidos().length,0);assert.equal(w.ladraDemo.seguir('inexistente'),false);w.close();
 });
+
+ test('Historial fijo con dos fotos por mascota, IDs únicos y fechas de distintos meses',async()=>{
+ const d=setup('dev.convergenciaaura.cl');await d.window.ladraDemo.ready;const posts=d.window.ladraDemo.publicaciones;
+ assert.equal(new Set(posts.map(p=>p.id)).size,48);assert.equal(new Set(posts.map(p=>p.creado.slice(0,10))).size,48);
+ assert.deepEqual([...new Set(posts.map(p=>p.creado.slice(0,7)))].sort(),['2026-09','2026-10','2026-11']);
+ for(const row of rows){assert.equal(posts.filter(p=>p.perfilId===row.id).length,2);d.window.ladraDemo.abrir(row.id);assert.equal(d.window.document.querySelectorAll('.demo-profile-post img').length,2);assert.equal(d.window.document.querySelectorAll('.demo-badge').length,1);}
+ d.window.close();
+ });

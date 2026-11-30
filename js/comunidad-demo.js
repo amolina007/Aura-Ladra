@@ -7,6 +7,7 @@
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const money = n => '$' + Number(n).toLocaleString('es-CL');
   const photo = p => new URL(p.foto, document.baseURI).href;
+  const publicaciones = p => (Array.isArray(p.publicaciones) ? p.publicaciones : [p.publicacion]).filter(Boolean);
   const key = () => 'ladra.demo.seguidos.v1.' + (window.auraLadraRed?.sesion?.()?.user?.id || 'visitante');
   const followed = () => { try { const ids=JSON.parse(localStorage.getItem(key()) || '[]'); return new Set(Array.isArray(ids) ? ids.filter(id=>api.personas.some(p=>p.id===id)) : []); } catch { return new Set(); } };
   api.seguidos = () => api.personas.filter(p=>followed().has(p.id));
@@ -39,12 +40,22 @@
       dialog.addEventListener('click', e => { if (e.target === dialog || e.target.closest('[data-demo-close]')) dialog.close(); });
     }
     dialog.innerHTML = `<button class="demo-close" aria-label="Cerrar perfil" data-demo-close>×</button><img class="demo-portrait" src="${esc(photo(p))}" alt="${esc(p.nombre)} junto a ${esc(p.mascota)}"><div class="demo-profile-body"><div class="demo-profile-heading"><h2 id="demo-profile-name">${esc(p.nombre)}</h2><span class="demo-badge">Demo</span></div><p class="demo-muted">${esc(p.zona)} · Maipú</p><h3>Mi mascota</h3><div class="demo-pet-line"><img src="${esc(photo(p))}" alt="${esc(p.mascota)}"><div><strong>${esc(p.mascota)}</strong><p class="demo-muted">${p.especie === 'gato' ? 'Gato' : 'Perro'} · ${esc(p.zona)}</p></div></div>${followButton(p)}<h3>${esc(p.negocio)}</h3><p>${esc(p.categoria)}</p><div class="demo-offer"><strong>${esc(p.oferta)}</strong><span>${money(p.precio)}</span></div><p class="demo-muted">${p.categoria === 'Comida' ? 'Porciones pequeñas, ingredientes simples y entrega coordinada en el barrio.' : 'Atención personalizada, con horario acordado y cuidado para cada mascota.'}</p></div>`;
+    const gallery=document.createElement('section');gallery.className='demo-posts';gallery.setAttribute('aria-label','Publicaciones de '+p.nombre);
+    const heading=document.createElement('h3');heading.textContent='Publicaciones';gallery.append(heading);
+    for(const post of [...publicaciones(p)].sort((a,b)=>Date.parse(b.creado_en)-Date.parse(a.creado_en))){
+      const article=document.createElement('article');article.className='demo-profile-post';
+      const img=document.createElement('img');img.src=photo({foto:post.foto||p.foto});img.alt=p.nombre+' con '+p.mascota;img.loading='lazy';
+      const text=document.createElement('p');text.textContent=post.texto;
+      const date=document.createElement('time');date.dateTime=post.creado_en;date.textContent=new Date(post.creado_en).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric',timeZone:'America/Santiago'});
+      article.append(img,text,date);gallery.append(article);
+    }
+    dialog.querySelector('.demo-profile-body').append(gallery);
     if (!dialog.open) dialog.showModal();
   };
   document.addEventListener('click', e => { const follow=e.target.closest('[data-demo-follow]'); if(follow){if(!api.seguir(follow.dataset.demoFollow)){follow.textContent='No se pudo guardar';}return;} const b = e.target.closest('[data-demo-profile]'); if (b) api.abrir(b.dataset.demoProfile); });
   api.ready = fetch(new URL('data/comunidad-demo.json', document.baseURI)).then(r => {if (!r.ok) throw Error('Catálogo no disponible');return r.json();}).then(rows => {
     api.personas = rows;
-    api.publicaciones = rows.map(p=>({id:`demo-post-${p.id}`,demo:true,perfilId:p.id,tipo:'post',autor:p.nombre,mascota:{id:p.id,nombre:p.mascota,especie:p.especie,foto_url:photo(p)},imagen:photo(p),texto:p.publicacion.texto,creado:p.publicacion.creado_en,likes:0}));
+    api.publicaciones = rows.flatMap(p=>publicaciones(p).map((post,i)=>({id:`demo-post-${p.id}${i===0?'':'-'+post.id}`,demo:true,perfilId:p.id,tipo:'post',autor:p.nombre,mascota:{id:p.id,nombre:p.mascota,especie:p.especie,foto_url:photo(p)},imagen:photo({foto:post.foto||p.foto}),texto:post.texto,creado:post.creado_en,likes:0})));
     const cats = {Veterinaria:'veterinaria',Peluquería:'estetica',Paseos:'paseos',Cuidado:'cuidado'};
     api.servicios = rows.filter(p => p.categoria !== 'Comida').map(p => ({id:p.id,propietario_id:p.id,publicado:true,titulo:p.oferta,prestador:p.negocio,categoria:cats[p.categoria],zona:p.zona,modalidad:p.categoria === 'Paseos' ? 'aire_libre' : 'local',precio_clp:p.precio,precio_tipo:'desde',foto_url:photo(p),descripcion:p.oferta}));
     api.productos = rows.filter(p => p.categoria === 'Comida').map(p => ({id:p.id,vendedor_alias:p.negocio,titulo:p.oferta,descripcion:p.oferta,categoria:'alimento',condicion:'nuevo',precio_clp:p.precio,comuna:'Maipú',entrega:'Coordinada en el barrio',foto_path:p.producto_foto || p.foto,stock:8,estado:'publicado',variantes:'Porción individual'}));

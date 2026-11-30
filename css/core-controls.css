@@ -1,0 +1,12 @@
+/* Mismo acceso compartido que Ritmos, junto a la campana. */
+.core-campana { display:inline-flex; align-items:center; flex-wrap:nowrap; gap:8px; }
+html body .core-campana>a.core-campana__inicio[data-core-inicio] {
+  display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  box-sizing:border-box; height:44px; min-height:44px; min-width:56px; margin:0;
+  padding:0 12px; border:1px solid #52726f; border-radius:12px;
+  background:#163b3a; color:#b6f7e2; font:700 13px/1 system-ui,sans-serif;
+  text-decoration:none; white-space:nowrap; cursor:pointer;
+}
+html body .core-campana>a.core-campana__inicio[data-core-inicio]:hover { background:#24534e; color:#e8fff8; }
+.core-campana a.core-campana__inicio:focus-visible { outline:2px solid #287c52; outline-offset:3px; }
+.core-campana>.core-campana__btn { box-sizing:border-box; width:44px; height:44px; flex:0 0 44px; border:1px solid #52726f; border-radius:12px; background:#f0f6f2; cursor:pointer; }
