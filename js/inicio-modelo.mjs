@@ -1,0 +1,42 @@
+export const etiquetasCuidado={comida:'Comida',paseo:'Paseo',cepillado:'Cepillado'};
+export function fechaLocal(date=new Date()){
+ return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+export function campo(texto,nombre){
+ const linea=String(texto||'').split('\n').find(l=>l.startsWith(nombre+':'));
+ return linea?linea.slice(nombre.length+1).trim():'';
+}
+export function mascotasDisponibles(estado){return (estado?.integrantes||[]).filter(p=>p.clase==='animal'&&!p.oculta&&!p.memoria&&(p.propio||(p.relaciones||[]).some(r=>r.estado==='confirmado'&&['familia','tutor','cuidador'].includes(r.tipo))));}
+export function participa(momento,animalId){return (momento.participantes||[]).some(p=>p.clave==='animal:'+animalId);}
+export function cuidadoDelMomento(m){return Object.keys(etiquetasCuidado).find(k=>campo(m.texto,'Cuidado')===etiquetasCuidado[k])||null;}
+export function registros(estado,animalId){return (estado?.momentos||[]).filter(m=>m.es_mio&&(!animalId||participa(m,animalId))&&!(cuidadoDelMomento(m)&&campo(m.texto,'Estado')==='pendiente')).sort((a,b)=>`${b.fecha || ''}${b.creado_en || ''}`.localeCompare(`${a.fecha || ''}${a.creado_en || ''}`));}
+export function cuidadoActual(estado,animalId,tarea,dia=fechaLocal()){
+ return (estado?.momentos||[]).filter(m=>m.es_mio&&m.fecha===dia&&participa(m,animalId)&&cuidadoDelMomento(m)===tarea).sort((a,b)=>String(b.creado_en).localeCompare(String(a.creado_en)))[0]||null;
+}
+export function constancia(estado,animalId,hoy=new Date()){
+ const fecha=fechaLocal(hoy),lunes=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate(),12);
+ lunes.setDate(lunes.getDate()-((lunes.getDay()+6)%7));
+ const diasConActividad=new Set(registros(estado,animalId).map(m=>m.fecha));
+ return Array.from({length:7},(_,i)=>{const d=new Date(lunes);d.setDate(d.getDate()+i);const iso=fechaLocal(d);return {fecha:iso,letra:['L','M','M','J','V','S','D'][i],futuro:iso>fecha,activo:iso<=fecha&&diasConActividad.has(iso),hoy:iso===fecha};});
+}
+export function reloj(segundos){const n=Math.max(0,Math.floor(segundos));return (n>=3600?String(Math.floor(n/3600)).padStart(2,'0')+':':'')+String(Math.floor(n/60)%60).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
+export function posicionValida(p){return p&&Number.isFinite(p.latitud)&&Math.abs(p.latitud)<=90&&Number.isFinite(p.longitud)&&Math.abs(p.longitud)<=180;}
+export function crearPaseo({storage,ahora=()=>Date.now()}={}){
+ let usuario=null,paseo=null,persistido=true;
+ const clave=u=>'ladra.paseo.activo.v1.'+u;
+ function guardar(){try{if(!storage)throw Error('Sin almacenamiento');if(usuario&&paseo)storage.setItem(clave(usuario),JSON.stringify(paseo));persistido=true;}catch{persistido=false;}}
+ function cambiarCuenta(uid){
+  if(usuario===uid&&paseo)return;
+  if(usuario&&usuario!==uid){try{storage?.removeItem(clave(usuario));}catch{/* El borrador deja de mostrarse aunque falle el almacenamiento. */}}
+  usuario=uid||null;paseo=null;if(!usuario)return;
+  try{const p=JSON.parse(storage?.getItem(clave(usuario))||'null');if(p?.usuario===usuario&&typeof p.animalId==='string'&&Number.isFinite(p.inicio)&&p.inicio<=ahora()+60000&&Number.isFinite(p.acumulado)&&p.acumulado>=0&&typeof p.pausado==='boolean'&&(p.pausado?p.desde===null:Number.isFinite(p.desde))&&(p.fin===null||Number.isFinite(p.fin))){paseo=p;if(!posicionValida(p.posicion))paseo.posicion=null;}}catch{/* Un borrador ilegible no se usa como actividad. */}
+ }
+ const segundos=()=>paseo?Math.floor((paseo.acumulado+(!paseo.pausado?Math.max(0,ahora()-paseo.desde):0))/1000):0;
+ function empezar(uid,animalId){if(!uid||!animalId)throw Error('Elige una mascota con tu sesión.');if(usuario!==uid)cambiarCuenta(uid);if(paseo)return paseo;paseo={usuario:uid,animalId,inicio:ahora(),desde:ahora(),acumulado:0,pausado:false,fin:null,posicion:null};guardar();return paseo;}
+ function pausar(){if(!paseo||paseo.pausado)return;paseo.acumulado+=Math.max(0,ahora()-paseo.desde);paseo.desde=null;paseo.pausado=true;guardar();}
+ function reanudar(){if(!paseo||!paseo.pausado)return;paseo.desde=ahora();paseo.pausado=false;paseo.fin=null;guardar();}
+ function terminar(){if(!paseo)return;pausar();paseo.fin=ahora();guardar();return paseo;}
+ function ubicar(p,uid,inicio){if(!paseo||uid!==usuario||paseo.inicio!==inicio||!posicionValida(p))return false;paseo.posicion={latitud:p.latitud,longitud:p.longitud,precision:Number.isFinite(p.precision)?p.precision:null};guardar();return true;}
+ function descartar(){if(usuario){try{storage?.removeItem(clave(usuario));}catch{}}paseo=null;}
+ return {cambiarCuenta,empezar,pausar,reanudar,terminar,ubicar,descartar,segundos,actual:()=>paseo,persistido:()=>persistido};
+}

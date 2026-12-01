@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="css/ventas.css?v=1">
 <link rel="stylesheet" href="css/comunidad-demo.css?v=feed-seguir-1">
 <link rel="stylesheet" href="css/core-controls.css">
+<link rel="stylesheet" href="css/inicio.css?v=dia-mascotas-1">
 </head>
 <body>
 <div class="paw-backdrop" aria-hidden="true">
@@ -78,20 +79,45 @@
     <section class="home-dashboard section" id="inicio" data-vista-de="inicio" data-home-dashboard aria-labelledby="home-title">
       <div class="home-dashboard-shell">
         <header class="home-dashboard-heading">
-          <div><p class="home-kicker">INICIO · MAIPÚ</p><h1 id="home-title">Hola, ¿cómo están?</h1><p>Un lugar para llevar el día a día con tus mascotas.</p></div>
+          <div><h1 id="home-title">Hola</h1><p data-home-subtitle>Hoy con tus mascotas</p></div>
+          <span class="home-exp" data-home-exp hidden></span>
         </header>
-        <section class="home-panel home-pets-panel" aria-labelledby="home-pets-title">
-          <div class="home-section-heading"><h2 id="home-pets-title">Mis mascotas</h2><span data-home-pet-count></span></div>
+        <div class="home-pet-bar">
           <div class="home-pets-list" data-home-pets aria-live="polite"><p class="home-muted">Cargando tus mascotas…</p></div>
+          <a class="home-add-pet" href="#mi-espacio">＋ Agregar mascota</a>
+        </div>
+        <section class="home-panel home-walk-panel" aria-labelledby="home-walk-title">
+          <div class="home-walk-main">
+            <img class="home-park" src="assets/inicio-parque.svg" width="360" height="270" alt="">
+            <div class="home-walk-content">
+              <h2 id="home-walk-title">¿Salimos a pasear?</h2>
+              <span class="home-walk-status" data-home-walk-status>○ Sin paseo activo</span>
+              <output class="home-walk-clock" data-home-clock aria-label="Duración del paseo" hidden>00:00</output>
+              <button class="home-walk-start" data-home-start type="button" disabled>Iniciar paseo</button>
+              <div class="home-walk-actions" data-home-walk-actions hidden><button type="button" data-home-pause>Pausar</button><button type="button" data-home-finish>Terminar</button></div>
+              <button class="home-text-button" data-home-open-activity type="button">Registrar otra actividad</button>
+            </div>
+          </div>
+          <div class="home-walk-features"><span><b>◷ Duración</b>Registra el tiempo.</span><span><b>⌖ Ubicación</b>Guarda el lugar del paseo.</span><span><b>♧ Socialización</b>Anota si conoció otros perros.</span></div>
+          <p class="home-walk-location home-muted" data-home-location hidden></p>
+          <div class="home-discard" data-home-discard-area hidden><button type="button" class="home-text-button" data-home-discard>Descartar paseo</button><span data-home-discard-confirm hidden>¿Descartar el paseo sin guardar? <button type="button" data-home-discard-yes>Sí, descartar</button><button type="button" data-home-discard-no>Volver</button></span></div>
         </section>
-        <section class="home-day-card" aria-labelledby="home-day-title">
-          <div class="home-day-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg></div>
-          <div><h2 id="home-day-title">Hoy con ellos</h2><p data-home-day-summary>Registra un paseo, juego o cuidado para ver tu resumen aquí.</p></div>
+        <section class="home-panel home-care-panel" aria-labelledby="home-care-title">
+          <h2 id="home-care-title">Cuidados de hoy</h2>
+          <div class="home-care-list" data-home-care></div>
+          <p class="home-form-message" data-home-care-message role="status" aria-live="polite"></p>
         </section>
-        <section class="home-panel home-activity-panel" aria-labelledby="home-activity-title">
-          <div class="home-section-heading home-activity-heading"><h2 id="home-activity-title">Actividad reciente</h2><button class="home-register-button" type="button" data-home-open-activity>＋ Registrar actividad</button></div>
-          <div class="home-activity-list" data-home-activity-list aria-live="polite"><p class="home-muted">Tus paseos y cuidados aparecerán aquí.</p></div>
+        <section class="home-panel home-latest-panel" aria-labelledby="home-activity-title">
+          <h2 id="home-activity-title">Último registro</h2>
+          <div data-home-activity-list aria-live="polite"><p class="home-muted">Tus paseos y cuidados aparecerán aquí.</p></div>
         </section>
+        <section class="home-panel home-streak-panel" aria-labelledby="home-streak-title">
+          <h2 id="home-streak-title">Tu constancia</h2>
+          <div class="home-week" data-home-week></div>
+          <p class="home-streak-summary" data-home-streak-summary>Esta semana</p>
+        </section>
+        <section class="home-panel home-health-panel" aria-label="Carnet de vacunas"><span class="home-health-icon" aria-hidden="true">♡</span><h2>Carnet de vacunas</h2><button class="home-text-button" type="button" data-home-health disabled>Revisar fecha <span aria-hidden="true">›</span></button></section>
+        <p class="home-screen-message home-muted" data-home-screen-message role="status" aria-live="polite"></p>
       </div>
     </section>
 
@@ -720,9 +746,14 @@
       </fieldset>
       <label class="home-field"><span>Nota (opcional)</span><textarea name="nota" rows="3" maxlength="300" placeholder="Algo que quieras recordar"></textarea></label>
       <p class="home-private-note">Este registro queda privado en tu cuenta.</p>
+      <p class="home-private-note" data-home-captured-location hidden></p>
       <p class="home-form-message" data-home-activity-message role="status" aria-live="polite"></p>
       <button class="home-register-submit" type="submit">Guardar actividad</button>
     </form>
+  </dialog>
+
+  <dialog class="home-activity-dialog" data-home-detail-dialog aria-labelledby="home-detail-title">
+    <div class="home-activity-form"><header class="home-dialog-heading"><div><p class="home-kicker">TU REGISTRO PRIVADO</p><h2 id="home-detail-title">Actividad</h2></div><button type="button" class="home-dialog-close" data-home-detail-close aria-label="Cerrar">×</button></header><div data-home-detail-content></div></div>
   </dialog>
 
   <footer class="site-footer">
@@ -1109,7 +1140,7 @@
 <script src="js/encuentros.js"></script>
 <script src="js/arbol.js"></script>
 <script src="js/vistas.js?v=negocios-ladra-feed-local-2"></script>
-<script src="js/inicio.js?v=inicio-actividad-1"></script>
+<script src="js/inicio.js?v=dia-mascotas-1"></script>
 <script src="js/login-google.js?v=1"></script>
 <script src="js/tienda-transferencia.js?v=entregas-2"></script>
 <script src="js/tienda.js?v=stock-vendedor-1"></script>
