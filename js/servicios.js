@@ -40,7 +40,7 @@
     : error?.code === '42501' ? 'Tu cuenta no tiene permiso para esta acción. Vuelve a iniciar sesión e inténtalo de nuevo.' : fallback;
   const cover = (service) => {
     const photo = safePhoto(service.foto_url);
-    return `<div class="service-cover" data-category="${escape(service.categoria)}"><span aria-hidden="true">${categories[service.categoria]?.[1] || '🐾'}</span>${photo ? `<img src="${escape(photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</div>`;
+    return `<div class="service-cover" data-category="${escape(service.categoria)}"><span aria-hidden="true">${categories[service.categoria]?.[1] || '🐾'}</span>${photo ? `<img src="${escape(photo)}" alt="${escape(service.foto_alt || service.titulo)}" loading="lazy" referrerpolicy="no-referrer">` : ''}</div>`;
   };
   const wireImages = (container) => container.querySelectorAll('.service-cover img').forEach(img => img.addEventListener('error', () => img.remove(), { once: true }));
   const show = (dlg, from) => { opener = from || document.activeElement; if (!dlg.open) dlg.showModal(); };

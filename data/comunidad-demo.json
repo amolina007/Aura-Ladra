@@ -33,7 +33,11 @@
     "fotos": [
       "assets/demo/perfil-01.webp",
       "assets/demo/cotidiana-01.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-01.webp",
+    "oferta_foto_alt": "Cepillado y arreglo del manto de un perro en peluquería",
+    "oferta_descripcion": "Baño, secado y arreglo del manto según el tipo de pelo de tu mascota.",
+    "oferta_modalidad": "local"
   },
   {
     "id": "demo-02",
@@ -69,7 +73,11 @@
     "fotos": [
       "assets/demo/perfil-02.webp",
       "assets/demo/cotidiana-02.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-10.webp",
+    "oferta_foto_alt": "Revisión veterinaria de un gato en consulta",
+    "oferta_descripcion": "Consulta general para revisar el estado de tu mascota y conversar sobre sus cuidados.",
+    "oferta_modalidad": "local"
   },
   {
     "id": "demo-03",
@@ -106,7 +114,9 @@
     "fotos": [
       "assets/demo/perfil-03.webp",
       "assets/demo/cotidiana-03.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/producto-03.webp",
+    "oferta_foto_alt": "Bocados de pollo en porción para mascotas"
   },
   {
     "id": "demo-04",
@@ -142,7 +152,11 @@
     "fotos": [
       "assets/demo/perfil-04.webp",
       "assets/demo/cotidiana-04.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-12.webp",
+    "oferta_foto_alt": "Perros paseando con arnés y correa en un parque",
+    "oferta_descripcion": "Paseo acompañado por el barrio, con pausas para olfatear y tomar agua.",
+    "oferta_modalidad": "aire_libre"
   },
   {
     "id": "demo-05",
@@ -178,7 +192,11 @@
     "fotos": [
       "assets/demo/perfil-05.webp",
       "assets/demo/cotidiana-05.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-10.webp",
+    "oferta_foto_alt": "Control preventivo de un gato en una consulta veterinaria",
+    "oferta_descripcion": "Control preventivo felino y revisión de hábitos de cuidado.",
+    "oferta_modalidad": "local"
   },
   {
     "id": "demo-06",
@@ -214,7 +232,11 @@
     "fotos": [
       "assets/demo/perfil-06.webp",
       "assets/demo/cotidiana-06.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-17.webp",
+    "oferta_foto_alt": "Baño cuidadoso de un perro en una peluquería",
+    "oferta_descripcion": "Baño, secado y cepillado para mantener limpio y cómodo el pelaje.",
+    "oferta_modalidad": "local"
   },
   {
     "id": "demo-07",
@@ -251,7 +273,9 @@
     "fotos": [
       "assets/demo/perfil-07.webp",
       "assets/demo/cotidiana-07.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/producto-07.webp",
+    "oferta_foto_alt": "Galletas de avena en porción para mascotas"
   },
   {
     "id": "demo-08",
@@ -287,7 +311,11 @@
     "fotos": [
       "assets/demo/perfil-08.webp",
       "assets/demo/cotidiana-08.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-13.webp",
+    "oferta_foto_alt": "Cuidador reponiendo agua para mascotas en casa",
+    "oferta_descripcion": "Visita a domicilio para reponer agua y alimento y acompañar a tu mascota.",
+    "oferta_modalidad": "domicilio"
   },
   {
     "id": "demo-09",
@@ -323,7 +351,11 @@
     "fotos": [
       "assets/demo/perfil-09.webp",
       "assets/demo/cotidiana-09.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-01.webp",
+    "oferta_foto_alt": "Cepillado del pelo largo de un perro en una peluquería",
+    "oferta_descripcion": "Cepillado y arreglo de manto, con atención a los nudos y al tipo de pelo.",
+    "oferta_modalidad": "local"
   },
   {
     "id": "demo-10",
@@ -359,7 +391,11 @@
     "fotos": [
       "assets/demo/perfil-10.webp",
       "assets/demo/cotidiana-10.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-10.webp",
+    "oferta_foto_alt": "Gato tranquilo durante una revisión veterinaria",
+    "oferta_descripcion": "Control veterinario orientado al bienestar y los cuidados de gatos.",
+    "oferta_modalidad": "local"
   },
   {
     "id": "demo-11",
@@ -396,7 +432,9 @@
     "fotos": [
       "assets/demo/perfil-11.webp",
       "assets/demo/cotidiana-11.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/producto-11.webp",
+    "oferta_foto_alt": "Premios de salmón en porción para mascotas"
   },
   {
     "id": "demo-12",
@@ -432,7 +470,11 @@
     "fotos": [
       "assets/demo/perfil-12.webp",
       "assets/demo/cotidiana-12.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-12.webp",
+    "oferta_foto_alt": "Paseo de perros por un sendero del barrio",
+    "oferta_descripcion": "Paseo por plazas y calles del barrio, con ritmo acordado para cada mascota.",
+    "oferta_modalidad": "aire_libre"
   },
   {
     "id": "demo-13",
@@ -468,7 +510,11 @@
     "fotos": [
       "assets/demo/perfil-13.webp",
       "assets/demo/cotidiana-13.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-13.webp",
+    "oferta_foto_alt": "Atención de mascotas y reposición de agua en el hogar",
+    "oferta_descripcion": "Compañía y cuidados por hora en el hogar, según las rutinas de tu mascota.",
+    "oferta_modalidad": "domicilio"
   },
   {
     "id": "demo-14",
@@ -504,7 +550,11 @@
     "fotos": [
       "assets/demo/perfil-14.webp",
       "assets/demo/cotidiana-14.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-14.webp",
+    "oferta_foto_alt": "Evaluación del peso y condición corporal de un perro",
+    "oferta_descripcion": "Evaluación nutricional con revisión del peso, condición corporal y alimentación habitual.",
+    "oferta_modalidad": "local"
   },
   {
     "id": "demo-15",
@@ -540,7 +590,11 @@
     "fotos": [
       "assets/demo/perfil-15.webp",
       "assets/demo/cotidiana-15.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-15.webp",
+    "oferta_foto_alt": "Arreglo y peinado de la barba de un schnauzer",
+    "oferta_descripcion": "Arreglo de manto y barba para schnauzer, adaptado al estado de su pelo.",
+    "oferta_modalidad": "local"
   },
   {
     "id": "demo-16",
@@ -577,7 +631,9 @@
     "fotos": [
       "assets/demo/perfil-16.webp",
       "assets/demo/cotidiana-16.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/producto-16.webp",
+    "oferta_foto_alt": "Bocaditos de pavo en porción para mascotas"
   },
   {
     "id": "demo-17",
@@ -613,7 +669,11 @@
     "fotos": [
       "assets/demo/perfil-17.webp",
       "assets/demo/cotidiana-17.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-17.webp",
+    "oferta_foto_alt": "Baño suave de un perro con productos de aseo",
+    "oferta_descripcion": "Baño suave y secado cuidadoso; productos y condiciones se acuerdan según las necesidades de la mascota.",
+    "oferta_modalidad": "local"
   },
   {
     "id": "demo-18",
@@ -649,7 +709,11 @@
     "fotos": [
       "assets/demo/perfil-18.webp",
       "assets/demo/cotidiana-18.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-12.webp",
+    "oferta_foto_alt": "Perros caminando con su paseador en un parque",
+    "oferta_descripcion": "Paseo con mayor tiempo de caminata y pausas, adaptado a la energía de tu perro.",
+    "oferta_modalidad": "aire_libre"
   },
   {
     "id": "demo-19",
@@ -685,7 +749,11 @@
     "fotos": [
       "assets/demo/perfil-19.webp",
       "assets/demo/cotidiana-19.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-19.webp",
+    "oferta_foto_alt": "Consulta veterinaria para un perro en su hogar",
+    "oferta_descripcion": "Consulta veterinaria a domicilio, con revisión general y orientación de cuidados.",
+    "oferta_modalidad": "domicilio"
   },
   {
     "id": "demo-20",
@@ -722,7 +790,9 @@
     "fotos": [
       "assets/demo/perfil-20.webp",
       "assets/demo/cotidiana-20.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/producto-20.webp",
+    "oferta_foto_alt": "Premios de zapallo en porción para mascotas"
   },
   {
     "id": "demo-21",
@@ -758,7 +828,11 @@
     "fotos": [
       "assets/demo/perfil-21.webp",
       "assets/demo/cotidiana-21.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-13.webp",
+    "oferta_foto_alt": "Visita de cuidado de perros y gatos a domicilio",
+    "oferta_descripcion": "Visitas para acompañar a tu mascota, revisar agua y alimento y compartir un rato de juego.",
+    "oferta_modalidad": "domicilio"
   },
   {
     "id": "demo-22",
@@ -794,7 +868,11 @@
     "fotos": [
       "assets/demo/perfil-22.webp",
       "assets/demo/cotidiana-22.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-22.webp",
+    "oferta_foto_alt": "Revisión de un perro con estetoscopio en una consulta veterinaria",
+    "oferta_descripcion": "Control general de bienestar y conversación sobre hábitos, prevención y cuidados.",
+    "oferta_modalidad": "local"
   },
   {
     "id": "demo-23",
@@ -830,7 +908,11 @@
     "fotos": [
       "assets/demo/perfil-23.webp",
       "assets/demo/cotidiana-23.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/servicio-23.webp",
+    "oferta_foto_alt": "Cepillado del subpelo de un husky durante un deslanado",
+    "oferta_descripcion": "Baño y retiro cuidadoso de pelo suelto del submanto, según el pelaje de tu perro.",
+    "oferta_modalidad": "local"
   },
   {
     "id": "demo-24",
@@ -867,6 +949,8 @@
     "fotos": [
       "assets/demo/perfil-24.webp",
       "assets/demo/cotidiana-24.webp"
-    ]
+    ],
+    "oferta_foto": "assets/demo/producto-24.webp",
+    "oferta_foto_alt": "Snacks de pescado en porción para mascotas"
   }
 ]

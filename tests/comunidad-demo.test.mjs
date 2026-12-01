@@ -51,3 +51,22 @@ test('Incorporar otras publicaciones conserva la tarjeta, el panel abierto y el 
  for(const row of rows){assert.equal(posts.filter(p=>p.perfilId===row.id).length,2);d.window.ladraDemo.abrir(row.id);assert.equal(d.window.document.querySelectorAll('.demo-profile-post img').length,2);assert.equal(d.window.document.querySelectorAll('.demo-badge').length,1);}
  d.window.close();
  });
+
+test('Cada oferta tiene foto propia, accesible y separada del retrato y del feed',async()=>{
+ const d=setup('dev.convergenciaaura.cl');await d.window.ladraDemo.ready;
+ for(const row of rows){
+  assert.ok(row.oferta_foto);assert.notEqual(row.oferta_foto,row.foto);assert.ok(row.oferta_foto_alt.length>15);
+  d.window.ladraDemo.abrir(row.id);const img=d.window.document.querySelector('.demo-offer-photo');assert.equal(new URL(img.src).pathname,'/ladra/'+row.oferta_foto);assert.equal(img.alt,row.oferta_foto_alt);
+  assert.equal(d.window.document.querySelector('.demo-portrait').getAttribute('src'),new URL(row.foto,'https://dev.convergenciaaura.cl/ladra/').href);
+  assert.equal(d.window.document.querySelectorAll('.demo-badge').length,1);
+  const offer=[...d.window.ladraDemo.servicios,...d.window.ladraDemo.productos].find(s=>s.id===row.id);
+  assert.equal(offer.foto_url||offer.foto_path,row.categoria==='Comida'?row.oferta_foto:new URL(row.oferta_foto,'https://dev.convergenciaaura.cl/ladra/').href);
+ }
+ assert.equal(d.window.ladraDemo.servicios.find(s=>s.id==='demo-19').modalidad,'domicilio');
+ assert.equal(d.window.ladraDemo.servicios.find(s=>s.id==='demo-08').modalidad,'domicilio');
+ assert.equal(d.window.ladraDemo.servicios.find(s=>s.id==='demo-04').modalidad,'aire_libre');d.window.close();
+});
+
+test('Todas las fotos de ofertas existen como WebP locales',async()=>{
+ for(const row of rows){assert.match(row.oferta_foto,/^assets\/demo\/(servicio|producto)-\d{2}\.webp$/);const img=await readFile(new URL('../'+row.oferta_foto,import.meta.url));assert.equal(img.toString('ascii',0,4),'RIFF');assert.equal(img.toString('ascii',8,12),'WEBP');}
+});

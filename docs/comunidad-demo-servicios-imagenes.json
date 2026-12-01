@@ -1,0 +1,170 @@
+[
+  {
+    "key": "peluqueria-bano",
+    "path": "assets/demo/servicio-17.webp",
+    "prompt": "Use case: photorealistic-natural. Asset type: service listing photograph for a fictional pet business in Ladra dev. Primary request: A calm short-haired dog standing in a low pet-grooming bathtub, a groomer's hands gently rinsing its back with a handheld shower, towel and mild unbranded shampoo bottle nearby. No face shown. Everyday small neighborhood grooming shop. Style: believable casual smartphone photograph, natural available light, realistic animal anatomy, humane pet handling, not polished stock photography. Landscape 3:2 composition, action and animal centrally framed to survive a listing thumbnail crop. No typography, brands, logos, watermarks, collages, UI or promotional graphics. Fictional setting and people.",
+    "tool": "image_gen (integrada)",
+    "source_name": "exec-b38a1451-4267-44b1-a299-840dac8f8cdc.png",
+    "original_sha256": "28ba6cfa14e531fa6ff50f1e4e68eecce99e4ba7ba19cb0740bee844dfe988e1",
+    "imagen_sha256": "1f37a2e7a2514d8c329b11617efacf3053291f4d631a61937a37c36fdd58226b",
+    "dimensiones": [
+      1200,
+      800
+    ],
+    "perfiles": [
+      "demo-06",
+      "demo-17"
+    ]
+  },
+  {
+    "key": "peluqueria-cepillado",
+    "path": "assets/demo/servicio-01.webp",
+    "prompt": "Use case: photorealistic-natural. Asset type: service listing photograph for a fictional pet business in Ladra dev. Primary request: A groomer's hands brushing the dry long coat of a relaxed golden retriever on a grooming table; comb, rounded-tip grooming scissors resting unused on a nearby towel. Ordinary small pet-grooming salon, a few loose hairs, realistic working scene. Style: believable casual smartphone photograph, natural available light, realistic animal anatomy, humane pet handling, not polished stock photography. Landscape 3:2 composition, action and animal centrally framed to survive a listing thumbnail crop. No typography, brands, logos, watermarks, collages, UI or promotional graphics. Fictional setting and people.",
+    "tool": "image_gen (integrada)",
+    "source_name": "exec-b67048d4-6514-4783-96a8-82853cdc92e3.png",
+    "original_sha256": "17a4674087830061ce93d0e3f14dae036a0f8dc42ecb107e2ef5e9cf1b8aefa3",
+    "imagen_sha256": "68437ba2ed8c3b61cfbeb6ee97b58004856c563050bf57741f2ceccdcf79ea0a",
+    "dimensiones": [
+      1200,
+      800
+    ],
+    "perfiles": [
+      "demo-01",
+      "demo-09"
+    ]
+  },
+  {
+    "key": "peluqueria-schnauzer",
+    "path": "assets/demo/servicio-15.webp",
+    "prompt": "Use case: photorealistic-natural. Asset type: service listing photograph for a fictional pet business in Ladra dev. Primary request: A grey miniature schnauzer having its beard carefully combed in a neighborhood grooming salon, groomer's hands and torso in apron, pet standing naturally on a nonslip table, no face shown. Style: believable casual smartphone photograph, natural available light, realistic animal anatomy, humane pet handling, not polished stock photography. Landscape 3:2 composition, action and animal centrally framed to survive a listing thumbnail crop. No typography, brands, logos, watermarks, collages, UI or promotional graphics. Fictional setting and people.",
+    "tool": "image_gen (integrada)",
+    "source_name": "exec-6018c090-3f7f-44e1-a500-0e59b9cffcc9.png",
+    "original_sha256": "2c44d886da69315b53eea83fdea986f1df72a6bae903107106a8a3e3bd7d7e24",
+    "imagen_sha256": "21c724c5bb5ff7ddebc05ee6dd5bec973bb6e488117501a9ee8ad97f76217f87",
+    "dimensiones": [
+      1200,
+      800
+    ],
+    "perfiles": [
+      "demo-15"
+    ]
+  },
+  {
+    "key": "peluqueria-deslanado",
+    "path": "assets/demo/servicio-23.webp",
+    "prompt": "Use case: photorealistic-natural. Asset type: service listing photograph for a fictional pet business in Ladra dev. Primary request: A fluffy husky being gently brushed with an undercoat rake in a small neighborhood grooming salon, visible loose undercoat in the brush, relaxed dog, groomer's hands and torso only. Style: believable casual smartphone photograph, natural available light, realistic animal anatomy, humane pet handling, not polished stock photography. Landscape 3:2 composition, action and animal centrally framed to survive a listing thumbnail crop. No typography, brands, logos, watermarks, collages, UI or promotional graphics. Fictional setting and people.",
+    "tool": "image_gen (integrada)",
+    "source_name": "exec-e11e0be1-e482-436d-85c9-8049b188971c.png",
+    "original_sha256": "fbe6eefdcd588b6391bf2a1b3c8659d3a8cbd74b02f93f82b8b7147e109d7b0f",
+    "imagen_sha256": "b748b196dbd9f9d1bfc3fbc59b7fa77d499be51c8feed0b2acfb32e0d76a6263",
+    "dimensiones": [
+      1200,
+      800
+    ],
+    "perfiles": [
+      "demo-23"
+    ]
+  },
+  {
+    "key": "veterinaria-general",
+    "path": "assets/demo/servicio-22.webp",
+    "prompt": "Use case: photorealistic-natural. Asset type: service listing photograph for a fictional pet business in Ladra dev. Primary request: A veterinarian's hands using a stethoscope to examine a relaxed medium-sized mixed-breed dog on an examination table. Clean, modest neighborhood veterinary consultation room, ordinary medical supplies softly out of focus. No needle, surgery or faces. Style: believable casual smartphone photograph, natural available light, realistic animal anatomy, humane pet handling, not polished stock photography. Landscape 3:2 composition, action and animal centrally framed to survive a listing thumbnail crop. No typography, brands, logos, watermarks, collages, UI or promotional graphics. Fictional setting and people.",
+    "tool": "image_gen (integrada)",
+    "source_name": "exec-cc61c336-874f-4ad6-9ba5-fce303c25318.png",
+    "original_sha256": "c71ae5866d7c67786f5ec2500b5686b3594f0a427bab1241801a12a2bd7870f9",
+    "imagen_sha256": "6c5b6c53e2bcae5f02a768389700d4b9c01a2c35aff2f334e3f5e4fa136d3b55",
+    "dimensiones": [
+      1200,
+      800
+    ],
+    "perfiles": [
+      "demo-22"
+    ]
+  },
+  {
+    "key": "veterinaria-felina",
+    "path": "assets/demo/servicio-10.webp",
+    "prompt": "Use case: photorealistic-natural. Asset type: service listing photograph for a fictional pet business in Ladra dev. Primary request: A veterinarian's hands gently examining a calm black-and-white cat resting on a folded towel on a veterinary examination table, a stethoscope nearby. Quiet modest feline consultation room. No needle, restraint, surgery or faces. Style: believable casual smartphone photograph, natural available light, realistic animal anatomy, humane pet handling, not polished stock photography. Landscape 3:2 composition, action and animal centrally framed to survive a listing thumbnail crop. No typography, brands, logos, watermarks, collages, UI or promotional graphics. Fictional setting and people.",
+    "tool": "image_gen (integrada)",
+    "source_name": "exec-43aac7ee-8509-4f43-8733-604ca65bbb02.png",
+    "original_sha256": "54c44d14b6ac29e1f0ea1f5b376955f1d42bfb0cde659a5764f8b393458ee5cd",
+    "imagen_sha256": "f5c13679fad58ab1f425869d946f5648b5f09c44069a4bb56106fd65cb92acf7",
+    "dimensiones": [
+      1200,
+      800
+    ],
+    "perfiles": [
+      "demo-02",
+      "demo-05",
+      "demo-10"
+    ]
+  },
+  {
+    "key": "veterinaria-nutricion",
+    "path": "assets/demo/servicio-14.webp",
+    "prompt": "Use case: photorealistic-natural. Asset type: service listing photograph for a fictional pet business in Ladra dev. Primary request: A veterinary nutrition consultation: a small relaxed dog standing on a low pet weighing scale, the professional's hands measuring its chest with a soft measuring tape, food bowl and notebook on desk nearby. Small clean neighborhood clinic. No readable text or faces. Style: believable casual smartphone photograph, natural available light, realistic animal anatomy, humane pet handling, not polished stock photography. Landscape 3:2 composition, action and animal centrally framed to survive a listing thumbnail crop. No typography, brands, logos, watermarks, collages, UI or promotional graphics. Fictional setting and people.",
+    "tool": "image_gen (integrada)",
+    "source_name": "exec-5d008539-7d81-4219-b22a-44608c55d61e.png",
+    "original_sha256": "6b59060abfe39515fd8534999cb40456aeb375b4761bfe5cb293d5a0f659ea16",
+    "imagen_sha256": "1102f181cdf5036c2b415ee40e366e081b9952f0295320fe1fcc13c0c88761fa",
+    "dimensiones": [
+      1200,
+      800
+    ],
+    "perfiles": [
+      "demo-14"
+    ]
+  },
+  {
+    "key": "veterinaria-domicilio",
+    "path": "assets/demo/servicio-19.webp",
+    "prompt": "Use case: photorealistic-natural. Asset type: service listing photograph for a fictional pet business in Ladra dev. Primary request: A veterinarian's hands using a stethoscope to examine a relaxed golden retriever on a mat in an ordinary Chilean family living room, small open veterinary bag beside the professional. Natural everyday home consultation, no faces, no injections. Style: believable casual smartphone photograph, natural available light, realistic animal anatomy, humane pet handling, not polished stock photography. Landscape 3:2 composition, action and animal centrally framed to survive a listing thumbnail crop. No typography, brands, logos, watermarks, collages, UI or promotional graphics. Fictional setting and people.",
+    "tool": "image_gen (integrada)",
+    "source_name": "exec-22129ef9-dd35-48c2-9b7e-0b4a0e4df379.png",
+    "original_sha256": "855570c672dbfffe4d39128cfbbcda0fdb1809654f81479dfdb7c728107633f4",
+    "imagen_sha256": "003805b72dbb530ee96c764e36915dfb49543853a7914a156afe3f49a7afc279",
+    "dimensiones": [
+      1200,
+      800
+    ],
+    "perfiles": [
+      "demo-19"
+    ]
+  },
+  {
+    "key": "paseos",
+    "path": "assets/demo/servicio-12.webp",
+    "prompt": "Use case: photorealistic-natural. Asset type: service listing photograph for a fictional pet business in Ladra dev. Primary request: Two medium-sized dogs walking with loose leashes beside a dog walker's legs along a neighborhood park path in Santiago Chile, trees and ordinary houses, candid slightly imperfect smartphone framing. Safe comfortable harnesses, relaxed body language, no faces. Style: believable casual smartphone photograph, natural available light, realistic animal anatomy, humane pet handling, not polished stock photography. Landscape 3:2 composition, action and animal centrally framed to survive a listing thumbnail crop. No typography, brands, logos, watermarks, collages, UI or promotional graphics. Fictional setting and people.",
+    "tool": "image_gen (integrada)",
+    "source_name": "exec-fb75670b-fd46-4d16-997f-8a4e13c90b2e.png",
+    "original_sha256": "8f56e55285f3418d5e47d2f4b5b30cd495139aafcc6b1405d43b9d17dcedac7b",
+    "imagen_sha256": "27677a13401d90677dc4cbfd45c8f7b36f4dca6c2dfc27c01e46002d76a88a5c",
+    "dimensiones": [
+      1200,
+      800
+    ],
+    "perfiles": [
+      "demo-04",
+      "demo-12",
+      "demo-18"
+    ]
+  },
+  {
+    "key": "cuidado-domicilio",
+    "path": "assets/demo/servicio-13.webp",
+    "prompt": "Use case: photorealistic-natural. Asset type: service listing photograph for a fictional pet business in Ladra dev. Primary request: A pet sitter's hands refilling a water bowl while a calm tabby cat and a small mixed-breed dog wait nearby in an ordinary bright family living room, a pet toy and blanket on floor. Natural everyday home pet care, no faces. Style: believable casual smartphone photograph, natural available light, realistic animal anatomy, humane pet handling, not polished stock photography. Landscape 3:2 composition, action and animal centrally framed to survive a listing thumbnail crop. No typography, brands, logos, watermarks, collages, UI or promotional graphics. Fictional setting and people.",
+    "tool": "image_gen (integrada)",
+    "source_name": "exec-8b366bde-9bdf-4bad-9cdb-35555faff179.png",
+    "original_sha256": "c9c38d3c552e0f076028d6762130fb24152d355eb6da662e382edc70d7353d6b",
+    "imagen_sha256": "5f2b4f7c31792e8568beb0dba57e3b185407ee7df44aea3970619d4f0ececbf7",
+    "dimensiones": [
+      1200,
+      800
+    ],
+    "perfiles": [
+      "demo-08",
+      "demo-13",
+      "demo-21"
+    ]
+  }
+]
