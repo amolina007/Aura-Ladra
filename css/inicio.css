@@ -69,7 +69,7 @@
 [data-home-detail-content] p { white-space: pre-line; }
 .home-view .site-footer { display: none; }
 .home-view .menu-button { display: flex; order: 3; }
-.home-view .nav-shell { flex-wrap: nowrap; }
+.home-view .nav-shell { flex-wrap: nowrap; gap: 12px; }
 .home-view .brand-group { margin-right: auto; }
 .home-view .core-campana { order: 2; margin-left: auto; }
 @media (min-width: 901px) {
