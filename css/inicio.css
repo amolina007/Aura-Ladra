@@ -46,10 +46,10 @@
 .home-care-option:has(legend input:not(:checked)) .home-field { opacity: .5; }
 .home-care-option .home-form-row { margin: 0; }
 .home-meal-hours { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 14px; }
-.home-care-days { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 7px; }
+.home-care-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); width: min(100%,280px); gap: 5px; margin-top: 7px; }
 .home-care-day { display: grid; position: relative; place-items: center; cursor: pointer; }
 .home-care-day input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; }
-.home-care-day span { display: grid; place-items: center; width: 34px; height: 36px; border: 1px solid #cad8bd; border-radius: 10px; background: white; font-size: .85rem; font-weight: 700; }
+.home-care-day span { display: grid; place-items: center; width: 100%; height: 36px; border: 1px solid #cad8bd; border-radius: 10px; background: white; font-size: .85rem; font-weight: 700; }
 .home-care-day:has(:checked) span { background: #063d24; border-color: #063d24; color: white; }
 .home-care-day:has(:focus-visible) span { outline: 3px solid #ec8f1c; outline-offset: 2px; }
 .home-care-days-title { display: block; margin-top: 16px; color: #344d3b; font-size: .85rem; font-weight: 700; }

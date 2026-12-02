@@ -238,7 +238,7 @@
     captureMealHours();
     const count = Number(careForm.elements.comida.value);
     if (!Number.isInteger(count) || count < 1 || count > 6) return;
-    $('[data-home-meal-hours]', careForm).innerHTML = Array.from({ length: count }, (_, i) => `<label class="home-field"><span>Comida ${i + 1} · horario</span><input type="time" data-home-meal-hour="${i}" aria-label="Horario de comida ${i + 1}" value="${esc(mealHours[i] || '')}"><small>Opcional</small></label>`).join('');
+    $('[data-home-meal-hours]', careForm).innerHTML = Array.from({ length: count }, (_, i) => `<label class="home-field"><span>Comida ${i + 1}</span><input type="time" data-home-meal-hour="${i}" aria-label="Horario de comida ${i + 1}" value="${esc(mealHours[i] || '')}"><small>Opcional</small></label>`).join('');
   }
   const updateCareFields = () => {
     for (const key of Object.keys(M.etiquetasCuidado)) {
