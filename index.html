@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/ventas.css?v=1">
 <link rel="stylesheet" href="css/comunidad-demo.css?v=ofertas-fotos-1">
 <link rel="stylesheet" href="css/core-controls.css">
-<link rel="stylesheet" href="css/inicio.css?v=dia-mascotas-1">
+<link rel="stylesheet" href="css/inicio.css?v=cuidados-editables-2">
 </head>
 <body>
 <div class="paw-backdrop" aria-hidden="true">
@@ -103,7 +103,7 @@
           <div class="home-discard" data-home-discard-area hidden><button type="button" class="home-text-button" data-home-discard>Descartar paseo</button><span data-home-discard-confirm hidden>¿Descartar el paseo sin guardar? <button type="button" data-home-discard-yes>Sí, descartar</button><button type="button" data-home-discard-no>Volver</button></span></div>
         </section>
         <section class="home-panel home-care-panel" aria-labelledby="home-care-title">
-          <h2 id="home-care-title">Cuidados de hoy</h2>
+          <div class="home-care-heading"><h2 id="home-care-title">Cuidados de hoy</h2><button type="button" class="home-text-button" data-home-edit-care disabled>Editar</button></div>
           <div class="home-care-list" data-home-care></div>
           <p class="home-form-message" data-home-care-message role="status" aria-live="polite"></p>
         </section>
@@ -739,7 +739,7 @@
       <fieldset class="home-walk-fields" data-home-walk-fields>
         <legend>Detalles del paseo</legend>
         <div class="home-form-row">
-          <label class="home-field"><span>Duración (minutos)</span><input name="duracion" type="number" min="1" max="600" inputmode="numeric" placeholder="30" required></label>
+          <label class="home-field"><span>Duración (minutos)</span><input name="duracion" type="number" min="20" max="600" inputmode="numeric" placeholder="20" required><small data-home-walk-minimum>Mínimo 20 minutos.</small></label>
           <label class="home-field"><span>¿Socializó con otros perros?</span><select name="socializo" required><option value="no">No</option><option value="si">Sí</option></select></label>
         </div>
         <label class="home-field"><span>Lugar o sector</span><input name="lugar" type="text" maxlength="160" placeholder="Ej.: Parque o plaza" autocomplete="off" required><small>Escribe el parque o sector; evita anotar tu domicilio.</small></label>
@@ -749,6 +749,19 @@
       <p class="home-private-note" data-home-captured-location hidden></p>
       <p class="home-form-message" data-home-activity-message role="status" aria-live="polite"></p>
       <button class="home-register-submit" type="submit">Guardar actividad</button>
+    </form>
+  </dialog>
+
+  <dialog class="home-activity-dialog" data-home-care-dialog aria-labelledby="home-care-dialog-title">
+    <form class="home-activity-form" data-home-care-form>
+      <header class="home-dialog-heading"><div><p class="home-kicker" data-home-care-pet></p><h2 id="home-care-dialog-title">Editar cuidados</h2></div><button type="button" class="home-dialog-close" data-home-care-close aria-label="Cerrar">×</button></header>
+      <p class="home-private-note">Elige su rutina diaria. Puedes cambiarla cuando quieras.</p>
+      <fieldset class="home-care-option"><legend><label><input type="checkbox" name="comida_activo"> Comida</label></legend><label class="home-field"><span>Comidas al día</span><input type="number" name="comida" min="1" max="6" inputmode="numeric" required></label></fieldset>
+      <fieldset class="home-care-option"><legend><label><input type="checkbox" name="paseo_activo"> Paseo</label></legend><div class="home-form-row"><label class="home-field"><span>Paseos al día</span><input type="number" name="paseo" min="1" max="6" inputmode="numeric" required></label><label class="home-field"><span>Mínimo por paseo (min)</span><input type="number" name="paseo_minutos" min="20" max="600" inputmode="numeric" required></label></div></fieldset>
+      <fieldset class="home-care-option"><legend><label><input type="checkbox" name="cepillado_activo"> Cepillado</label></legend><label class="home-field"><span>Cepillados al día</span><input type="number" name="cepillado" min="1" max="6" inputmode="numeric" required></label></fieldset>
+      <p class="home-private-note">Se guarda para esta mascota en tu cuenta. Tus registros anteriores se conservan.</p>
+      <p class="home-form-message" data-home-care-form-message role="status" aria-live="polite"></p>
+      <button class="home-register-submit" type="submit">Guardar cuidados</button>
     </form>
   </dialog>
 
@@ -1140,7 +1153,7 @@
 <script src="js/encuentros.js"></script>
 <script src="js/arbol.js"></script>
 <script src="js/vistas.js?v=negocios-ladra-feed-local-2"></script>
-<script src="js/inicio.js?v=dia-mascotas-1"></script>
+<script src="js/inicio.js?v=cuidados-editables-2"></script>
 <script src="js/login-google.js?v=1"></script>
 <script src="js/tienda-transferencia.js?v=entregas-2"></script>
 <script src="js/tienda.js?v=stock-vendedor-1"></script>

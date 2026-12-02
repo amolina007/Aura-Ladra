@@ -38,10 +38,19 @@
 .home-discard > span { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 #inicio .home-care-panel { grid-column: 2; grid-row: 2 / 4; }
 .home-care-list { display: grid; gap: 9px; }
+.home-care-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+#inicio .home-care-heading h2 { margin: 0; }
+.home-care-option { min-width: 0; margin: 0; padding: 14px; border: 1px solid #cad8bd; border-radius: 14px; }
+.home-care-option legend { padding: 0 6px; font-weight: 800; }
+.home-care-option legend label { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+.home-care-option input[type="checkbox"] { width: 21px; height: 21px; accent-color: #063d24; }
+.home-care-option:has(legend input:not(:checked)) .home-field { opacity: .5; }
+.home-care-option .home-form-row { margin: 0; }
 .home-care-row { display: flex; gap: 13px; align-items: center; padding: 12px; border: 1px solid #d7ddcd; border-radius: 12px; font-size: 1rem; cursor: pointer; }
 .home-care-row:has(:checked) { background: #ecf4d9; border-color: #ecf4d9; }
 .home-care-row:has(:checked) span { text-decoration: line-through; }
 .home-care-row input { accent-color: #063d24; width: 22px; height: 22px; margin: 0; }
+.home-care-row span { min-width: 0; }
 .home-care-row small { margin-left: auto; color: #5a6b52; font-size: .72rem; }
 .home-care-panel .home-form-message { margin-top: 10px; }
 #inicio .home-streak-panel { grid-column: 2; grid-row: 4 / 5; }

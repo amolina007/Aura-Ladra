@@ -1,4 +1,10 @@
 export const etiquetasCuidado={comida:'Comida',paseo:'Paseo',cepillado:'Cepillado'};
+export const claveRutina='ladra_cuidados_v1';
+export function normalizarRutina(value={}){
+ const numero=(key,fallback,min,max)=>Number.isInteger(value?.[key])&&value[key]>=min&&value[key]<=max?value[key]:fallback;
+ return {comida:numero('comida',2,0,6),paseo:numero('paseo',1,0,6),paseo_minutos:numero('paseo_minutos',20,20,600),cepillado:numero('cepillado',0,0,6)};
+}
+export function rutinaCuidados(usuario,animalId){return normalizarRutina(usuario?.user_metadata?.[claveRutina]?.[animalId]);}
 export function fechaLocal(date=new Date()){
  return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,10);
 }
@@ -10,8 +16,16 @@ export function mascotasDisponibles(estado){return (estado?.integrantes||[]).fil
 export function participa(momento,animalId){return (momento.participantes||[]).some(p=>p.clave==='animal:'+animalId);}
 export function cuidadoDelMomento(m){return Object.keys(etiquetasCuidado).find(k=>campo(m.texto,'Cuidado')===etiquetasCuidado[k])||null;}
 export function registros(estado,animalId){return (estado?.momentos||[]).filter(m=>m.es_mio&&(!animalId||participa(m,animalId))&&!(cuidadoDelMomento(m)&&campo(m.texto,'Estado')==='pendiente')).sort((a,b)=>`${b.fecha || ''}${b.creado_en || ''}`.localeCompare(`${a.fecha || ''}${a.creado_en || ''}`));}
-export function cuidadoActual(estado,animalId,tarea,dia=fechaLocal()){
- return (estado?.momentos||[]).filter(m=>m.es_mio&&m.fecha===dia&&participa(m,animalId)&&cuidadoDelMomento(m)===tarea).sort((a,b)=>String(b.creado_en).localeCompare(String(a.creado_en)))[0]||null;
+export function cuidadoActual(estado,animalId,tarea,dia=fechaLocal(),turno=1){
+ return (estado?.momentos||[]).filter(m=>m.es_mio&&m.fecha===dia&&participa(m,animalId)&&cuidadoDelMomento(m)===tarea&&(Number(campo(m.texto,'Turno'))||1)===turno).sort((a,b)=>String(b.creado_en).localeCompare(String(a.creado_en)))[0]||null;
+}
+export function segundosPaseo(momento){
+ const exacto=campo(momento.texto,'Tiempo exacto');
+ if(exacto){const partes=exacto.split(':').map(Number);return partes.length>=2&&partes.length<=3&&partes.every(n=>Number.isInteger(n)&&n>=0)?partes.reduce((s,n)=>s*60+n,0):0;}
+ return (Number.parseInt(campo(momento.texto,'Duración'),10)||0)*60;
+}
+export function paseosCumplidos(estado,animalId,minutos=20,dia=fechaLocal()){
+ return registros(estado,animalId).filter(m=>m.tipo==='paseo'&&m.fecha===dia&&segundosPaseo(m)>=minutos*60).length;
 }
 export function constancia(estado,animalId,hoy=new Date()){
  const fecha=fechaLocal(hoy),lunes=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate(),12);
