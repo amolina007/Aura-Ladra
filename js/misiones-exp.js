@@ -5,17 +5,16 @@
   dialog.className = 'exp-missions-dialog';
   dialog.setAttribute('aria-labelledby', 'exp-missions-title');
   dialog.innerHTML = `<div class="exp-missions-top"><div><p class="exp-eyebrow">TU APORTE DEJA HUELLA</p><h2 id="exp-missions-title">Misiones de Ladra</h2></div><button type="button" class="exp-missions-close" aria-label="Cerrar misiones">×</button></div>
-    <p class="exp-missions-intro">Cuida a tus mascotas, comparte y ayuda a la comunidad. La EXP se suma automáticamente al guardar una acción que cumpla estas condiciones.</p>
+    <p class="exp-missions-intro">Cuida a tus mascotas, comparte y ayuda a la comunidad.</p>
     <div class="exp-missions-summary" aria-live="polite">Cargando tu progreso…</div>
     <label class="exp-missions-filter">Actividades<select aria-label="Filtrar misiones"><option value="">Todas las actividades</option></select></label>
     <div class="exp-missions-list" aria-live="polite"></div>
-    <p class="exp-missions-footnote">Los límites se renuevan a medianoche de Chile. Editar o volver a guardar el mismo registro no repite su premio. Navegar, enviar consultas, comprar o marcar ventas no dan EXP. Las misiones de Auracoin tienen sus propias reglas.</p>
+    <p class="exp-missions-footnote">Los límites se renuevan a medianoche de Chile. Editar o volver a guardar el mismo registro no repite su premio. Navegar, enviar consultas, comprar o marcar ventas no completan estas misiones. Las misiones de Auracoin tienen sus propias reglas.</p>
     <a class="exp-ac-link" href="https://convergenciaaura.cl/misiones?sitio=ladra" target="_blank" rel="noopener noreferrer">Ver misiones de Auracoin ↗</a>`;
   document.body.append(dialog);
   const list = dialog.querySelector('.exp-missions-list');
   const summary = dialog.querySelector('.exp-missions-summary');
   const select = dialog.querySelector('select');
-  const format = new Intl.NumberFormat('es-CL');
   let rows = [], request = 0, returnFocus = null;
   const text = (tag, className, value) => {
     const node = document.createElement(tag); node.className = className; node.textContent = value; return node;
@@ -32,7 +31,7 @@
       const complete = row.una_vez ? Number(row.completadas_total) > 0 : Number(row.completadas_hoy) >= Number(row.limite_diario);
       article.classList.toggle('is-complete', complete);
       const heading = document.createElement('div'); heading.className = 'exp-mission-heading';
-      heading.append(text('h4', '', row.titulo), text('strong', 'exp-mission-prize', `+${row.puntos} EXP`));
+      heading.append(text('h4', '', row.titulo));
       const footer = document.createElement('div'); footer.className = 'exp-mission-footer';
       const status = !row.con_sesion ? 'Inicia sesión para guardar tu progreso'
         : row.una_vez ? (complete ? '✓ Completada' : 'Una vez por cuenta')
@@ -46,9 +45,9 @@
     }
     list.replaceChildren(...nodes);
     const logged = rows.some(row => row.con_sesion);
-    const total = rows.reduce((sum, row) => sum + Number(row.exp_total || 0), 0);
-    summary.textContent = logged ? `${format.format(total)} EXP acumulada · ${rows.filter(row => Number(row.completadas_hoy) > 0).length} misiones con EXP hoy`
-      : 'Explora las misiones. Inicia sesión para sumar EXP y aparecer en la clasificación.';
+    const advanced = rows.filter(row => Number(row.completadas_hoy) > 0).length;
+    summary.textContent = logged ? `${advanced} ${advanced === 1 ? 'misión' : 'misiones'} con avances hoy`
+      : 'Explora las misiones. Inicia sesión para guardar tu progreso.';
   };
   const load = async () => {
     const turn = ++request;
@@ -68,7 +67,7 @@
       document.dispatchEvent(new CustomEvent('misiones:actualizadas'));
     } catch (error) {
       if (turn !== request) return;
-      summary.textContent = 'No pudimos consultar las misiones. Tu EXP guardada se conserva.';
+      summary.textContent = 'No pudimos consultar las misiones. Tu progreso guardado se conserva.';
       list.replaceChildren();
       const retry = text('button', 'exp-missions-open', 'Volver a intentar'); retry.type = 'button'; retry.addEventListener('click', load); list.append(retry);
     }
@@ -78,11 +77,6 @@
     if (!dialog.open) dialog.showModal();
     load();
   };
-  const profileCard = document.querySelector('[data-exp-ranking]');
-  if (profileCard && !profileCard.querySelector('[data-exp-open-missions]')) {
-    const button = text('button', 'exp-missions-open', 'Ver misiones y ganar EXP'); button.type = 'button'; button.dataset.expOpenMissions = '';
-    button.addEventListener('click', () => open(button)); (profileCard.querySelector('[data-exp-details]') || profileCard).append(button);
-  }
   // El control flotante sigue perteneciendo a Core. Su panel enlaza al catálogo local.
   const watched = new WeakSet();
   const connectFloating = () => {
@@ -93,7 +87,7 @@
       const addLink = () => {
         const panel = root.querySelector('.misiones');
         if (!panel || panel.querySelector('[data-ladra-exp-missions]')) return;
-        const button = text('button', '', '🐾 Misiones de Ladra · Ganar EXP'); button.type = 'button'; button.dataset.ladraExpMissions = '';
+        const button = text('button', '', '🐾 Misiones de Ladra'); button.type = 'button'; button.dataset.ladraExpMissions = '';
         button.style.cssText = 'display:block;width:100%;padding:12px;margin:0 0 10px;border:1px solid #e3ae54;border-radius:10px;background:#fff5df;color:#23452e;font:700 14px/1.4 system-ui;cursor:pointer';
         button.addEventListener('click', () => { const info = root.querySelector('button.info'); if (info?.getAttribute('aria-expanded') === 'true') info.click(); open(info); });
         panel.prepend(button);

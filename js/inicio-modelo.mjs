@@ -1,10 +1,19 @@
 export const etiquetasCuidado={comida:'Comida',paseo:'Paseo',cepillado:'Cepillado'};
 export const claveRutina='ladra_cuidados_v1';
+export const diasSemana=[{valor:1,corto:'L',nombre:'Lunes'},{valor:2,corto:'M',nombre:'Martes'},{valor:3,corto:'X',nombre:'Miércoles'},{valor:4,corto:'J',nombre:'Jueves'},{valor:5,corto:'V',nombre:'Viernes'},{valor:6,corto:'S',nombre:'Sábado'},{valor:7,corto:'D',nombre:'Domingo'}];
+export const horaValida=hora=>typeof hora==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(hora);
 export function normalizarRutina(value={}){
  const numero=(key,fallback,min,max)=>Number.isInteger(value?.[key])&&value[key]>=min&&value[key]<=max?value[key]:fallback;
- return {comida:numero('comida',2,0,6),paseo:numero('paseo',1,0,6),paseo_minutos:numero('paseo_minutos',20,20,600),cepillado:numero('cepillado',0,0,6)};
+ const plan={comida:numero('comida',2,0,6),paseo:numero('paseo',1,0,6),paseo_minutos:numero('paseo_minutos',20,20,600),cepillado:numero('cepillado',0,0,6)};
+ plan.dias=Object.fromEntries(Object.keys(etiquetasCuidado).map(key=>[key,Array.isArray(value?.dias?.[key])?[...new Set(value.dias[key].filter(d=>Number.isInteger(d)&&d>=1&&d<=7))].sort((a,b)=>a-b):[1,2,3,4,5,6,7]]));
+ plan.horarios_comida=Array.from({length:Math.max(plan.comida,Math.min(value?.horarios_comida?.length||0,6))},(_,i)=>horaValida(value?.horarios_comida?.[i])?value.horarios_comida[i]:'');
+ return plan;
 }
 export function rutinaCuidados(usuario,animalId){return normalizarRutina(usuario?.user_metadata?.[claveRutina]?.[animalId]);}
+export function cuidadoProgramado(plan,tarea,fecha=fechaLocal()){
+ const dia=new Date(fecha+'T12:00:00').getDay()||7;
+ return plan[tarea]>0&&plan.dias[tarea].includes(dia);
+}
 export function fechaLocal(date=new Date()){
  return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,10);
 }

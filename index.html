@@ -19,12 +19,12 @@
   <link rel="stylesheet" href="css/servicios.css?v=4">
   <link rel="stylesheet" href="css/market.css?v=1">
   <link rel="stylesheet" href="css/login.css?v=1">
-  <link rel="stylesheet" href="css/experiencia.css?v=ladra-historial-3">
+  <link rel="stylesheet" href="css/experiencia.css?v=sesion-unica-4">
 <link rel="stylesheet" href="css/mi-negocio.css?v=2">
 <link rel="stylesheet" href="css/ventas.css?v=1">
 <link rel="stylesheet" href="css/comunidad-demo.css?v=ofertas-fotos-1">
 <link rel="stylesheet" href="css/core-controls.css">
-<link rel="stylesheet" href="css/inicio.css?v=cuidados-editables-2">
+<link rel="stylesheet" href="css/inicio.css?v=cuidados-horarios-3">
 </head>
 <body>
 <div class="paw-backdrop" aria-hidden="true">
@@ -80,7 +80,6 @@
       <div class="home-dashboard-shell">
         <header class="home-dashboard-heading">
           <div><h1 id="home-title">Hola</h1><p data-home-subtitle>Hoy con tus mascotas</p></div>
-          <span class="home-exp" data-home-exp hidden></span>
         </header>
         <div class="home-pet-bar">
           <div class="home-pets-list" data-home-pets aria-live="polite"><p class="home-muted">Cargando tus mascotas…</p></div>
@@ -559,7 +558,6 @@
                   </div>
                   <button type="button" class="profile-edit" data-my-profile-tab="privacidad">Editar perfil</button>
                 </div>
-                  <div data-profile-experience></div>
                 </aside><div class="profile-main">
                 <section class="space-section profile-pets" aria-labelledby="mp-mascotas-title"><div class="mp-card-head"><h4 id="mp-mascotas-title">Mis mascotas</h4><button type="button" class="mp-link" data-my-profile-tab="animales">Ver todas <span aria-hidden="true">›</span></button></div><div class="mp-pets" data-my-profile-pets></div><p class="form-message" data-account-animal-message aria-live="polite"></p></section>
                 <section class="profile-content" aria-label="Lo que compartes en Ladra"><div class="profile-content-heading"><div class="profile-tabs" role="tablist" aria-label="Mi contenido">
@@ -755,10 +753,10 @@
   <dialog class="home-activity-dialog" data-home-care-dialog aria-labelledby="home-care-dialog-title">
     <form class="home-activity-form" data-home-care-form>
       <header class="home-dialog-heading"><div><p class="home-kicker" data-home-care-pet></p><h2 id="home-care-dialog-title">Editar cuidados</h2></div><button type="button" class="home-dialog-close" data-home-care-close aria-label="Cerrar">×</button></header>
-      <p class="home-private-note">Elige su rutina diaria. Puedes cambiarla cuando quieras.</p>
-      <fieldset class="home-care-option"><legend><label><input type="checkbox" name="comida_activo"> Comida</label></legend><label class="home-field"><span>Comidas al día</span><input type="number" name="comida" min="1" max="6" inputmode="numeric" required></label></fieldset>
-      <fieldset class="home-care-option"><legend><label><input type="checkbox" name="paseo_activo"> Paseo</label></legend><div class="home-form-row"><label class="home-field"><span>Paseos al día</span><input type="number" name="paseo" min="1" max="6" inputmode="numeric" required></label><label class="home-field"><span>Mínimo por paseo (min)</span><input type="number" name="paseo_minutos" min="20" max="600" inputmode="numeric" required></label></div></fieldset>
-      <fieldset class="home-care-option"><legend><label><input type="checkbox" name="cepillado_activo"> Cepillado</label></legend><label class="home-field"><span>Cepillados al día</span><input type="number" name="cepillado" min="1" max="6" inputmode="numeric" required></label></fieldset>
+      <p class="home-private-note">Elige los días y horarios de su rutina.</p>
+      <fieldset class="home-care-option"><legend><label><input type="checkbox" name="comida_activo"> Comida</label></legend><label class="home-field"><span>Comidas por día</span><input type="number" name="comida" min="1" max="6" inputmode="numeric" required></label><div data-home-meal-hours class="home-meal-hours"></div><div data-home-care-days="comida"></div></fieldset>
+      <fieldset class="home-care-option"><legend><label><input type="checkbox" name="paseo_activo"> Paseo</label></legend><div class="home-form-row"><label class="home-field"><span>Paseos por día</span><input type="number" name="paseo" min="1" max="6" inputmode="numeric" required></label><label class="home-field"><span>Mínimo por paseo (min)</span><input type="number" name="paseo_minutos" min="20" max="600" inputmode="numeric" required></label></div><div data-home-care-days="paseo"></div></fieldset>
+      <fieldset class="home-care-option"><legend><label><input type="checkbox" name="cepillado_activo"> Cepillado</label></legend><label class="home-field"><span>Cepillados por día elegido</span><input type="number" name="cepillado" min="1" max="6" inputmode="numeric" required></label><div data-home-care-days="cepillado"></div></fieldset>
       <p class="home-private-note">Se guarda para esta mascota en tu cuenta. Tus registros anteriores se conservan.</p>
       <p class="home-form-message" data-home-care-form-message role="status" aria-live="polite"></p>
       <button class="home-register-submit" type="submit">Guardar cuidados</button>
@@ -1153,7 +1151,7 @@
 <script src="js/encuentros.js"></script>
 <script src="js/arbol.js"></script>
 <script src="js/vistas.js?v=negocios-ladra-feed-local-2"></script>
-<script src="js/inicio.js?v=cuidados-editables-2"></script>
+<script src="js/inicio.js?v=cuidados-horarios-3"></script>
 <script src="js/login-google.js?v=1"></script>
 <script src="js/tienda-transferencia.js?v=entregas-2"></script>
 <script src="js/tienda.js?v=stock-vendedor-1"></script>
@@ -1169,8 +1167,7 @@
 <script src="js/sosafe-avisos.js?v=17"></script>
 <script src="js/demo-selector-acceso.js"></script>
 <script src="js/mi-espacio.js?v=perfil-personal-1"></script>
-<script src="js/experiencia.js?v=perfil-personal-1"></script>
-<script src="js/misiones-exp.js?v=ladra-misiones-2"></script>
+<script src="js/misiones-exp.js?v=sesion-unica-4"></script>
 <script defer src="js/aura-hub-loader.js"></script><!-- Menú común de Convergencia Aura: vive en Core (una sola versión para todos los sitios) -->
 <script defer src="js/aura-mensajeria-loader.js" data-margen-movil="76" data-sitio="ladra"></script>
 </body>

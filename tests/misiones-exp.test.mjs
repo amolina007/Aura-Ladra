@@ -128,33 +128,20 @@ test('server awards persisted actions, enforces caps and idempotency, and waits 
   } finally { await db.close(); }
 });
 
-test('Inicio hides unconfirmed scores and describes authenticated experience; logout or failure clears it', async () => {
-  const dom=new JSDOM('<nav data-nav><a href="#inicio">Inicio</a></nav><a href="#inicio" data-ladra-tabbar-link="inicio">Inicio</a><section data-my-profile-panel="perfil"></section>',{runScripts:'outside-only'});
-  const w=dom.window;
-  let session=null, fail=false, score=80;
-  let warnings=0; w.console.warn=()=>{warnings++;};
-  w.auraLadraDb={auth:{getSession:async()=>({data:{session},error:null})},rpc:async name=>fail ? {error:new Error('offline')} : {data:name==='mi_experiencia'?[{puntos_exp:score,nivel:'Huella nueva',aparece_en_clasificacion:true}]:[],error:null}};
-  const tick=()=>new Promise(r=>setTimeout(r,0));
-  const badges=()=>[...w.document.querySelectorAll('[data-exp-home-badge]')];
+test('los puntajes se consultan en sesión y no se insertan en Inicio o Mi perfil', () => {
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const dom=new JSDOM(html);
   try {
-    w.eval(readFileSync(new URL('../js/experiencia.js',import.meta.url),'utf8')); await tick();
-    assert.ok(badges().every(b=>b.hidden && b.textContent===''),'anonymous visitors do not see a false zero');
-    session={user:{id:'test'}}; w.document.dispatchEvent(new w.CustomEvent('sesion:cambio')); await tick();
-    assert.ok(badges().every(b=>!b.hidden && b.textContent==='80 EXP' && b.title==='Experiencia en Ladra: 80 puntos'));
-    assert.equal(w.document.querySelector('[data-exp-total]').textContent,'80');
-    fail=true; w.document.dispatchEvent(new w.CustomEvent('experiencia:actualizada')); await tick();
-    assert.ok(badges().every(b=>b.hidden),'failed requests do not pretend the score is zero');
-    assert.equal(warnings,1,'the failed request is reported instead of converted to zero');
-    fail=false; score=0; w.document.dispatchEvent(new w.CustomEvent('experiencia:actualizada')); await tick();
-    assert.ok(badges().every(b=>!b.hidden && b.textContent==='0 EXP'),'zero is only shown when confirmed by the server');
-    session=null; w.document.dispatchEvent(new w.CustomEvent('sesion:cambio')); await tick();
-    assert.ok(badges().every(b=>b.hidden && b.textContent===''));
-    assert.equal(w.document.querySelector('[data-exp-total]').textContent,'—');
+    const doc=dom.window.document;
+    assert.equal(doc.querySelector('[data-home-exp], [data-profile-experience], [data-exp-ranking]'),null);
+    assert.equal(doc.querySelector('script[src*="js/experiencia.js"]'),null);
+    assert.ok(doc.querySelector('script[src*="aura-hub-loader.js"]'),'el panel de sesión de Core sigue disponible');
+    assert.ok(doc.querySelector('script[src*="misiones-exp.js"]'),'se conservan las misiones de Ladra');
   } finally {dom.window.close();}
 });
 
-test('missions open from profile and the existing floating panel, render safely, and close on navigation', async () => {
-  const dom=new JSDOM('<section data-exp-ranking></section><div data-globo-aura></div>',{runScripts:'outside-only',url:'https://dev.ladra.convergenciaaura.cl'});
+test('missions open from the existing floating panel, render progress without points, and close on navigation', async () => {
+  const dom=new JSDOM('<div data-globo-aura></div>',{runScripts:'outside-only',url:'https://dev.ladra.convergenciaaura.cl'});
   const {window:w}=dom;
   w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
   w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'));};
@@ -164,10 +151,12 @@ test('missions open from profile and the existing floating panel, render safely,
   w.auraLadraDb={rpc:async()=>({data,error:null})};
   try {
     w.eval(script);
-    w.document.querySelector('[data-exp-open-missions]').click();
+    shadow.querySelector('[data-ladra-exp-missions]').click();
     await new Promise(r=>setTimeout(r,0));
     assert.equal(w.document.querySelector('dialog').open,true);
-    assert.match(w.document.querySelector('.exp-missions-summary').textContent,/15 EXP/);
+    assert.match(w.document.querySelector('.exp-missions-summary').textContent,/1 misión con avances hoy/);
+    assert.doesNotMatch(w.document.querySelector('dialog').textContent,/\d+\s*EXP/);
+    assert.equal(w.document.querySelector('.exp-mission-prize'),null);
     assert.match(w.document.querySelector('.exp-mission-status').textContent,/1\/1 hoy/);
     assert.equal(w.document.querySelectorAll('img').length,0);
     assert.ok(w.document.querySelector('.exp-mission.is-complete'));

@@ -41,7 +41,7 @@ async function setup({guest=false, failSave=false, loseCareResponse=false, loseW
   if(name==='arbol_registrar_momento'){const m=moment({id:'new-'+calls.length,tipo:args.p_tipo,fecha:args.p_fecha,texto:args.p_texto,participantes:[{clave:'animal:'+args.p_participantes[0].id}]});state.momentos.push(m);if ((loseCareResponse && args.p_tipo==='cuidado') || (loseWalkResponse && args.p_tipo==='paseo')) {loseCareResponse=false;loseWalkResponse=false;return {error:{message:'Respuesta perdida'}};}return {data:m.id};}
   throw Error(name);
  }};
- await w.eval(source.replace("import('./inicio-modelo.mjs?v=cuidados-editables-2')",'Promise.resolve(window.inicioModelo)'));
+ await w.eval(source.replace("import('./inicio-modelo.mjs?v=cuidados-horarios-3')",'Promise.resolve(window.inicioModelo)'));
  const $=s=>w.document.querySelector(s);const flush=()=>new Promise(r=>setTimeout(r,15));const click=async s=>{$(s).click();await flush();};
  return {w,$,calls,state,flush,click,advance:ms=>{now+=ms;},changeUser:async uid=>{session=uid?{user:{id:uid,user_metadata:{name:'Otra'}}}:null;authCallback('SIGNED_IN',session);await flush();},close:()=>w.close()};
 }
@@ -102,8 +102,8 @@ test('respuesta perdida de paseo se confirma leyendo el servidor antes de reenvi
   assert.equal(t.calls.filter(c=>c.name==='arbol_registrar_momento').length,1);
  }finally{t.close();}
 });
-test('Inicio replica EXP existente sin fabricar un valor inicial',async()=>{
- const t=await setup();try{assert.equal(t.$('[data-home-exp]').hidden,true);const b=t.w.document.createElement('span');b.dataset.expHomeBadge='';b.textContent='105 EXP';t.w.document.body.append(b);await t.flush();assert.equal(t.$('[data-home-exp]').textContent,'★ 105 EXP');b.textContent='130 EXP';await t.flush();assert.equal(t.$('[data-home-exp]').textContent,'★ 130 EXP');}finally{t.close();}
+test('Inicio no muestra puntajes de experiencia',async()=>{
+ const t=await setup();try{assert.equal(t.$('[data-home-exp]'),null);assert.equal(t.$('[data-exp-home-badge]'),null);assert.doesNotMatch(t.$('#inicio').textContent,/\d+\s*EXP/);}finally{t.close();}
 });
 
 test('rutina inicial: dos comidas, paseo mínimo de 20 minutos y cepillado opcional',async()=>{
@@ -186,5 +186,59 @@ test('validación manual y edición impiden duraciones inferiores al mínimo',as
   const c=t.$('[data-home-care-form]');c.elements.paseo_minutos.value='10';
   c.dispatchEvent(new t.w.Event('submit',{cancelable:true}));await t.flush();
   assert.equal(t.calls.filter(c=>c.name==='updateUser').length,0);
+ }finally{t.close();}
+});
+
+test('rutinas anteriores mantienen todos los días y las horas se validan sin inventarlas',()=>{
+ const old=M.normalizarRutina({comida:2,paseo:1,paseo_minutos:20,cepillado:0});
+ assert.deepEqual(old.dias.comida,[1,2,3,4,5,6,7]);assert.deepEqual(old.horarios_comida,['','']);
+ const plan=M.normalizarRutina({cepillado:1,dias:{cepillado:[5,1,3,3,0,9]},horarios_comida:['08:30','25:99']});
+ assert.deepEqual(plan.dias.cepillado,[1,3,5]);assert.deepEqual(plan.horarios_comida,['08:30','']);
+ assert.equal(M.cuidadoProgramado(plan,'cepillado','2026-12-02'),true);
+ assert.equal(M.cuidadoProgramado(plan,'cepillado','2026-12-03'),false);
+ assert.equal(M.cuidadoProgramado(plan,'cepillado','2026-12-06'),false);
+});
+test('solo aparecen los cuidados del día, sin borrar los registros de otros días',async()=>{
+ const today=new Date(M.fechaLocal()+'T12:00:00').getDay()||7;
+ const t=await setup({metadata:{[M.claveRutina]:{'pet-1':{comida:2,paseo:1,cepillado:1,dias:{comida:[today],paseo:[today%7+1],cepillado:[today]},horarios_comida:['08:00','20:00']}}},initial:[moment()]});
+ try{
+  assert.ok(t.$('[data-home-task="cepillado"]'));assert.equal(t.$('[data-home-task="paseo"]'),null);
+  assert.match(t.$('[data-home-care]').textContent,/08:00/);assert.match(t.$('[data-home-care]').textContent,/20:00/);
+  assert.match(t.$('[data-home-activity-list]').textContent,/Plaza/);assert.equal(t.state.momentos.length,1);
+ }finally{t.close();}
+});
+test('edita horarios y días de la semana, conserva las horas al cambiar cantidad y persiste por mascota',async()=>{
+ const t=await setup();let saved;
+ try{
+  await t.click('[data-home-edit-care]');const f=t.$('[data-home-care-form]');
+  t.$('[data-home-meal-hour="0"]').value='08:30';t.$('[data-home-meal-hour="1"]').value='20:00';
+  f.elements.comida.value='3';f.elements.comida.dispatchEvent(new t.w.Event('input',{bubbles:true}));
+  assert.equal(t.$('[data-home-meal-hour="0"]').value,'08:30');assert.equal(t.$('[data-home-meal-hour="1"]').value,'20:00');assert.equal(t.$('[data-home-meal-hour="2"]').value,'');
+  f.elements.comida.value='2';f.elements.comida.dispatchEvent(new t.w.Event('input',{bubbles:true}));
+  f.elements.cepillado_activo.click();
+  f.querySelectorAll('[data-home-care-day="cepillado"]').forEach(input=>{input.checked=[1,3,5].includes(Number(input.value));});
+  f.dispatchEvent(new t.w.Event('change',{bubbles:true}));
+  assert.equal(t.$('[data-home-days-summary="cepillado"]').textContent,'3 días por semana');
+  f.dispatchEvent(new t.w.Event('submit',{cancelable:true}));await t.flush();
+  saved=JSON.parse(JSON.stringify(t.calls.find(c=>c.name==='updateUser').args.data[M.claveRutina]));
+  assert.deepEqual(saved['pet-1'].dias.cepillado,[1,3,5]);assert.deepEqual(saved['pet-1'].horarios_comida.slice(0,2),['08:30','20:00']);
+  assert.equal(t.state.momentos.length,0,'configurar la rutina no cuenta como actividad realizada');
+  await t.click('[data-home-edit-care]');assert.equal(t.$('[data-home-meal-hour="1"]').value,'20:00');
+ }finally{t.close();}
+ const reload=await setup({metadata:{[M.claveRutina]:saved}});
+ try{await reload.click('[data-home-edit-care]');assert.equal(reload.$('[data-home-meal-hour="0"]').value,'08:30');assert.equal(reload.$('[data-home-days-summary="cepillado"]').textContent,'3 días por semana');}finally{reload.close();}
+});
+test('no permite un cuidado activo sin días seleccionados y conserva las marcas al editar horarios',async()=>{
+ const t=await setup({initial:[moment({tipo:'cuidado',texto:'Cuidado: Comida\nEstado: completado'})]});
+ try{
+  await t.click('[data-home-edit-care]');const f=t.$('[data-home-care-form]');
+  f.querySelectorAll('[data-home-care-day="comida"]').forEach(input=>{input.checked=false;});
+  f.dispatchEvent(new t.w.Event('submit',{cancelable:true}));await t.flush();
+  assert.match(t.$('[data-home-care-form-message]').textContent,/al menos un día para comida/);assert.equal(t.calls.filter(c=>c.name==='updateUser').length,0);
+  f.querySelectorAll('[data-home-care-day="comida"]').forEach(input=>{input.checked=true;});t.$('[data-home-meal-hour="0"]').value='09:00';
+  f.dispatchEvent(new t.w.Event('submit',{cancelable:true}));await t.flush();
+  assert.equal(t.$('[data-home-task="comida"][data-home-slot="1"]').checked,true);
+  await t.click('[data-home-task="comida"][data-home-slot="1"]');
+  assert.equal(t.state.momentos.length,1);assert.match(t.state.momentos[0].texto,/Hora programada: 09:00/);
  }finally{t.close();}
 });
