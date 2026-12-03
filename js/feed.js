@@ -103,7 +103,7 @@
       caja.append(video);
     } else if (img) {
       const i = el('img');
-      i.src = img; i.alt = `Foto de ${limpiar(p.mascota.nombre)}`; i.loading = 'lazy';
+      i.src = img; i.alt = limpiar(p.foto_alt || `Foto de ${p.mascota.nombre}`); i.loading = 'lazy';
       caja.append(i);
     } else {
       const g = el('span', 'fd-glifo', inicial(p.mascota.nombre));
@@ -250,7 +250,7 @@
     const ids=new Set(posts.map(p=>p.id));
     for(const id of tarjetasLista.keys())if(!ids.has(id))tarjetasLista.delete(id);
     const nodos=posts.map(p=>{
-      const huella=[p.tipo,p.autor,p.autorId,p.mascota?.id,p.mascota?.nombre,p.mascota?.foto_url,p.imagen,p.video,p.titulo,p.texto,p.estado,p.creado,p.likes,p.remoto,p.compartido,p.demo,p.perfilId,sesion?.user.id,estado.extra.megusta.includes(p.id)];
+      const huella=[p.tipo,p.autor,p.autorId,p.mascota?.id,p.mascota?.nombre,p.mascota?.foto_url,p.imagen,p.foto_alt,p.video,p.titulo,p.texto,p.estado,p.creado,p.likes,p.remoto,p.compartido,p.demo,p.perfilId,sesion?.user.id,estado.extra.megusta.includes(p.id)];
       let anterior=tarjetasLista.get(p.id);
       if(!anterior||!huella.every((v,i)=>v===anterior.huella[i])){
         anterior={huella,nodo:tarjeta(p)};tarjetasLista.set(p.id,anterior);

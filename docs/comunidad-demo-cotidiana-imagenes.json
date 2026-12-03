@@ -171,5 +171,76 @@
       "archivo": "assets/demo/cotidiana-24.webp",
       "sha256": "3800e488871227591a4bc707749b508364031cea45a15101d54e06c58873b541"
     }
-  ]
+  ],
+  "lote_publicado_2026_12_03": {
+    "herramienta": "ImageGen integrada",
+    "prompt_comun": "Use case photorealistic-natural. Make a single NEW photo for an explicitly fictional demo social feed. The input image is an identity reference for the animal only. Preserve the exact recognizable coat patterns, face, ears and relative size. Do not copy the original composition or reuse the original scene.",
+    "cierre_del_prompt": "One ordinary, casual Chilean smartphone photograph, landscape 4:3 if possible, authentic texture, modest surroundings, no professional portrait appearance, no logos or graphic text, no collage.",
+    "variantes": [
+      {
+        "perfil": "demo-01",
+        "publicacion": "03",
+        "referencia": "assets/demo/cotidiana-01.webp",
+        "escena": "Milo, same golden retriever from reference with pale muzzle and long golden fur, sniffing the base of a broad street tree with nose low, loose leash trailing to the unseen owner, morning light on a modest residential sidewalk in Maipú, a little hard shadow, off-center side view, different from the indoor reference. No full people.",
+        "archivo": "assets/demo/cotidiana-01-03.webp",
+        "sha256": "2b71a36e4a4c66dac164443457a8d3951d75b1b2d7130d9a4c82c71c2e2058ad"
+      },
+      {
+        "perfil": "demo-05",
+        "publicacion": "03",
+        "referencia": "assets/demo/cotidiana-05.webp",
+        "escena": "Simón, same adult orange tabby with reference markings and no collar, lying curled on top of a light textured blanket on a low bed beside two small stacks of freshly folded clothes. A phone shot from the foot of the bed in warm mixed evening household lighting, mild grain. No person in view.",
+        "archivo": "assets/demo/cotidiana-05-03.webp",
+        "sha256": "195bca03803820fce1fe13b24504fb410186091e093ed6c303358b76e89cf322"
+      },
+      {
+        "perfil": "demo-08",
+        "publicacion": "03",
+        "referencia": "assets/demo/cotidiana-08.webp",
+        "escena": "Oliva, the same short-haired white black orange calico with its reference facial patches and green eyes, nestled inside a plain shallow open reused cardboard carton on an ordinary living room floor, edge of unused gray pet bed in background, early evening mixed light, phone down-angle, imperfect framing. No person in view.",
+        "archivo": "assets/demo/cotidiana-08-03.webp",
+        "sha256": "dd76c4758ac88e08d162bae8638ab01980c7c73905adfa7dc118f3c7bfd6f077"
+      },
+      {
+        "perfil": "demo-12",
+        "publicacion": "03",
+        "referencia": "assets/demo/cotidiana-12.webp",
+        "escena": "Mía, same entirely white short-haired cat with pale green eyes and pink collar, sitting sleepily near the kitchen threshold. The same tiny handsewn gray mouse with pink ears and tail lies beside a plain ceramic pet bowl on tile. Side angle, partly sunlit, casual quick morning photo. No person in view.",
+        "archivo": "assets/demo/cotidiana-12-03.webp",
+        "sha256": "fce0bef870eadc5f009dd97f2736c89278bb97232ee1f29c0a9c970c0c5a52d8"
+      },
+      {
+        "perfil": "demo-13",
+        "publicacion": "03",
+        "referencia": "assets/demo/cotidiana-13.webp",
+        "escena": "Canelo, same medium stocky adult tawny brindled mixed breed with soft floppy triangular ears, cream chest and darker muzzle, sitting alert by an old doorway from inside the entrance, as if expecting a morning walk. Small blurry keyring in extreme foreground held by unseen owner, dog recognizably in focus, slightly off-center smartphone framing.",
+        "archivo": "assets/demo/cotidiana-13-03.webp",
+        "sha256": "c1294e430735543cf62f2d4adf7f985ae0cd7cf4517c27bb9d40714ef0b4fbb3"
+      },
+      {
+        "perfil": "demo-16",
+        "publicacion": "03",
+        "referencia": "assets/demo/cotidiana-16.webp",
+        "escena": "Lía, same ginger tabby with pale green eyes and purple collar, sitting with head tilted slightly up towards a nearly vanished pale angled patch of window light on a simple wall. Three-quarter side profile where eyes and fur pattern are recognizable, dim domestic late-afternoon light, slight grain and ordinary framing. No person in view.",
+        "archivo": "assets/demo/cotidiana-16-03.webp",
+        "sha256": "a82e1bce7be2422be199e039012899d9e22ae045d202dc681ed499d380ab2004"
+      },
+      {
+        "perfil": "demo-20",
+        "publicacion": "03",
+        "referencia": "assets/demo/cotidiana-20.webp",
+        "escena": "Chispa, same small wire-haired terrier with brown ears, white blaze, white body and brown flank patch, red collar, focused on his worn and slightly dented yellow tennis ball near a simple garden porch, a newer ball ignored several feet away; natural quick ground-level smartphone photo, slightly crooked and gentle exposure variation. No person in view.",
+        "archivo": "assets/demo/cotidiana-20-03.webp",
+        "sha256": "27a3938da531988857f910ee057f4f25aef10ea8941a42a1b0539b858ae51bdf"
+      },
+      {
+        "perfil": "demo-23",
+        "publicacion": "03",
+        "referencia": "assets/demo/cotidiana-23.webp",
+        "escena": "Balú, chocolate Labrador with the reference face, build, eyes and collar, stands beside an old street tree on a quiet Maipú neighborhood sidewalk; a worn yellow tennis ball is now visible in the dry leaves by the trunk; morning walk, slack leash attached from the photographer’s view, camera tilted a bit looking down from sidewalk, ordinary nonidentifiable fences in the distance. Dog is excited but standing. No visible human face.",
+        "archivo": "assets/demo/cotidiana-23-03.webp",
+        "sha256": "2d817328cd5ec25d25725a53f041c205e27987d908980289d5cf072d220b103b"
+      }
+    ]
+  }
 }

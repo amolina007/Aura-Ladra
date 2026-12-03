@@ -33,12 +33,15 @@
         "id": "03",
         "texto": "Primera vuelta del lunes con Milo. Salimos por diez minutos y terminamos dando la vuelta larga: tenía que oler cada árbol.",
         "foto": "assets/demo/cotidiana-01.webp",
-        "creado_en": "2026-11-30T09:18:00-03:00"
+        "creado_en": "2026-11-30T09:18:00-03:00",
+        "foto_alt": "Milo olfatea la base de un árbol durante su paseo",
+        "foto_nueva": "assets/demo/cotidiana-01-03.webp"
       }
     ],
     "fotos": [
       "assets/demo/perfil-01.webp",
-      "assets/demo/cotidiana-01.webp"
+      "assets/demo/cotidiana-01.webp",
+      "assets/demo/cotidiana-01-03.webp"
     ],
     "oferta_foto": "assets/demo/servicio-01.webp",
     "oferta_foto_alt": "Cepillado y arreglo del manto de un perro en peluquería",
@@ -198,12 +201,15 @@
         "id": "03",
         "texto": "Doblé la ropa y dejé una manta para el final. Simón se acostó encima. Así quedó lo último por ordenar, al menos hasta mañana.",
         "foto": "assets/demo/cotidiana-05.webp",
-        "creado_en": "2026-12-02T20:14:00-03:00"
+        "creado_en": "2026-12-02T20:14:00-03:00",
+        "foto_alt": "Simón descansa sobre una manta junto a la ropa recién doblada",
+        "foto_nueva": "assets/demo/cotidiana-05-03.webp"
       }
     ],
     "fotos": [
       "assets/demo/perfil-05.webp",
-      "assets/demo/cotidiana-05.webp"
+      "assets/demo/cotidiana-05.webp",
+      "assets/demo/cotidiana-05-03.webp"
     ],
     "oferta_foto": "assets/demo/servicio-10.webp",
     "oferta_foto_alt": "Control preventivo de un gato en una consulta veterinaria",
@@ -323,12 +329,15 @@
         "id": "03",
         "texto": "Rescaté una caja del reciclaje para Oliva. Lleva una hora adentro. La cama nueva, impecable.",
         "foto": "assets/demo/cotidiana-08.webp",
-        "creado_en": "2026-11-30T19:09:00-03:00"
+        "creado_en": "2026-11-30T19:09:00-03:00",
+        "foto_alt": "Oliva se acomoda dentro de una caja de cartón",
+        "foto_nueva": "assets/demo/cotidiana-08-03.webp"
       }
     ],
     "fotos": [
       "assets/demo/perfil-08.webp",
-      "assets/demo/cotidiana-08.webp"
+      "assets/demo/cotidiana-08.webp",
+      "assets/demo/cotidiana-08-03.webp"
     ],
     "oferta_foto": "assets/demo/servicio-13.webp",
     "oferta_foto_alt": "Cuidador reponiendo agua para mascotas en casa",
@@ -488,12 +497,15 @@
         "id": "03",
         "texto": "Mía volvió a sacar su ratoncito de debajo del sillón. Lo dejó al lado del plato y se fue a dormir.",
         "foto": "assets/demo/cotidiana-12.webp",
-        "creado_en": "2026-12-03T08:12:00-03:00"
+        "creado_en": "2026-12-03T08:12:00-03:00",
+        "foto_alt": "Mía junto a su plato y un ratón de tela",
+        "foto_nueva": "assets/demo/cotidiana-12-03.webp"
       }
     ],
     "fotos": [
       "assets/demo/perfil-12.webp",
-      "assets/demo/cotidiana-12.webp"
+      "assets/demo/cotidiana-12.webp",
+      "assets/demo/cotidiana-12-03.webp"
     ],
     "oferta_foto": "assets/demo/servicio-12.webp",
     "oferta_foto_alt": "Paseo de perros por un sendero del barrio",
@@ -534,12 +546,15 @@
         "id": "03",
         "texto": "Canelo ya se sabe el sonido de las llaves. Hoy se sentó junto a la puerta antes de que alcanzara a decir paseo.",
         "foto": "assets/demo/cotidiana-13.webp",
-        "creado_en": "2026-12-01T08:43:00-03:00"
+        "creado_en": "2026-12-01T08:43:00-03:00",
+        "foto_alt": "Canelo espera sentado en la puerta al oír las llaves",
+        "foto_nueva": "assets/demo/cotidiana-13-03.webp"
       }
     ],
     "fotos": [
       "assets/demo/perfil-13.webp",
-      "assets/demo/cotidiana-13.webp"
+      "assets/demo/cotidiana-13.webp",
+      "assets/demo/cotidiana-13-03.webp"
     ],
     "oferta_foto": "assets/demo/servicio-13.webp",
     "oferta_foto_alt": "Atención de mascotas y reposición de agua en el hogar",
@@ -661,12 +676,15 @@
         "id": "03",
         "texto": "Lía pasó la tarde siguiendo el reflejo de la ventana. Cuando se fue el sol, se quedó mirando la pared un buen rato.",
         "foto": "assets/demo/cotidiana-16.webp",
-        "creado_en": "2026-12-01T18:34:00-03:00"
+        "creado_en": "2026-12-01T18:34:00-03:00",
+        "foto_alt": "Lía mira un reflejo de luz en la pared",
+        "foto_nueva": "assets/demo/cotidiana-16-03.webp"
       }
     ],
     "fotos": [
       "assets/demo/perfil-16.webp",
-      "assets/demo/cotidiana-16.webp"
+      "assets/demo/cotidiana-16.webp",
+      "assets/demo/cotidiana-16-03.webp"
     ],
     "oferta_foto": "assets/demo/producto-16.webp",
     "oferta_foto_alt": "Bocaditos de pavo en porción para mascotas"
@@ -826,12 +844,15 @@
         "id": "03",
         "texto": "Hoy saqué la pelota vieja de Chispa. Tiene una nueva, pero apenas vio la de siempre salió corriendo a buscarla.",
         "foto": "assets/demo/cotidiana-20.webp",
-        "creado_en": "2026-12-02T09:27:00-03:00"
+        "creado_en": "2026-12-02T09:27:00-03:00",
+        "foto_alt": "Chispa juega con su pelota gastada en el patio",
+        "foto_nueva": "assets/demo/cotidiana-20-03.webp"
       }
     ],
     "fotos": [
       "assets/demo/perfil-20.webp",
-      "assets/demo/cotidiana-20.webp"
+      "assets/demo/cotidiana-20.webp",
+      "assets/demo/cotidiana-20-03.webp"
     ],
     "oferta_foto": "assets/demo/producto-20.webp",
     "oferta_foto_alt": "Premios de zapallo en porción para mascotas"
@@ -950,12 +971,15 @@
         "id": "03",
         "texto": "Balú salió con la pelota, la soltó a media cuadra y se acordó recién de vuelta. Hubo que ir a buscarla.",
         "foto": "assets/demo/cotidiana-23.webp",
-        "creado_en": "2026-12-03T10:06:00-03:00"
+        "creado_en": "2026-12-03T10:06:00-03:00",
+        "foto_alt": "Balú junto al árbol donde dejó su pelota",
+        "foto_nueva": "assets/demo/cotidiana-23-03.webp"
       }
     ],
     "fotos": [
       "assets/demo/perfil-23.webp",
-      "assets/demo/cotidiana-23.webp"
+      "assets/demo/cotidiana-23.webp",
+      "assets/demo/cotidiana-23-03.webp"
     ],
     "oferta_foto": "assets/demo/servicio-23.webp",
     "oferta_foto_alt": "Cepillado del subpelo de un husky durante un deslanado",
