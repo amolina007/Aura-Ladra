@@ -28,22 +28,31 @@ test('temporizador funciona sin almacenamiento y rechaza coordenadas inválidas'
  const w=M.crearPaseo({ahora:()=>1000});const p=w.empezar('uno','p');assert.equal(w.persistido(),false);
  assert.equal(w.ubicar({latitud:200,longitud:0},'uno',p.inicio),false);assert.equal(M.reloj(3671),'01:01:11');
 });
-async function setup({guest=false, failSave=false, loseCareResponse=false, loseWalkResponse=false, failPlan=false, metadata={}, initial=[]}={}) {
+async function setup({guest=false, failSave=false, loseCareResponse=false, loseWalkResponse=false, failPlan=false, failCareRead=false, treeLimit=Infinity, metadata={}, initial=[]}={}) {
  const dom=new JSDOM(html,{url:'https://dev.convergenciaaura.cl/ladra/#inicio',runScripts:'outside-only'});
- const w=dom.window; let now=Date.now();w.inicioModelo={...M,crearPaseo:opts=>M.crearPaseo({...opts,ahora:()=>now})};
+ const w=dom.window; let now=Date.now();w.inicioModelo={...M,fechaLocal:date=>M.fechaLocal(date||new Date(now)),crearPaseo:opts=>M.crearPaseo({...opts,ahora:()=>now})};
  w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};w.HTMLDialogElement.prototype.close=function(){this.open=false;};
- let authCallback; const calls=[];const state={integrantes:[animal,{...animal,ref_id:'pet-2',nombre:'Pelusa'}],momentos:structuredClone(initial)};
+ let authCallback; const calls=[],reads=[];const state={integrantes:[animal,{...animal,ref_id:'pet-2',nombre:'Pelusa'}],momentos:structuredClone(initial)};
  let session=guest?null:{user:{id:'user-1',user_metadata:{full_name:'Alejandro Molina',...metadata}}};
  w.auraLadraDb={auth:{getSession:async()=>({data:{session}}),getUser:async()=>({data:{user:structuredClone(session?.user)}}),updateUser:async args=>{calls.push({name:'updateUser',args});if(failPlan)return {error:{message:'Sin conexión'}};session.user.user_metadata={...session.user.user_metadata,...args.data};authCallback('USER_UPDATED',structuredClone(session));return {data:{user:structuredClone(session.user)}};},onAuthStateChange:cb=>{authCallback=cb;}},rpc:async(name,args)=>{
-  calls.push({name,args});if(name==='mi_arbol')return {data:structuredClone(state)};
+  calls.push({name,args});if(name==='mi_arbol')return {data:{...structuredClone(state),momentos:structuredClone(state.momentos.slice(0,treeLimit))}};
   if(failSave)return {error:{message:'sin conexión'}};
   if(name==='arbol_editar_momento'){state.momentos.find(m=>m.id===args.p_id).texto=args.p_texto;return {data:null};}
   if(name==='arbol_registrar_momento'){const m=moment({id:'new-'+calls.length,tipo:args.p_tipo,fecha:args.p_fecha,texto:args.p_texto,participantes:[{clave:'animal:'+args.p_participantes[0].id}]});state.momentos.push(m);if ((loseCareResponse && args.p_tipo==='cuidado') || (loseWalkResponse && args.p_tipo==='paseo')) {loseCareResponse=false;loseWalkResponse=false;return {error:{message:'Respuesta perdida'}};}return {data:m.id};}
   throw Error(name);
  }};
- await w.eval(source.replace("import('./inicio-modelo.mjs?v=cuidados-horarios-3')",'Promise.resolve(window.inicioModelo)'));
+ w.auraLadraDb.from=table=>{
+  const query={table,filters:{}};
+  const chain={select:fields=>{query.fields=fields;return chain;},eq:(key,value)=>{query.filters[key]=value;return chain;},in:(key,value)=>{query.types=value;return chain;},order:()=>chain,range:async(start,end)=>{
+   reads.push(structuredClone(query));
+   if(failCareRead)return {error:{message:'Sin conexión'}};
+   const matches=state.momentos.filter(m=>m.es_mio&&m.fecha===query.filters.fecha&&query.filters.autor_id===session?.user.id&&query.types.includes(m.tipo));
+   return {data:structuredClone(matches.slice(start,end+1).map(m=>({...m,participantes:m.participantes.map(p=>({animal_id:p.clave.startsWith('animal:')?p.clave.slice(7):null}))})))};
+  }};return chain;
+ };
+ await w.eval(source.replace("import('./inicio-modelo.mjs?v=cuidados-fechas-4')",'Promise.resolve(window.inicioModelo)'));
  const $=s=>w.document.querySelector(s);const flush=()=>new Promise(r=>setTimeout(r,15));const click=async s=>{$(s).click();await flush();};
- return {w,$,calls,state,flush,click,advance:ms=>{now+=ms;},changeUser:async uid=>{session=uid?{user:{id:uid,user_metadata:{name:'Otra'}}}:null;authCallback('SIGNED_IN',session);await flush();},close:()=>w.close()};
+ return {w,$,calls,reads,state,flush,click,advance:ms=>{now+=ms;},setCareReadFailure:value=>{failCareRead=value;},changeUser:async uid=>{session=uid?{user:{id:uid,user_metadata:{name:'Otra'}}}:null;authCallback('SIGNED_IN',session);await flush();},close:()=>w.close()};
 }
 test('Inicio muestra datos reales y filtra último registro por mascota', async()=>{
  const t=await setup({initial:[moment()]});try{
@@ -198,11 +207,11 @@ test('rutinas anteriores mantienen todos los días y las horas se validan sin in
  assert.equal(M.cuidadoProgramado(plan,'cepillado','2026-12-03'),false);
  assert.equal(M.cuidadoProgramado(plan,'cepillado','2026-12-06'),false);
 });
-test('solo aparecen los cuidados del día, sin borrar los registros de otros días',async()=>{
+test('aparecen los cuidados del día y las actividades ya registradas, sin borrar otros días',async()=>{
  const today=new Date(M.fechaLocal()+'T12:00:00').getDay()||7;
  const t=await setup({metadata:{[M.claveRutina]:{'pet-1':{comida:2,paseo:1,cepillado:1,dias:{comida:[today],paseo:[today%7+1],cepillado:[today]},horarios_comida:['08:00','20:00']}}},initial:[moment()]});
  try{
-  assert.ok(t.$('[data-home-task="cepillado"]'));assert.equal(t.$('[data-home-task="paseo"]'),null);
+  assert.ok(t.$('[data-home-task="cepillado"]'));assert.equal(t.$('[data-home-task="paseo"]').checked,true);
   assert.match(t.$('[data-home-care]').textContent,/08:00/);assert.match(t.$('[data-home-care]').textContent,/20:00/);
   assert.match(t.$('[data-home-activity-list]').textContent,/Plaza/);assert.equal(t.state.momentos.length,1);
  }finally{t.close();}
@@ -240,5 +249,83 @@ test('no permite un cuidado activo sin días seleccionados y conserva las marcas
   assert.equal(t.$('[data-home-task="comida"][data-home-slot="1"]').checked,true);
   await t.click('[data-home-task="comida"][data-home-slot="1"]');
   assert.equal(t.state.momentos.length,1);assert.match(t.state.momentos[0].texto,/Hora programada: 09:00/);
+ }finally{t.close();}
+});
+
+const previousDay = (days=1) => { const d=new Date(M.fechaLocal()+'T12:00:00');d.setDate(d.getDate()-days);return M.fechaLocal(d); };
+const chooseCareDate = async(t,date) => {const input=t.$('[data-home-care-date]');input.value=date;input.dispatchEvent(new t.w.Event('change',{bubbles:true}));await t.flush();};
+test('completa la segunda comida de ayer, conserva la primera y vuelve a hoy sin mezclarlas',async()=>{
+ const yesterday=previousDay(),first=moment({id:'ayer-1',tipo:'cuidado',fecha:yesterday,texto:'Cuidado: Comida\nTurno: 1\nEstado: completado'});
+ const t=await setup({initial:[first]});let saved;
+ try{
+  await t.click('[data-home-care-prev]');
+  assert.equal(t.$('[data-home-care-date]').value,yesterday);assert.equal(t.$('#home-care-title').textContent,'Cuidados de ayer');
+  assert.equal(t.$('[data-home-task="comida"][data-home-slot="1"]').checked,true);
+  assert.equal(t.$('[data-home-task="comida"][data-home-slot="2"]').checked,false);
+  await t.click('[data-home-task="comida"][data-home-slot="2"]');
+  const created=t.calls.find(c=>c.name==='arbol_registrar_momento');assert.equal(created.args.p_fecha,yesterday);assert.equal(created.args.p_visibilidad,'privado');
+  assert.match(created.args.p_texto,/Turno: 2/);assert.equal(t.state.momentos.length,2);
+  await t.click('[data-home-task="comida"][data-home-slot="2"]');await t.click('[data-home-task="comida"][data-home-slot="2"]');
+  assert.equal(t.calls.filter(c=>c.name==='arbol_registrar_momento').length,1);assert.equal(t.calls.filter(c=>c.name==='arbol_editar_momento').length,2);
+  saved=structuredClone(t.state.momentos);
+  await t.click('[data-home-care-today]');assert.equal(t.$('#home-care-title').textContent,'Cuidados de hoy');
+  assert.equal(t.$('[data-home-task="comida"][data-home-slot="1"]').checked,false);assert.equal(t.$('[data-home-care-next]').disabled,true);
+ }finally{t.close();}
+ const reload=await setup({initial:saved});try{await chooseCareDate(reload,yesterday);assert.equal(reload.$('[data-home-task="comida"][data-home-slot="2"]').checked,true);}finally{reload.close();}
+});
+test('consulta fechas fuera de los 200 registros iniciales y edita el mismo cuidado',async()=>{
+ const old=previousDay(100),records=Array.from({length:200},(_,i)=>moment({id:'recent-'+i}));
+ records.push(moment({id:'old-care',tipo:'cuidado',fecha:old,texto:'Cuidado: Comida\nTurno: 1\nEstado: completado'}));
+ const t=await setup({treeLimit:200,initial:records});try{
+  await chooseCareDate(t,old);assert.equal(t.$('[data-home-task="comida"][data-home-slot="1"]').checked,true);
+  await t.click('[data-home-task="comida"][data-home-slot="1"]');
+  assert.equal(t.calls.filter(c=>c.name==='arbol_registrar_momento').length,0);
+  assert.equal(t.calls.find(c=>c.name==='arbol_editar_momento').args.p_id,'old-care');
+  assert.ok(t.reads.every(r=>r.table==='momentos'&&r.filters.autor_id==='user-1'&&r.filters.fecha===old));
+ }finally{t.close();}
+});
+test('conserva turnos y horarios históricos aunque cambie la rutina y separa mascotas',async()=>{
+ const old=previousDay(2),m=moment({tipo:'cuidado',fecha:old,texto:'Cuidado: Comida\nTurno: 2\nEstado: completado\nHora programada: 21:00'});
+ const t=await setup({metadata:{[M.claveRutina]:{'pet-1':{comida:0,cepillado:0}}},initial:[m]});try{
+  await chooseCareDate(t,old);assert.equal(t.$('[data-home-task="comida"][data-home-slot="2"]').checked,true);assert.match(t.$('[data-home-care]').textContent,/21:00/);
+  await t.click('[data-home-task="comida"][data-home-slot="2"]');assert.match(t.calls.find(c=>c.name==='arbol_editar_momento').args.p_texto,/21:00/);
+  const select=t.$('[data-home-select]');select.value='pet-2';select.dispatchEvent(new t.w.Event('change',{bubbles:true}));
+  assert.equal(t.$('[data-home-task="comida"][data-home-slot="2"]').checked,false);
+  await t.changeUser(null);assert.equal(t.$('[data-home-care-date]').value,M.fechaLocal());assert.equal(t.$('[data-home-care-date]').disabled,true);
+ }finally{t.close();}
+});
+test('fechas inválidas o futuras no cambian el día ni generan registros',async()=>{
+ assert.equal(M.fechaCuidadoValida('2026-02-30','2026-12-03'),false);assert.equal(M.fechaCuidadoValida('1989-12-31','2026-12-03'),false);
+ const t=await setup();try{
+  const future=new Date(M.fechaLocal()+'T12:00:00');future.setDate(future.getDate()+1);
+  await chooseCareDate(t,M.fechaLocal(future));assert.equal(t.$('[data-home-care-date]').value,M.fechaLocal());
+  await chooseCareDate(t,'');assert.equal(t.$('[data-home-care-date]').value,M.fechaLocal());
+  assert.equal(t.reads.length,0);assert.equal(t.calls.filter(c=>c.name==='arbol_registrar_momento').length,0);
+ }finally{t.close();}
+});
+test('un fallo al leer el día impide marcar hasta reintentar, sin crear registros',async()=>{
+ const t=await setup({failCareRead:true});try{
+  await t.click('[data-home-care-prev]');assert.equal(t.$('[data-home-task="comida"]').disabled,true);assert.equal(t.$('[data-home-care-retry]').hidden,false);
+  await t.click('[data-home-task="comida"]');assert.equal(t.calls.filter(c=>c.name==='arbol_registrar_momento').length,0);
+  t.setCareReadFailure(false);await t.click('[data-home-care-retry]');assert.equal(t.$('[data-home-task="comida"]').disabled,false);
+  await t.click('[data-home-task="comida"]');assert.equal(t.calls.find(c=>c.name==='arbol_registrar_momento').args.p_fecha,previousDay());
+ }finally{t.close();}
+});
+test('registrar un paseo anterior usa la fecha elegida sin modificar el paseo activo de hoy',async()=>{
+ const t=await setup();try{
+  await t.click('[data-home-start]');await t.click('[data-home-care-prev]');await t.click('[data-home-task="paseo"]');
+  assert.equal(t.$('[data-home-activity-date]').value,previousDay());assert.equal(t.$('[data-home-activity-date]').disabled,false);
+  const f=t.$('[data-home-activity-form]');f.elements.lugar.value='Plaza';f.elements.duracion.value='25';f.dispatchEvent(new t.w.Event('submit',{cancelable:true}));await t.flush();
+  assert.equal(t.calls.find(c=>c.name==='arbol_registrar_momento').args.p_fecha,previousDay());assert.equal(t.$('[data-home-clock]').hidden,false);
+  assert.equal(t.$('[data-home-task="paseo"]').checked,true);
+ }finally{t.close();}
+});
+test('al cambiar de día Hoy se actualiza y una fecha anterior queda fija',async()=>{
+ const t=await setup();try{
+  Object.defineProperty(t.w.document,'hidden',{value:false,configurable:true});
+  const today=M.fechaLocal();t.advance(24*60*60000);t.w.document.dispatchEvent(new t.w.Event('visibilitychange'));
+  assert.notEqual(t.$('[data-home-care-date]').value,today);assert.equal(t.$('#home-care-title').textContent,'Cuidados de hoy');
+  await chooseCareDate(t,today);t.advance(24*60*60000);t.w.document.dispatchEvent(new t.w.Event('visibilitychange'));
+  assert.equal(t.$('[data-home-care-date]').value,today);assert.notEqual(t.$('#home-care-title').textContent,'Cuidados de hoy');
  }finally{t.close();}
 });

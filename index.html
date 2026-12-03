@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/ventas.css?v=1">
 <link rel="stylesheet" href="css/comunidad-demo.css?v=ofertas-fotos-1">
 <link rel="stylesheet" href="css/core-controls.css">
-<link rel="stylesheet" href="css/inicio.css?v=cuidados-horarios-3">
+<link rel="stylesheet" href="css/inicio.css?v=cuidados-fechas-4">
 </head>
 <body>
 <div class="paw-backdrop" aria-hidden="true">
@@ -103,8 +103,16 @@
         </section>
         <section class="home-panel home-care-panel" aria-labelledby="home-care-title">
           <div class="home-care-heading"><h2 id="home-care-title">Cuidados de hoy</h2><button type="button" class="home-text-button" data-home-edit-care disabled>Editar</button></div>
+          <div class="home-care-date-nav" role="group" aria-label="Fecha de los cuidados">
+            <button type="button" data-home-care-prev aria-label="Día anterior" disabled>‹</button>
+            <label><span class="sr-only">Fecha de los cuidados</span><input type="date" min="1990-01-01" data-home-care-date disabled></label>
+            <button type="button" data-home-care-next aria-label="Día siguiente" disabled>›</button>
+            <button type="button" class="home-text-button" data-home-care-today disabled>Hoy</button>
+          </div>
+          <p class="home-care-date-note" data-home-care-date-note hidden>Rutina actual · se conservan los registros de esa fecha.</p>
           <div class="home-care-list" data-home-care></div>
           <p class="home-form-message" data-home-care-message role="status" aria-live="polite"></p>
+          <button type="button" class="home-text-button" data-home-care-retry hidden>Reintentar lectura</button>
         </section>
         <section class="home-panel home-latest-panel" aria-labelledby="home-activity-title">
           <h2 id="home-activity-title">Último registro</h2>
@@ -1151,7 +1159,7 @@
 <script src="js/encuentros.js"></script>
 <script src="js/arbol.js"></script>
 <script src="js/vistas.js?v=negocios-ladra-feed-local-2"></script>
-<script src="js/inicio.js?v=cuidados-horarios-3"></script>
+<script src="js/inicio.js?v=cuidados-fechas-4"></script>
 <script src="js/login-google.js?v=1"></script>
 <script src="js/tienda-transferencia.js?v=entregas-2"></script>
 <script src="js/tienda.js?v=stock-vendedor-1"></script>

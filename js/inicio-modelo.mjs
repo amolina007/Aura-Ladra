@@ -17,6 +17,20 @@ export function cuidadoProgramado(plan,tarea,fecha=fechaLocal()){
 export function fechaLocal(date=new Date()){
  return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,10);
 }
+export function fechaCuidadoValida(fecha,hoy=fechaLocal()){
+ if(typeof fecha!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(fecha)||fecha<'1990-01-01'||fecha>hoy)return false;
+ const date=new Date(fecha+'T12:00:00');
+ return Number.isFinite(date.getTime())&&fechaLocal(date)===fecha;
+}
+export function cuidadosDelDia(estado,animalId,plan,dia=fechaLocal()){
+ return Object.keys(etiquetasCuidado).flatMap(tarea=>{
+  const programado=cuidadoProgramado(plan,tarea,dia);
+  const anteriores=(estado?.momentos||[]).filter(m=>m.es_mio&&m.fecha===dia&&participa(m,animalId)&&cuidadoDelMomento(m)===tarea);
+  const turnos=anteriores.map(m=>Number(campo(m.texto,'Turno'))||1).filter(n=>Number.isInteger(n)&&n>=1&&n<=6);
+  const total=Math.max(programado?plan[tarea]:0,...turnos,tarea==='paseo'?Math.min(6,paseosCumplidos(estado,animalId,plan.paseo_minutos,dia)):0);
+  return Array.from({length:total},(_,i)=>({tarea,turno:i+1,total}));
+ });
+}
 export function campo(texto,nombre){
  const linea=String(texto||'').split('\n').find(l=>l.startsWith(nombre+':'));
  return linea?linea.slice(nombre.length+1).trim():'';
