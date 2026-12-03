@@ -28,6 +28,12 @@
         "foto": "assets/demo/cotidiana-01.webp",
         "texto": "La pelota quedó olvidada y Milo se instaló junto a mí. Así terminan algunos paseos en casa.",
         "creado_en": "2026-11-07T16:06:00-03:00"
+      },
+      {
+        "id": "03",
+        "texto": "Primera vuelta del lunes con Milo. Salimos por diez minutos y terminamos dando la vuelta larga: tenía que oler cada árbol.",
+        "foto": "assets/demo/cotidiana-01.webp",
+        "creado_en": "2026-11-30T09:18:00-03:00"
       }
     ],
     "fotos": [
@@ -187,6 +193,12 @@
         "foto": "assets/demo/cotidiana-05.webp",
         "texto": "Simón encontró una manta y empezó su rutina de amasar. Yo quedé de acompañante.",
         "creado_en": "2026-11-10T09:30:00-03:00"
+      },
+      {
+        "id": "03",
+        "texto": "Doblé la ropa y dejé una manta para el final. Simón se acostó encima. Así quedó lo último por ordenar, al menos hasta mañana.",
+        "foto": "assets/demo/cotidiana-05.webp",
+        "creado_en": "2026-12-02T20:14:00-03:00"
       }
     ],
     "fotos": [
@@ -306,6 +318,12 @@
         "foto": "assets/demo/cotidiana-08.webp",
         "texto": "Cinco páginas leídas y Oliva ya se acomodó encima. Parece que el sillón es de los dos.",
         "creado_en": "2026-11-20T14:59:00-03:00"
+      },
+      {
+        "id": "03",
+        "texto": "Rescaté una caja del reciclaje para Oliva. Lleva una hora adentro. La cama nueva, impecable.",
+        "foto": "assets/demo/cotidiana-08.webp",
+        "creado_en": "2026-11-30T19:09:00-03:00"
       }
     ],
     "fotos": [
@@ -465,6 +483,12 @@
         "foto": "assets/demo/cotidiana-12.webp",
         "texto": "El ratoncito de tela sigue siendo el favorito de Mía. Se nos pasó la tarde jugando.",
         "creado_en": "2026-10-02T17:04:00-03:00"
+      },
+      {
+        "id": "03",
+        "texto": "Mía volvió a sacar su ratoncito de debajo del sillón. Lo dejó al lado del plato y se fue a dormir.",
+        "foto": "assets/demo/cotidiana-12.webp",
+        "creado_en": "2026-12-03T08:12:00-03:00"
       }
     ],
     "fotos": [
@@ -505,6 +529,12 @@
         "foto": "assets/demo/cotidiana-13.webp",
         "texto": "Canelo se quedó apoyado en mi rodilla. Estos ratitos en la puerta de casa son los mejores.",
         "creado_en": "2026-10-03T12:16:00-03:00"
+      },
+      {
+        "id": "03",
+        "texto": "Canelo ya se sabe el sonido de las llaves. Hoy se sentó junto a la puerta antes de que alcanzara a decir paseo.",
+        "foto": "assets/demo/cotidiana-13.webp",
+        "creado_en": "2026-12-01T08:43:00-03:00"
       }
     ],
     "fotos": [
@@ -626,6 +656,12 @@
         "foto": "assets/demo/cotidiana-16.webp",
         "texto": "Lía se instaló en mis piernas justo cuando iba a levantarme. Supongo que puedo esperar.",
         "creado_en": "2026-11-17T10:37:00-03:00"
+      },
+      {
+        "id": "03",
+        "texto": "Lía pasó la tarde siguiendo el reflejo de la ventana. Cuando se fue el sol, se quedó mirando la pared un buen rato.",
+        "foto": "assets/demo/cotidiana-16.webp",
+        "creado_en": "2026-12-01T18:34:00-03:00"
       }
     ],
     "fotos": [
@@ -785,6 +821,12 @@
         "foto": "assets/demo/cotidiana-20.webp",
         "texto": "Chispa todavía quería jugar cuando yo ya estaba cansado. La pelota ganó otra vez.",
         "creado_en": "2026-10-31T17:24:00-03:00"
+      },
+      {
+        "id": "03",
+        "texto": "Hoy saqué la pelota vieja de Chispa. Tiene una nueva, pero apenas vio la de siempre salió corriendo a buscarla.",
+        "foto": "assets/demo/cotidiana-20.webp",
+        "creado_en": "2026-12-02T09:27:00-03:00"
       }
     ],
     "fotos": [
@@ -903,6 +945,12 @@
         "foto": "assets/demo/cotidiana-23.webp",
         "texto": "Balú llegó con su pelota y me interrumpió justo a tiempo. Salimos a estirar las piernas.",
         "creado_en": "2026-11-19T19:22:00-03:00"
+      },
+      {
+        "id": "03",
+        "texto": "Balú salió con la pelota, la soltó a media cuadra y se acordó recién de vuelta. Hubo que ir a buscarla.",
+        "foto": "assets/demo/cotidiana-23.webp",
+        "creado_en": "2026-12-03T10:06:00-03:00"
       }
     ],
     "fotos": [

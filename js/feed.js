@@ -6,7 +6,7 @@
   const root = document.querySelector('[data-feed]');
   if (!root) return;
 
-  const interacciones=import('./feed-interacciones-ui.mjs');
+  const interacciones=import('./feed-interacciones-ui.mjs?v=actividad-demo-20261203');
   const KEY = 'auraladra.demo.feed.v1';
   const KEY_VISTAS = 'auraladra.demo.feed.vistas.v1';
   const HORAS_HISTORIA = 24;
@@ -200,7 +200,11 @@
     if(p.demo){quien.type='button';quien.dataset.demoProfile=p.perfilId;quien.classList.add('fd-demo-profile');}
     quien.append(el('strong', '', limpiar(p.mascota.nombre)), el('small', '', p.compartido ? `Compartido en su perfil · ${hace(p.creado)}` : `de ${limpiar(p.autor || 'su familia')} · ${hace(p.creado)}`));
     cab.append(avatar(p.mascota), quien);
-    if(p.demo){const persona=window.ladraDemo?.personas.find(x=>x.id===p.perfilId);if(persona)cab.append(window.ladraDemo.botonSeguir(persona));}
+    if (p.demo) {
+      cab.append(el('span', 'demo-badge', 'Demo'));
+      const persona = window.ladraDemo?.personas.find(x => x.id === p.perfilId);
+      if (persona) cab.append(window.ladraDemo.botonSeguir(persona));
+    }
     const acciones = el('div', 'fd-acciones');
     const gusta = estado.extra.megusta.includes(p.id);
     const like = el('button', `fd-btn${gusta ? ' on' : ''}`);

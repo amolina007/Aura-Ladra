@@ -1,4 +1,4 @@
-import {clienteDemo,estadoDemo} from './feed-demo-interacciones.mjs';
+import {clienteDemo,estadoDemo} from './feed-demo-interacciones.mjs?v=tercera-publicacion';
 // Comparte identidad y permisos del cliente del sitio. Nunca crea otra sesión.
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const first=data=>Array.isArray(data)?data[0]:data;

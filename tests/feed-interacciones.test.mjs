@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {JSDOM} from 'jsdom';
 import {crearClienteInteracciones,cargarContadores} from '../js/feed-interacciones-api.mjs';
 const usuario='00000000-0000-4000-8000-000000000001',publicacion='10000000-0000-4000-8000-000000000001';
-const demo={sitio:'ladra',publicacion_id:'demo-post-demo-19-02',demo_clave:'demo-post-demo-19-02'};
+const demo={sitio:'ladra',publicacion_id:'demo-post-demo-19-03',demo_clave:'demo-post-demo-19-03'};
 function base(){
  const s={registro:0,llamadas:[],likes:6,mio:false,comentarios:[{id:publicacion,alias:'paulita_n',contenido:'Gala tiene su puesto para mirar el barrio.',creado_en:'2026-11-29T18:00:00Z',propio:false}],nativos:[]};
  const db={auth:{getSession:async()=>({data:{session:{user:{id:usuario}}}}),onAuthStateChange:()=>{}},schema:esquema=>({

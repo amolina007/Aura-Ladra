@@ -1,4 +1,4 @@
-import { crearClienteInteracciones, cargarContadores } from './feed-interacciones-api.mjs';
+import { crearClienteInteracciones, cargarContadores } from './feed-interacciones-api.mjs?v=actividad-demo-20261203';
 const el=(tag,clase,texto)=>{const n=document.createElement(tag);if(clase)n.className=clase;if(texto!=null)n.textContent=texto;return n;};
 const fechaLegible=v=>new Date(v).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'});
 export function crearInteracciones(item, obtenerUsuarioId, cliente) {

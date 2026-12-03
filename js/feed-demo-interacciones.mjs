@@ -1,6 +1,6 @@
 // Reutiliza las publicaciones y conversaciones demo registradas en Core.
 // No crea otra identidad ni copia comentarios a cuentas reales.
-const claveValida=v=>/^demo-post-demo-(?:0[1-9]|1[0-9]|2[0-4])(?:-02)?$/.test(v||'');
+const claveValida=v=>/^demo-post-demo-(?:0[1-9]|1[0-9]|2[0-4])(?:-(?:0[2-9]|[1-9][0-9]))?$/.test(v||'');
 const uuid=v=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v||'');
 const registros=new WeakMap();
 const acciones={feed_toggle_me_gusta:'like',feed_comentar:'comentar',feed_comentarios:'comentarios',feed_comentario_eliminar:'eliminar',feed_comentario_restaurar:'restaurar'};
