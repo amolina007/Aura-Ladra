@@ -234,5 +234,67 @@
       "4f3d3e9d-697a-5b58-838c-c0a8c3862646"
     ],
     "evidencia": "Comparación visual: mismo gato blanco atigrado, collar rojo y placa verde Coco; los textos continúan la misma búsqueda."
+  },
+  {
+    "ids": [
+      "ad5d912d-194f-5b30-9602-8df77e7e3552",
+      "da4bb4ba-c27a-54f2-b8cd-b5b680bdf466"
+    ],
+    "motivo": "Misma fotografía con collar verde y correa roja; las descripciones y el teléfono explícito coinciden.",
+    "etiqueta": "Mapache"
+  },
+  {
+    "ids": [
+      "1fa01649-dff3-5635-bc84-046352d9841e",
+      "52d45884-4ffe-52b0-a3e0-975acaab91bf",
+      "7aa719cb-4ad2-54fd-9aed-4ca038e1c525",
+      "a7065dfc-f830-5a3e-a03b-a2bf0dcd9786",
+      "eab9842d-ab0b-55fc-a545-c78b67fdfeba"
+    ],
+    "motivo": "Misma fotografía exacta de la perrita con pañuelo azul, en la misma postura y el mismo entorno; una publicación informa Encontrada moiza.",
+    "etiqueta": "Moisa"
+  },
+  {
+    "ids": [
+      "11f8c24f-2fc9-519e-9540-4112ba7b0c56",
+      "78af4f3f-2e1e-5756-b0c7-23be2af4cf59",
+      "a7d4a995-c9eb-54c0-9cdd-f03f4794f99f",
+      "c2d37653-cbb4-50d6-bc2f-6908b42bccf6",
+      "cc28e462-7c37-55c0-a735-dafe3040934b"
+    ],
+    "motivo": "Dos afiches reproducen la misma foto de la gata blanca, mechón negro y collar rosado; nombre, sector y última fecha vista coinciden.",
+    "etiqueta": "Luna"
+  },
+  {
+    "ids": [
+      "20779176-be88-5733-91e3-aa3c61b6d956",
+      "3624cfd5-006b-50cc-ad75-c823d86e513d",
+      "43c79336-ac64-59f9-8500-1d180af7d670",
+      "aaae0f51-a10f-548c-a2cf-adfd5f83b9b5"
+    ],
+    "motivo": "Afiches con las mismas fotos y marcas faciales, nombre Diana, teléfono y pérdida del 2 de octubre en el mismo sector.",
+    "etiqueta": "Diana"
+  },
+  {
+    "ids": [
+      "fd0c03e2-1258-583a-852b-839588b2b68c",
+      "fdb66ab6-ef96-567a-9ea3-844dc432aa1d"
+    ],
+    "motivo": "La misma fotografía de la perrita sobre baldosas aparece en los dos afiches; coinciden edad, zona y búsqueda de hogar.",
+    "etiqueta": "Perrita en adopción"
+  },
+  {
+    "ids": [
+      "061cf628-bf73-50c8-87e2-9e7ab8c3a623",
+      "1933b9be-4491-58be-98a6-bb573b35702f",
+      "3ca1a2e6-f8e7-59fe-80dc-7f504e3e5087",
+      "4fb263a9-86eb-5633-852d-c47c8d184e26",
+      "66ddbd13-c8d3-5e01-bf22-7508177bf17c",
+      "d472f174-914f-51c8-ad7e-2e1d0a78e3ea",
+      "d596d433-3748-5f65-8181-107f8fe20636",
+      "e132c4c0-1fad-54e7-9a9d-20beb34a1264"
+    ],
+    "motivo": "La misma fotografía del schnauzer vista desde arriba se repite en los afiches con nombre Rolfi y teléfono 962018971.",
+    "etiqueta": "Rolfi"
   }
 ]
