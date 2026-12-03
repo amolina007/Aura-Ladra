@@ -7,6 +7,7 @@
   const $ = (s, scope = root) => scope.querySelector(s);
   const esc = v => String(v ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   const labels = { paseo: 'Paseo', juego: 'Juego', cuidado: 'Cuidado', encuentro: 'Encuentro', adopcion: 'Adopción', recuerdo: 'Otro momento' };
+  const activityLabel = item => item?.tipo === 'cuidado' && item.texto?.startsWith('Atención: ') ? 'Atención' : labels[item?.tipo] || 'Actividad';
   let state = null, session = null, selected = '', request = 0, loading = false, saving = false, careBusy = false, timed = false, uncertain = null, interval, reloadQueued = false;
   let storage;
   try { storage = window.sessionStorage; } catch { /* El temporizador también funciona sin almacenamiento. */ }
@@ -88,8 +89,10 @@
     const count = week.filter(d => d.activo).length;
     $('[data-home-streak-summary]').textContent = count ? `${count} ${count === 1 ? 'día' : 'días'} con actividad` : 'Tu semana empieza con un cuidado';
     const last = current ? items()[0] : null;
-    $('[data-home-activity-list]').innerHTML = last ? `<button type="button" class="home-latest" data-home-last>${photo(current)}<span><strong>${esc(labels[last.tipo] || 'Actividad')}${M.campo(last.texto, 'Lugar') ? ' · ' + esc(M.campo(last.texto, 'Lugar')) : ''}</strong><small>${esc([M.campo(last.texto, 'Duración'), dateLabel(last.fecha)].filter(Boolean).join(' · '))}</small>${M.campo(last.texto, 'Socializó con otros perros') === 'Sí' ? '<small>Socializó con otros perros.</small>' : ''}${M.campo(last.texto, 'Cuidado') ? `<small>${esc(M.campo(last.texto, 'Cuidado'))}</small>` : ''}</span><b aria-hidden="true">›</b></button>` : '<p class="home-muted">Tus paseos, juegos y cuidados aparecerán aquí.</p>';
+    $('[data-home-activity-list]').innerHTML = last ? `<button type="button" class="home-latest" data-home-last>${photo(current)}<span><strong>${esc(activityLabel(last))}${M.campo(last.texto, 'Lugar') ? ' · ' + esc(M.campo(last.texto, 'Lugar')) : ''}</strong><small>${esc([M.campo(last.texto, 'Duración'), dateLabel(last.fecha)].filter(Boolean).join(' · '))}</small>${M.campo(last.texto, 'Socializó con otros perros') === 'Sí' ? '<small>Socializó con otros perros.</small>' : ''}${M.campo(last.texto, 'Cuidado') ? `<small>${esc(M.campo(last.texto, 'Cuidado'))}</small>` : ''}</span><b aria-hidden="true">›</b></button>` : '<p class="home-muted">Tus paseos, juegos y cuidados aparecerán aquí.</p>';
     $('[data-home-health]').disabled = !current;
+    $('[data-home-attentions]').disabled = !current;
+    $('[data-home-attentions]').dataset.openAtenciones = selected;
     renderTimer();
   }
   function changeSession(next) {
@@ -269,7 +272,7 @@
     if (event.target.closest('[data-home-last]')) {
       const last = items()[0];
       if (!last) return;
-      $('#home-detail-title', detail).textContent = labels[last.tipo] || 'Actividad';
+      $('#home-detail-title', detail).textContent = activityLabel(last);
       $('[data-home-detail-content]', detail).innerHTML = `<strong>${esc(pet()?.nombre)} · ${esc(dateLabel(last.fecha))}</strong><p>${esc(last.texto || 'Sin nota adicional.')}</p>`;
       detail.showModal();
     }
@@ -391,6 +394,7 @@
     } finally { saving = false; button.disabled = false; button.textContent = 'Guardar actividad'; }
   });
   document.addEventListener('vista:cambio', event => { syncView(); if (event.detail?.vista === 'inicio') void load(); });
+  document.addEventListener('atenciones:actualizadas', () => void load());
   window.addEventListener('pageshow', () => { runClock(); renderTimer(); });
   window.addEventListener('pagehide', () => clearInterval(interval));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderTimer(); if (state) render(); } });

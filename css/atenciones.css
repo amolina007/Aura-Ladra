@@ -1,0 +1,29 @@
+.home-health-links { display: grid; justify-items: start; gap: 10px; margin-top: 12px; }
+.atenciones-dialog { max-width: 640px; width: min(100% - 28px,640px); }
+.atenciones-dialog [hidden] { display: none !important; }
+.atenciones-dialog [data-atenciones-form], .atenciones-dialog [data-atenciones-public], .atenciones-dialog fieldset { display: grid; gap: 15px; }
+.atenciones-dialog fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.atenciones-dialog h3 { margin: 0; font-size: 1.12rem; }
+.atenciones-dialog input, .atenciones-dialog select, .atenciones-dialog textarea { box-sizing: border-box; }
+.atenciones-new { width: 100%; margin-bottom: 18px; }
+.atenciones-list { display: grid; gap: 12px; }
+.atencion-card { padding: 16px; border: 1px solid #cad8bd; border-radius: 15px; background: #fffefa; overflow-wrap: anywhere; }
+.atencion-card header { display: flex; justify-content: space-between; gap: 14px; align-items: start; }
+.atencion-card h3 { font-size: 1.04rem; }
+.atencion-card time, .atencion-kind { color: #64736a; font-size: .78rem; }
+.atencion-kind { display: inline-block; margin-bottom: 5px; }
+.atencion-card p { margin: 10px 0 0; font-size: .87rem; line-height: 1.5; }
+.atencion-card .atencion-review { white-space: pre-wrap; }
+.atencion-rating { display: block; margin-top: 10px; color: #9c4c0b; letter-spacing: .1em; }
+.atencion-card footer { margin-top: 12px; text-align: right; }
+.atenciones-form-actions { display: flex; align-items: center; gap: 20px; }
+.atenciones-form-actions [type="submit"] { flex: 1; }
+.atenciones-dialog button:disabled, .atenciones-dialog select:disabled { opacity: .55; cursor: default; }
+.atencion-public-state { color: #07572c; font-size: .78rem; font-weight: 700; }
+.atencion-card footer { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 14px; }
+.service-reviews { margin-top: 36px; }
+.atenciones-public-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 16px; }
+@media (max-width: 450px) {
+ .atenciones-dialog .home-form-row { grid-template-columns: minmax(0,1fr); }
+ .atencion-card header { flex-wrap: wrap; gap: 5px; }
+}

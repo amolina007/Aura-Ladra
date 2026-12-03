@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="css/comunidad-demo.css?v=ofertas-fotos-1">
 <link rel="stylesheet" href="css/core-controls.css">
 <link rel="stylesheet" href="css/inicio.css?v=cuidados-fechas-4">
+<link rel="stylesheet" href="css/atenciones.css?v=1">
 </head>
 <body>
 <div class="paw-backdrop" aria-hidden="true">
@@ -123,7 +124,7 @@
           <div class="home-week" data-home-week></div>
           <p class="home-streak-summary" data-home-streak-summary>Esta semana</p>
         </section>
-        <section class="home-panel home-health-panel" aria-label="Carnet de vacunas"><span class="home-health-icon" aria-hidden="true">♡</span><h2>Carnet de vacunas</h2><button class="home-text-button" type="button" data-home-health disabled>Revisar fecha <span aria-hidden="true">›</span></button></section>
+        <section class="home-panel home-health-panel" aria-label="Salud y atenciones"><span class="home-health-icon" aria-hidden="true">♡</span><div><h2>Salud y atenciones</h2><div class="home-health-links"><button class="home-text-button" type="button" data-home-health disabled>Carnet de vacunas ›</button><button class="home-text-button" type="button" data-home-attentions data-open-atenciones disabled>Historial de atenciones ›</button></div></div></section>
         <p class="home-screen-message home-muted" data-home-screen-message role="status" aria-live="polite"></p>
       </div>
     </section>
@@ -158,6 +159,7 @@
           <div class="services-status" role="status" data-services-status>Cargando servicios…</div>
           <div class="services-tools"><button type="button" class="service-text-button" data-services-retry>Actualizar servicios</button></div>
           <div class="services-grid" data-services-list></div><h2 class="business-directory-title">Emprendimientos y empresas</h2><div class="business-directory" data-business-directory></div>
+          <section class="service-reviews" aria-labelledby="service-reviews-title"><h2 id="service-reviews-title">Reseñas de la comunidad</h2><div class="atenciones-public-list" data-public-reviews></div><p class="form-message" data-public-reviews-message role="status"></p><button type="button" class="text-button" data-public-reviews-more hidden>Ver más reseñas</button><button type="button" class="text-button" data-public-reviews-retry hidden>Reintentar</button></section>
         </div>
         <div data-services-account hidden><h3>Mis consultas</h3><p class="service-muted">Revisa tus solicitudes y las respuestas de los prestadores.</p><div data-services-account-list aria-live="polite"></div></div>
       </div>
@@ -734,6 +736,41 @@
 
   </main>
 
+  <dialog class="home-activity-dialog atenciones-dialog" data-atenciones-dialog aria-labelledby="atenciones-title">
+    <div class="home-activity-form">
+      <header class="home-dialog-heading"><div><p class="home-kicker">PRIVADO</p><h2 id="atenciones-title">Historial de atenciones</h2></div><button type="button" class="home-dialog-close" data-atenciones-close aria-label="Cerrar historial de atenciones">×</button></header>
+      <label class="home-field"><span>Mascota</span><select data-atenciones-pet aria-label="Mascota del historial" disabled></select></label>
+      <div data-atenciones-history>
+        <button type="button" class="button button-dark atenciones-new" data-atenciones-new disabled>Registrar atención</button>
+        <div class="atenciones-list" data-atenciones-list></div>
+      </div>
+      <form data-atenciones-form hidden>
+        <h3 data-atenciones-form-title>Nueva atención</h3>
+        <fieldset data-atenciones-fields>
+          <div class="home-form-row">
+            <label class="home-field"><span>Tipo de atención</span><select name="tipo" required><option value="veterinaria">Veterinaria</option><option value="peluqueria">Peluquería</option><option value="otro">Otro servicio</option></select></label>
+            <label class="home-field"><span>Fecha de atención</span><input name="fecha" type="date" min="1990-01-01" required></label>
+          </div>
+          <label class="home-field"><span>Centro o negocio</span><input name="centro" maxlength="80" placeholder="Nombre del centro o atención a domicilio" required></label>
+          <label class="home-field"><span>Profesional (opcional)</span><input name="profesional" maxlength="80" placeholder="Quién atendió a tu mascota"></label>
+          <label class="home-field"><span>Valoración (opcional)</span><select name="valoracion"><option value="">Sin valorar</option><option value="5">★★★★★ · 5 de 5</option><option value="4">★★★★☆ · 4 de 5</option><option value="3">★★★☆☆ · 3 de 5</option><option value="2">★★☆☆☆ · 2 de 5</option><option value="1">★☆☆☆☆ · 1 de 5</option></select></label>
+          <label class="home-field"><span>Reseña (opcional)</span><textarea name="resena" maxlength="300" rows="4" placeholder="Qué te pareció la atención o qué quieres recordar"></textarea></label>
+        </fieldset>
+        <div class="atenciones-form-actions"><button class="button button-dark" type="submit" data-atenciones-save>Guardar atención</button><button type="button" class="home-text-button" data-atenciones-cancel>Cancelar</button></div>
+      </form>
+      <form data-atenciones-public hidden>
+        <h3>Publicar reseña en Servicios</h3>
+        <p class="home-private-note">Se mostrará como «Persona de la comunidad». Solo se publica el centro, la valoración y el comentario de esta vista previa.</p>
+        <div class="atencion-card" data-atenciones-public-preview></div>
+        <label class="home-field"><span>Servicio de Ladra (opcional)</span><select name="servicio_id" data-atenciones-service><option value="">Sin vincular a un servicio de Ladra</option></select></label>
+        <div class="atenciones-form-actions"><button type="submit" class="button button-dark" data-atenciones-publish>Publicar reseña</button><button type="button" class="home-text-button" data-atenciones-public-cancel>Volver</button></div>
+      </form>
+      <p class="home-private-note">Tu historial es privado. Tú eliges qué reseña publicar en Servicios.</p>
+      <p class="home-form-message" data-atenciones-message role="status" aria-live="polite"></p>
+      <button type="button" class="home-text-button" data-atenciones-retry hidden>Reintentar</button>
+    </div>
+  </dialog>
+
   <dialog class="home-activity-dialog" data-home-activity-dialog aria-labelledby="home-activity-dialog-title">
     <form class="home-activity-form" data-home-activity-form>
       <header class="home-dialog-heading"><div><p class="home-kicker">TU REGISTRO PRIVADO</p><h2 id="home-activity-dialog-title">Registrar actividad</h2></div><button type="button" class="home-dialog-close" data-home-activity-close aria-label="Cerrar">×</button></header>
@@ -1146,7 +1183,7 @@
 <script src="js/aura-acceso-secundario.js"></script>
 <script src="js/visitas.js"></script>
 <script src="js/distancia-mascotas.js?v=2"></script>
-<script src="js/main.js?v=perfil-personal-1"></script>
+<script src="js/main.js?v=historial-atenciones-1"></script>
 <script src="js/patrocinio-ac.js?v=1"></script>
 <script src="js/puestos.js?v=causas-dashboard-1"></script>
 <script src="js/feed-fotos.js"></script>
@@ -1159,7 +1196,8 @@
 <script src="js/encuentros.js"></script>
 <script src="js/arbol.js"></script>
 <script src="js/vistas.js?v=negocios-ladra-feed-local-2"></script>
-<script src="js/inicio.js?v=cuidados-fechas-4"></script>
+<script src="js/atenciones.js?v=1"></script>
+<script src="js/inicio.js?v=historial-atenciones-1"></script>
 <script src="js/login-google.js?v=1"></script>
 <script src="js/tienda-transferencia.js?v=entregas-2"></script>
 <script src="js/tienda.js?v=stock-vendedor-1"></script>
