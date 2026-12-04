@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/ventas.css?v=1">
 <link rel="stylesheet" href="css/comunidad-demo.css?v=ofertas-fotos-1">
 <link rel="stylesheet" href="css/core-controls.css">
-<link rel="stylesheet" href="css/inicio.css?v=cuidados-fechas-4">
+<link rel="stylesheet" href="css/inicio.css?v=habitos-1">
 <link rel="stylesheet" href="css/atenciones.css?v=1">
 </head>
 <body>
@@ -90,20 +90,14 @@
           <div class="home-walk-main">
             <img class="home-park" src="assets/inicio-parque.svg" width="360" height="270" alt="">
             <div class="home-walk-content">
-              <h2 id="home-walk-title">¿Salimos a pasear?</h2>
-              <span class="home-walk-status" data-home-walk-status>○ Sin paseo activo</span>
-              <output class="home-walk-clock" data-home-clock aria-label="Duración del paseo" hidden>00:00</output>
-              <button class="home-walk-start" data-home-start type="button" disabled>Iniciar paseo</button>
-              <div class="home-walk-actions" data-home-walk-actions hidden><button type="button" data-home-pause>Pausar</button><button type="button" data-home-finish>Terminar</button></div>
+              <h2 id="home-walk-title">Paseos</h2>
+              <button class="home-walk-register" data-home-register-walk type="button" disabled>Registrar paseo</button>
               <button class="home-text-button" data-home-open-activity type="button">Registrar otra actividad</button>
             </div>
           </div>
-          <div class="home-walk-features"><span><b>◷ Duración</b>Registra el tiempo.</span><span><b>⌖ Ubicación</b>Guarda el lugar del paseo.</span><span><b>♧ Socialización</b>Anota si conoció otros perros.</span></div>
-          <p class="home-walk-location home-muted" data-home-location hidden></p>
-          <div class="home-discard" data-home-discard-area hidden><button type="button" class="home-text-button" data-home-discard>Descartar paseo</button><span data-home-discard-confirm hidden>¿Descartar el paseo sin guardar? <button type="button" data-home-discard-yes>Sí, descartar</button><button type="button" data-home-discard-no>Volver</button></span></div>
         </section>
         <section class="home-panel home-care-panel" aria-labelledby="home-care-title">
-          <div class="home-care-heading"><h2 id="home-care-title">Cuidados de hoy</h2><button type="button" class="home-text-button" data-home-edit-care disabled>Editar</button></div>
+          <div class="home-care-heading"><h2 id="home-care-title">Cuidados de hoy</h2><button type="button" class="home-text-button" data-home-edit-care disabled>Configurar hábitos</button></div>
           <div class="home-care-date-nav" role="group" aria-label="Fecha de los cuidados">
             <button type="button" data-home-care-prev aria-label="Día anterior" disabled>‹</button>
             <label><span class="sr-only">Fecha de los cuidados</span><input type="date" min="1990-01-01" data-home-care-date disabled></label>
@@ -789,7 +783,6 @@
       </fieldset>
       <label class="home-field"><span>Nota (opcional)</span><textarea name="nota" rows="3" maxlength="300" placeholder="Algo que quieras recordar"></textarea></label>
       <p class="home-private-note">Este registro queda privado en tu cuenta.</p>
-      <p class="home-private-note" data-home-captured-location hidden></p>
       <p class="home-form-message" data-home-activity-message role="status" aria-live="polite"></p>
       <button class="home-register-submit" type="submit">Guardar actividad</button>
     </form>
@@ -797,12 +790,12 @@
 
   <dialog class="home-activity-dialog" data-home-care-dialog aria-labelledby="home-care-dialog-title">
     <form class="home-activity-form" data-home-care-form>
-      <header class="home-dialog-heading"><div><p class="home-kicker" data-home-care-pet></p><h2 id="home-care-dialog-title">Editar cuidados</h2></div><button type="button" class="home-dialog-close" data-home-care-close aria-label="Cerrar">×</button></header>
-      <p class="home-private-note">Elige los días y horarios de su rutina.</p>
-      <fieldset class="home-care-option"><legend><label><input type="checkbox" name="comida_activo"> Comida</label></legend><label class="home-field"><span>Comidas por día</span><input type="number" name="comida" min="1" max="6" inputmode="numeric" required></label><div data-home-meal-hours class="home-meal-hours"></div><div data-home-care-days="comida"></div></fieldset>
-      <fieldset class="home-care-option"><legend><label><input type="checkbox" name="paseo_activo"> Paseo</label></legend><div class="home-form-row"><label class="home-field"><span>Paseos por día</span><input type="number" name="paseo" min="1" max="6" inputmode="numeric" required></label><label class="home-field"><span>Mínimo por paseo (min)</span><input type="number" name="paseo_minutos" min="20" max="600" inputmode="numeric" required></label></div><div data-home-care-days="paseo"></div></fieldset>
-      <fieldset class="home-care-option"><legend><label><input type="checkbox" name="cepillado_activo"> Cepillado</label></legend><label class="home-field"><span>Cepillados por día elegido</span><input type="number" name="cepillado" min="1" max="6" inputmode="numeric" required></label><div data-home-care-days="cepillado"></div></fieldset>
-      <p class="home-private-note">Se guarda para esta mascota en tu cuenta. Tus registros anteriores se conservan.</p>
+      <header class="home-dialog-heading"><div><p class="home-kicker" data-home-care-pet></p><h2 id="home-care-dialog-title">Hábitos de cuidado</h2></div><button type="button" class="home-dialog-close" data-home-care-close aria-label="Cerrar">×</button></header>
+      <div class="home-care-options" data-home-care-options></div>
+      <div class="home-add-habit">
+        <label class="home-field"><span>Nuevo hábito</span><input type="text" data-home-habit-name maxlength="50" placeholder="Ej.: Limpiar los dientes"></label>
+        <button type="button" class="home-text-button" data-home-add-habit>Añadir hábito</button>
+      </div>
       <p class="home-form-message" data-home-care-form-message role="status" aria-live="polite"></p>
       <button class="home-register-submit" type="submit">Guardar cuidados</button>
     </form>
@@ -1197,7 +1190,7 @@
 <script src="js/arbol.js"></script>
 <script src="js/vistas.js?v=negocios-ladra-feed-local-2"></script>
 <script src="js/atenciones.js?v=1"></script>
-<script src="js/inicio.js?v=historial-atenciones-1"></script>
+<script src="js/inicio.js?v=habitos-1"></script>
 <script src="js/login-google.js?v=1"></script>
 <script src="js/tienda-transferencia.js?v=entregas-2"></script>
 <script src="js/tienda.js?v=stock-vendedor-1"></script>
