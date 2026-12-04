@@ -37,16 +37,20 @@ async function setup({guest=false, failSave=false, loseCareResponse=false, loseW
    return {data:structuredClone(matches.slice(start,end+1).map(m=>({...m,participantes:m.participantes.map(p=>({animal_id:p.clave.startsWith('animal:')?p.clave.slice(7):null}))})))};
   }};return chain;
  };
- await w.eval(source.replace("import('./inicio-modelo.mjs?v=habitos-1')",'Promise.resolve(window.inicioModelo)'));
+ await w.eval(source.replace("import('./inicio-modelo.mjs?v=inicio-cuidados-1')",'Promise.resolve(window.inicioModelo)'));
  const $=s=>w.document.querySelector(s);const flush=()=>new Promise(r=>setTimeout(r,15));const click=async s=>{$(s).click();await flush();};
  return {w,$,calls,reads,state,flush,click,advance:ms=>{now+=ms;},setCareReadFailure:value=>{failCareRead=value;},changeUser:async uid=>{session=uid?{user:{id:uid,user_metadata:{name:'Otra'}}}:null;authCallback('SIGNED_IN',session);await flush();},close:()=>w.close()};
 }
-test('Inicio muestra datos reales y filtra último registro por mascota', async()=>{
+test('Inicio muestra cuidados por mascota sin la tarjeta de último registro', async()=>{
  const t=await setup({initial:[moment()]});try{
   assert.equal(t.$('#home-title').textContent,'Hola, Alejandro');assert.match(t.$('[data-home-pets]').innerHTML,/leia.jpg/);
-  assert.match(t.$('[data-home-activity-list]').textContent,/Plaza/);assert.equal(t.$('[data-home-task="paseo"]').checked,true);
+  assert.equal(t.$('[data-home-activity-list]'),null);
+  assert.equal(t.$('[data-home-register-walk]'),null);
+  assert.equal(t.$('[data-home-task="paseo"]').checked,true);
+  assert.equal(t.$('[data-home-task="paseo"]').disabled,true);
   const select=t.$('[data-home-select]');select.value='pet-2';select.dispatchEvent(new t.w.Event('change',{bubbles:true}));
-  assert.doesNotMatch(t.$('[data-home-activity-list]').textContent,/Plaza/);assert.equal(t.$('[data-home-subtitle]').textContent,'Hoy con Pelusa');
+  assert.equal(t.$('[data-home-task="paseo"]').checked,false);
+  assert.equal(t.$('[data-home-subtitle]').textContent,'Hoy con Pelusa');
  }finally{t.close();}
 });
 test('marcar y desmarcar cuidado edita el mismo registro privado',async()=>{
@@ -56,39 +60,36 @@ test('marcar y desmarcar cuidado edita el mismo registro privado',async()=>{
   assert.equal(writes[2].args.p_id,writes[1].args.p_id);assert.ok(writes.every(c=>c.args.p_visibilidad==='privado'));assert.equal(t.state.momentos.length,1);
  }finally{t.close();}
 });
-async function openWalk(t) {
- await t.click('[data-home-register-walk]');
+async function openActivity(t) {
+ await t.click('[data-home-open-activity]');
  const form=t.$('[data-home-activity-form]');
- form.elements.duracion.value='25';form.elements.lugar.value='Parque';
+ form.elements.nota.value='Juego con su pelota';
  return form;
 }
-test('paseo manual guarda minutos, lugar y socialización en privado',async()=>{
+test('otras actividades siguen disponibles sin la opción de registrar un paseo aparte',async()=>{
  const t=await setup();try{
-  let gpsRequests=0;
-  Object.defineProperty(t.w.navigator,'geolocation',{value:{getCurrentPosition:()=>gpsRequests++}});
-  await t.click('[data-home-register-walk]');
-  assert.equal(t.$('[data-home-clock]'),null);
+  const form=await openActivity(t);
   assert.equal(t.$('[data-home-activity-dialog]').open,true);
-  const form=t.$('[data-home-activity-form]');
-  assert.equal(form.elements.duracion.value,'');
-  form.elements.duracion.value='25';form.elements.lugar.value='Parque';form.elements.socializo.value='si';
+  assert.equal(form.querySelector('option[value="paseo"]'),null);
+  assert.equal(form.elements.tipo.value,'juego');
   form.dispatchEvent(new t.w.Event('submit',{bubbles:true,cancelable:true}));await t.flush();
   const write=t.calls.find(c=>c.name==='arbol_registrar_momento');
-  assert.equal(write.args.p_visibilidad,'privado');assert.equal(write.args.p_fecha,M.fechaLocal());
-  assert.match(write.args.p_texto,/Duración: 25 min/);assert.match(write.args.p_texto,/Lugar: Parque/);assert.match(write.args.p_texto,/Socializó con otros perros: Sí/);
-  assert.equal(gpsRequests,0);assert.equal(t.$('[data-home-activity-dialog]').open,false);
+  assert.equal(write.args.p_visibilidad,'privado');
+  assert.equal(write.args.p_tipo,'juego');
+  assert.match(write.args.p_texto,/Juego con su pelota/);
+  assert.equal(t.$('[data-home-activity-dialog]').open,false);
  }finally{t.close();}
 });
-test('fallo al guardar preserva el paseo y cambio de cuenta cierra datos privados',async()=>{
+test('fallo al guardar mantiene el borrador y cambio de cuenta cierra datos privados',async()=>{
  const t=await setup({failSave:true});try{
-  const f=await openWalk(t);f.dispatchEvent(new t.w.Event('submit',{cancelable:true}));await t.flush();
-  assert.equal(t.$('[data-home-activity-dialog]').open,true);assert.equal(f.elements.lugar.value,'Parque');
-  await t.changeUser(null);assert.equal(t.$('[data-home-activity-dialog]').open,false);assert.equal(f.elements.lugar.value,'');
+  const f=await openActivity(t);f.dispatchEvent(new t.w.Event('submit',{cancelable:true}));await t.flush();
+  assert.equal(t.$('[data-home-activity-dialog]').open,true);assert.equal(f.elements.nota.value,'Juego con su pelota');
+  await t.changeUser(null);assert.equal(t.$('[data-home-activity-dialog]').open,false);assert.equal(f.elements.nota.value,'');
  }finally{t.close();}
 });
-test('sesión renovada no borra borrador y visitante no ve historial privado',async()=>{
- const t=await setup();try{const f=await openWalk(t);await t.changeUser('user-1');assert.equal(t.$('[data-home-activity-dialog]').open,true);assert.equal(f.elements.duracion.value,'25');}finally{t.close();}
- const guest=await setup({guest:true});try{assert.equal(guest.$('[data-home-register-walk]').disabled,true);assert.match(guest.$('[data-home-pets]').textContent,/Inicia sesión/);assert.equal(guest.calls.length,0);}finally{guest.close();}
+test('sesión renovada conserva borrador y visitantes no pueden registrar actividad',async()=>{
+ const t=await setup();try{const f=await openActivity(t);await t.changeUser('user-1');assert.equal(t.$('[data-home-activity-dialog]').open,true);assert.equal(f.elements.nota.value,'Juego con su pelota');}finally{t.close();}
+ const guest=await setup({guest:true});try{assert.equal(guest.$('[data-home-open-activity]').disabled,true);assert.match(guest.$('[data-home-pets]').textContent,/Inicia sesión/);assert.equal(guest.calls.length,0);}finally{guest.close();}
 });
 
 test('respuesta perdida de cuidado se recupera sin crear una segunda actividad',async()=>{
@@ -98,13 +99,20 @@ test('respuesta perdida de cuidado se recupera sin crear una segunda actividad',
   assert.equal(t.calls.filter(c=>c.name==='arbol_registrar_momento').length,1);
  }finally{t.close();}
 });
-test('respuesta perdida de paseo se confirma leyendo el servidor antes de reenviar',async()=>{
+test('un paseo desde Cuidados admite reintento y corrección sin duplicar el registro',async()=>{
  const t=await setup({loseWalkResponse:true});try{
-  const form=await openWalk(t);
-  form.dispatchEvent(new t.w.Event('submit',{cancelable:true}));await t.flush();assert.equal(t.$('[data-home-activity-dialog]').open,true);
-  form.dispatchEvent(new t.w.Event('submit',{cancelable:true}));await t.flush();assert.equal(t.$('[data-home-activity-dialog]').open,false);
-  assert.equal(t.state.momentos.length,1);assert.match(t.state.momentos[0].texto,/Lugar: Parque/);
+  const selector='[data-home-task="paseo"]';
+  await t.click(selector);await t.click(selector);
+  assert.equal(t.$(selector).checked,true);
+  assert.equal(t.$(selector).disabled,false);
+  assert.equal(t.$('[data-home-activity-dialog]').open,false);
   assert.equal(t.calls.filter(c=>c.name==='arbol_registrar_momento').length,1);
+  assert.equal(t.state.momentos.length,1);
+  assert.equal(t.state.momentos[0].tipo,'paseo');
+  assert.equal(t.calls.find(c=>c.name==='arbol_registrar_momento').args.p_visibilidad,'privado');
+  await t.click(selector);
+  assert.match(t.state.momentos[0].texto,/Estado: pendiente/);
+  assert.equal(t.$(selector).checked,false);
  }finally{t.close();}
 });
 test('Inicio no muestra puntajes de experiencia',async()=>{
@@ -115,7 +123,7 @@ test('rutina inicial: dos comidas, paseo mínimo de 20 minutos y cepillado opcio
  const t=await setup();try{
   assert.equal(t.w.document.querySelectorAll('[data-home-task="comida"]').length,2);
   assert.equal(t.$('[data-home-task="cepillado"]'),null);
-  assert.match(t.$('[data-home-care]').textContent,/Mín\. 20 min/);
+  assert.match(t.$('[data-home-care]').textContent,/Meta: 20 min/);
   await t.click('[data-home-edit-care]');const f=t.$('[data-home-care-form]');
   assert.equal(f.elements.comida.value,'2');assert.equal(f.elements.cepillado_activo.checked,false);
   assert.equal(f.elements.cepillado.disabled,true);assert.equal(f.elements.paseo_minutos.min,'20');
@@ -168,14 +176,9 @@ test('un paseo histórico de 19:59 no cumple por redondearse a 20',()=>{
  const short=moment({texto:'Duración: 20 min\nTiempo exacto: 19:59'});
  assert.equal(M.paseosCumplidos({momentos:[short]},'pet-1'),0);
 });
-test('validación manual y edición impiden duraciones inferiores al mínimo',async()=>{
+test('editar la meta de paseo impide duraciones inferiores a 20 minutos',async()=>{
  const t=await setup();try{
-  await t.click('[data-home-register-walk]');const f=t.$('[data-home-activity-form]');
-  f.elements.duracion.value='19';f.elements.lugar.value='Plaza';
-  f.dispatchEvent(new t.w.Event('submit',{cancelable:true}));await t.flush();
-  assert.match(t.$('[data-home-activity-message]').textContent,/mínimo 20 minutos/);
-  assert.equal(t.calls.filter(c=>c.name==='arbol_registrar_momento').length,0);
-  await t.click('[data-home-activity-close]');await t.click('[data-home-edit-care]');
+  await t.click('[data-home-edit-care]');
   const c=t.$('[data-home-care-form]');c.elements.paseo_minutos.value='10';
   c.dispatchEvent(new t.w.Event('submit',{cancelable:true}));await t.flush();
   assert.equal(t.calls.filter(c=>c.name==='updateUser').length,0);
@@ -197,7 +200,7 @@ test('aparecen los cuidados del día y las actividades ya registradas, sin borra
  try{
   assert.ok(t.$('[data-home-task="cepillado"]'));assert.equal(t.$('[data-home-task="paseo"]').checked,true);
   assert.match(t.$('[data-home-care]').textContent,/08:00/);assert.match(t.$('[data-home-care]').textContent,/20:00/);
-  assert.match(t.$('[data-home-activity-list]').textContent,/Plaza/);assert.equal(t.state.momentos.length,1);
+  assert.equal(t.state.momentos.length,1);
  }finally{t.close();}
 });
 test('edita horarios y días de la semana, conserva las horas al cambiar cantidad y persiste por mascota',async()=>{
@@ -295,13 +298,20 @@ test('un fallo al leer el día impide marcar hasta reintentar, sin crear registr
   await t.click('[data-home-task="comida"]');assert.equal(t.calls.find(c=>c.name==='arbol_registrar_momento').args.p_fecha,previousDay());
  }finally{t.close();}
 });
-test('registrar un paseo anterior usa la fecha elegida y la acción principal abre hoy',async()=>{
- const t=await setup();try{
-  await t.click('[data-home-care-prev]');await t.click('[data-home-task="paseo"]');
-  assert.equal(t.$('[data-home-activity-date]').value,previousDay());assert.equal(t.$('[data-home-activity-date]').disabled,false);
-  const f=t.$('[data-home-activity-form]');f.elements.lugar.value='Plaza';f.elements.duracion.value='25';f.dispatchEvent(new t.w.Event('submit',{cancelable:true}));await t.flush();
-  assert.equal(t.calls.find(c=>c.name==='arbol_registrar_momento').args.p_fecha,previousDay());assert.equal(t.$('[data-home-task="paseo"]').checked,true);
-  await t.click('[data-home-register-walk]');assert.equal(t.$('[data-home-activity-date]').value,M.fechaLocal());
+test('marcar un segundo paseo de ayer respeta la fecha y conserva el paseo anterior',async()=>{
+ const yesterday=previousDay();
+ const t=await setup({initial:[moment({fecha:yesterday})],metadata:{[M.claveRutina]:{'pet-1':{paseo:2}}}});try{
+  await t.click('[data-home-care-prev]');
+  const first='[data-home-task="paseo"][data-home-slot="1"]';
+  const second='[data-home-task="paseo"][data-home-slot="2"]';
+  assert.equal(t.$(first).checked,true);assert.equal(t.$(first).disabled,true);
+  await t.click(second);
+  const write=t.calls.find(c=>c.name==='arbol_registrar_momento');
+  assert.equal(write.args.p_fecha,yesterday);assert.match(write.args.p_texto,/Turno: 2/);
+  assert.equal(t.$(second).checked,true);
+  assert.match(t.state.momentos.find(m=>m.id==='moment-1').texto,/Lugar: Plaza/);
+  await t.click('[data-home-care-today]');
+  assert.equal(t.$(first).checked,false);assert.equal(t.$(second).checked,false);
  }finally{t.close();}
 });
 test('al cambiar de día Hoy se actualiza y una fecha anterior queda fija',async()=>{

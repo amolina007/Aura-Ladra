@@ -152,10 +152,21 @@ body { --navy: #063d24; --navy-deep: #042c1a; --ink: #173d2c; --muted: #596d60; 
 .trick-repertoire { background: #f8f5ed; }
 .trick-search { max-width: 520px; margin: 0 auto 22px; }
 .trick-catalog, .trick-community-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
-.trick-guide-card { min-height: 150px; padding: 18px; border: 1px solid rgba(6,61,36,.12); border-radius: 18px; background: #fff; }
-.trick-guide-card h3 { margin: 8px 0 6px; color: #063d24; font-size: 1.05rem; }
-.trick-guide-card p { margin: 0; color: #5f6e63; font-size: .9rem; line-height: 1.5; }
-.trick-category { display: inline-flex; padding: 4px 9px; border-radius: 99px; background: #e8efe7; color: #28533a; font-size: .72rem; font-weight: 800; }
+.trick-guide-card { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 76px; padding: 9px; border: 1px solid rgba(6,61,36,.16); border-radius: 15px; background: #fffefa; color: #063d24; text-align: left; font: inherit; cursor: pointer; }
+.trick-guide-card:hover { border-color: #658871; background: #f2f5ed; }
+.trick-guide-card:focus-visible { outline: 3px solid #1e5a38; outline-offset: 2px; }
+.trick-cover { display: block; object-fit: cover; background: #e4eadc; }
+.trick-guide-card .trick-cover { width: 62px; height: 62px; border-radius: 10px; flex-shrink: 0; }
+.trick-card-copy { display: grid; gap: 2px; min-width: 0; }
+.trick-card-name { font-weight: 800; line-height: 1.23; }
+.trick-card-group { color: #53695b; font-size: .8rem; }
+.trick-guide-dialog .trick-cover { width: 100%; height: auto; aspect-ratio: 2 / 1; border-radius: 13px; }
+.trick-guide-content { display: grid; gap: 12px; }
+.trick-guide-content h3, .trick-guide-description, .trick-guide-steps { margin: 0; }
+.trick-guide-description, .trick-guide-steps { color: #344d3b; line-height: 1.5; }
+.trick-guide-content h3 { font-size: 1.1rem; }
+.trick-guide-steps { display: grid; gap: 8px; padding-inline-start: 24px; }
+.trick-guide-steps li::marker { color: #1e5a38; font-weight: 800; }
 .trick-community-heading { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin: 38px 0 16px; }
 .trick-community-heading h3 { margin: 0; color: #063d24; font: 650 1.7rem/1.1 "Fraunces", serif; }
 .trick-community-heading > span { color: #627267; font-size: .86rem; }

@@ -9,16 +9,56 @@
   const maxVideoSeconds = 90;
   let currentProfileAnimal = null;
   const catalog = [
-    ['Básicos', 'Sentarse', 'Una señal sencilla para pedir una pausa.'],
-    ['Básicos', 'Echarse', 'Practica con calma hasta que apoye el cuerpo.'],
-    ['Comunicación', 'Dar la pata', 'Invítala a ofrecer una pata y reconoce el intento.'],
-    ['Comunicación', 'Mirarme', 'Premia los momentos en que busca tu mirada.'],
-    ['Autocontrol', 'Esperar', 'Empieza con pausas muy breves y aumenta de a poco.'],
-    ['Autocontrol', 'Venir al llamado', 'Practica primero en un lugar tranquilo y seguro.'],
-    ['Convivencia', 'Caminar junto', 'Refuerza los tramos cortos con la correa relajada.'],
-    ['Juegos', 'Girar', 'Guía el movimiento con una señal y celebra al terminar.'],
-    ['Juegos', 'Chocar los cinco', 'Una variante divertida de ofrecer la pata.'],
-    ['Juegos', 'Buscar un objeto', 'Comienza con un juguete visible y fácil de encontrar.'],
+    {
+      id: 'sentarse', group: 'Básicos', name: 'Sentarse',
+      description: 'Una señal sencilla para pedir una pausa.',
+      steps: ['Acerca un premio a su nariz y súbelo despacio un poco hacia atrás.', 'En cuanto se siente por sí sola, di «sí» y entrégale el premio.', 'Cuando ya lo haga con facilidad, añade la palabra «sienta» antes del gesto.'],
+    },
+    {
+      id: 'echarse', group: 'Básicos', name: 'Echarse',
+      description: 'Practica en una superficie cómoda y que no resbale.',
+      steps: ['Desde sentado, baja un premio hacia el suelo, entre sus patas delanteras.', 'Deslízalo un poco hacia delante para que se estire.', 'Premia en cuanto apoye los codos. Si se levanta, vuelve a probar más despacio.'],
+    },
+    {
+      id: 'dar-la-pata', group: 'Comunicación', name: 'Dar la pata',
+      description: 'Reconoce el intento cuando ofrece una pata por iniciativa propia.',
+      steps: ['Con tu mascota sentada, acerca un puño cerrado con un premio.', 'Si toca tu mano con la pata, abre la otra mano y prémiala.', 'Practica después con la palma abierta y la señal «pata».'],
+    },
+    {
+      id: 'mirarme', group: 'Comunicación', name: 'Mirarme',
+      description: 'Premia los momentos en que busca tu mirada.',
+      steps: ['En un lugar tranquilo, ponte a su altura y espera a que te mire.', 'Marca esa mirada con un «sí» y prémiala enseguida.', 'Cuando lo repita, prueba diciendo su nombre y esperando un instante.'],
+    },
+    {
+      id: 'esperar', group: 'Autocontrol', name: 'Esperar',
+      description: 'Empieza con pausas muy breves.',
+      steps: ['Con tu mascota quieta, muestra la palma abierta y di «espera».', 'Premia después de un segundo y usa una señal de salida, como «vamos».', 'Añade unos segundos o da un paso atrás cuando la pausa corta ya le resulte fácil.'],
+    },
+    {
+      id: 'venir-al-llamado', group: 'Autocontrol', name: 'Venir al llamado',
+      description: 'Empieza cerca, en casa o en un espacio cerrado.',
+      steps: ['Di su nombre y «ven» con voz alegre.', 'Cuando llegue, prémiala con algo que le guste.', 'Practica a distancias cortas y aumenta la distancia poco a poco.'],
+    },
+    {
+      id: 'caminar-junto', group: 'Convivencia', name: 'Caminar junto',
+      description: 'Practica tramos cortos con la correa relajada.',
+      steps: ['Empieza en un lugar con pocas distracciones y prémiala cuando esté a tu lado.', 'Da dos o tres pasos y vuelve a premiar si sigue contigo con la correa floja.', 'Si la correa se tensa, haz una pausa y retoma cuando vuelva a relajarse.'],
+    },
+    {
+      id: 'girar', group: 'Juegos', name: 'Girar',
+      description: 'Guía un giro suave con la mano.',
+      steps: ['Sostén un premio cerca de su nariz y dibuja un círculo amplio con la mano.', 'Permite que siga el gesto a su ritmo y prémiala cuando complete el giro.', 'Con la práctica, haz el gesto más pequeño y añade «gira».'],
+    },
+    {
+      id: 'chocar-los-cinco', group: 'Juegos', name: 'Chocar los cinco',
+      description: 'Una variante de dar la pata con la palma vertical.',
+      steps: ['Empieza con el gesto que ya conoce para dar la pata.', 'Levanta un poco la mano y muéstrale la palma de frente, a una altura cómoda.', 'Premia el toque y añade «choca» cuando lo repita con naturalidad.'],
+    },
+    {
+      id: 'buscar-un-objeto', group: 'Juegos', name: 'Buscar un objeto',
+      description: 'Comienza con un juguete conocido y fácil de encontrar.',
+      steps: ['Muéstrale su juguete y déjalo a la vista a poca distancia.', 'Di «busca» y prémiala cuando se acerque a él.', 'Cuando lo encuentre con facilidad, escóndelo parcialmente y repite.'],
+    },
   ];
 
   const el = (tag, className, text) => {
@@ -215,20 +255,61 @@
 
   const catalogRoot = document.querySelector('[data-trick-catalog]');
   const searchInput = document.querySelector('[data-trick-search]');
-  const renderCatalog = () => {
+  const guide = document.querySelector('[data-trick-guide-dialog]');
+  const guideTitle = guide?.querySelector('#trick-guide-title');
+  const guideContent = guide?.querySelector('[data-trick-guide-content]');
+  const searchText = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+  function trickCover(id) {
+    const image = el('img', 'trick-cover');
+    image.src = `assets/trucos/${id}.webp`;
+    image.alt = '';
+    image.width = 720;
+    image.height = 480;
+    image.decoding = 'async';
+    return image;
+  }
+
+  function openGuide(trick) {
+    if (!guide || guide.open) return;
+    guideTitle.textContent = trick.name;
+    const steps = el('ol', 'trick-guide-steps');
+    steps.append(...trick.steps.map(step => el('li', '', step)));
+    guideContent.replaceChildren(
+      trickCover(trick.id),
+      el('p', 'trick-guide-description', trick.description),
+      el('h3', '', 'Cómo practicar'),
+      steps,
+    );
+    guide.showModal();
+    guide.scrollTop = 0;
+  }
+
+  guide?.querySelector('[data-trick-guide-close]')?.addEventListener('click', () => guide.close());
+  guide?.addEventListener('click', event => { if (event.target === guide) guide.close(); });
+
+  function renderCatalog() {
     if (!catalogRoot) return;
-    const query = (searchInput?.value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-    const rows = catalog.filter(([, name, description]) => `${name} ${description}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(query));
+    const query = searchText(searchInput?.value || '');
+    const rows = catalog.filter(({group, name, description}) => searchText(`${name} ${description} ${group}`).includes(query));
     if (!rows.length) {
       catalogRoot.replaceChildren(el('p', 'empty-state', 'No encontramos ese truco. Prueba con otra palabra.'));
       return;
     }
-    catalogRoot.replaceChildren(...rows.map(([category, name, description]) => {
-      const card = el('article', 'trick-guide-card');
-      card.append(el('span', 'trick-category', category), el('h3', '', name), el('p', '', description));
+    catalogRoot.replaceChildren(...rows.map(trick => {
+      const card = el('button', 'trick-guide-card');
+      card.type = 'button';
+      card.setAttribute('aria-haspopup', 'dialog');
+      card.setAttribute('aria-label', trick.name);
+      const cover = trickCover(trick.id);
+      cover.loading = 'lazy';
+      const text = el('span', 'trick-card-copy');
+      text.append(el('span', 'trick-card-name', trick.name), el('span', 'trick-card-group', trick.group));
+      card.append(cover, text);
+      card.addEventListener('click', () => openGuide(trick));
       return card;
     }));
-  };
+  }
   searchInput?.addEventListener('input', renderCatalog);
   renderCatalog();
 

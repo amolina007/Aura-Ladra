@@ -2,18 +2,14 @@
   'use strict';
   const root = document.querySelector('#inicio[data-home-dashboard]');
   if (!root) return;
-  const M = await import('./inicio-modelo.mjs?v=habitos-1');
+  const M = await import('./inicio-modelo.mjs?v=inicio-cuidados-1');
   const db = window.auraLadraDb;
   const $ = (s, scope = root) => scope.querySelector(s);
   const esc = v => String(v ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
-  const labels = { paseo: 'Paseo', juego: 'Juego', cuidado: 'Cuidado', encuentro: 'Encuentro', adopcion: 'Adopción', recuerdo: 'Otro momento' };
-  const activityLabel = item => item?.tipo === 'cuidado' && item.texto?.startsWith('Atención: ') ? 'Atención' : labels[item?.tipo] || 'Actividad';
   let state = null, session = null, selected = '', request = 0, loading = false, saving = false, careBusy = false, uncertain = null, interval, reloadQueued = false;
   const dialog = document.querySelector('[data-home-activity-dialog]');
-  const detail = document.querySelector('[data-home-detail-dialog]');
   const form = $('[data-home-activity-form]', dialog);
   const petInput = $('[data-home-activity-pets]', dialog);
-  const typeInput = $('[data-home-activity-type]', dialog);
   const msg = $('[data-home-activity-message]', dialog);
   const careDialog = document.querySelector('[data-home-care-dialog]');
   const careForm = $('[data-home-care-form]', careDialog);
@@ -24,8 +20,7 @@
   const careDate = () => selectedCareDate || M.fechaLocal();
   const pets = () => M.mascotasDisponibles(state);
   const pet = () => pets().find(p => p.ref_id === selected);
-  const items = () => M.registros(state, selected);
-  const routine = (animal = selected) => M.rutinaCuidados(session?.user, animal);
+  const routine = () => M.rutinaCuidados(session?.user, selected);
   const screen = text => { $('[data-home-screen-message]').textContent = text; };
   const photo = p => /^https:\/\//i.test(p?.foto_url || '') ? `<img class="home-pet-photo" src="${esc(p.foto_url)}" alt="Foto de ${esc(p.nombre)}">` : `<span class="home-pet-fallback" aria-hidden="true">${esc((p?.nombre || 'M')[0])}</span>`;
   const dateLabel = d => d === M.fechaLocal() ? 'Hoy' : new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'short' }).format(new Date(d + 'T12:00:00'));
@@ -62,27 +57,25 @@
     const walksDone = M.paseosCumplidos(state, selected, plan.paseo_minutos, day);
     $('[data-home-care]').innerHTML = M.cuidadosDelDia(state, selected, plan, day).map(({tarea: key, nombre, turno: slot, total}) => {
       const moment = M.cuidadoActual(state, selected, key, day, slot);
-      const done = key === 'paseo' ? walksDone >= slot : moment && M.campo(moment.texto, 'Estado') === 'completado';
-      const hint = key === 'paseo' ? (done ? 'Registrado' : `Mín. ${plan.paseo_minutos} min`) : key === 'comida' ? M.campo(moment?.texto, 'Hora programada') || plan.horarios_comida[slot - 1] : '';
-      return `<label class="home-care-row"><input type="checkbox" data-home-task="${key}" data-home-slot="${slot}"${done ? ' checked' : ''}${!current || careBusy || careLoading || careReadFailed || (key === 'paseo' && done) ? ' disabled' : ''}><span>${esc(nombre)}${total > 1 ? ` ${slot} de ${total}` : ''}</span>${hint ? `<small>${esc(hint)}</small>` : ''}</label>`;
+      const fromHistory = key === 'paseo' && !moment && walksDone >= slot;
+      const done = fromHistory || M.campo(moment?.texto, 'Estado') === 'completado';
+      const hint = key === 'paseo' ? (done ? '' : `Meta: ${plan.paseo_minutos} min`) : key === 'comida' ? M.campo(moment?.texto, 'Hora programada') || plan.horarios_comida[slot - 1] : '';
+      return `<label class="home-care-row"><input type="checkbox" data-home-task="${key}" data-home-slot="${slot}"${done ? ' checked' : ''}${!current || careBusy || careLoading || careReadFailed || fromHistory ? ' disabled' : ''}><span>${esc(nombre)}${total > 1 ? ` ${slot} de ${total}` : ''}</span>${hint ? `<small>${esc(hint)}</small>` : ''}</label>`;
     }).join('') || `<p class="home-muted">${Object.keys(M.habitosRutina(plan)).some(key => plan[key]) ? historical ? 'No hay cuidados programados para esta fecha.' : 'No hay cuidados programados para hoy.' : 'Añade hábitos para organizar sus cuidados.'}</p>`;
     $('[data-home-edit-care]').disabled = !current || careBusy || careLoading || planSaving;
     const week = M.constancia(current ? state : null, selected);
     $('[data-home-week]').innerHTML = week.map(d => `<div class="home-week-day${d.activo ? ' is-active' : ''}${d.hoy ? ' is-today' : ''}${d.futuro ? ' is-future' : ''}" aria-label="${d.fecha}${d.activo ? ', con actividad' : ''}${d.hoy ? ', hoy' : ''}"><span>${d.letra}</span><i aria-hidden="true">${d.activo ? '✓' : ''}</i></div>`).join('');
     const count = week.filter(d => d.activo).length;
     $('[data-home-streak-summary]').textContent = count ? `${count} ${count === 1 ? 'día' : 'días'} con actividad` : 'Tu semana empieza con un cuidado';
-    const last = current ? items()[0] : null;
-    $('[data-home-activity-list]').innerHTML = last ? `<button type="button" class="home-latest" data-home-last>${photo(current)}<span><strong>${esc(activityLabel(last))}${M.campo(last.texto, 'Lugar') ? ' · ' + esc(M.campo(last.texto, 'Lugar')) : ''}</strong><small>${esc([M.campo(last.texto, 'Duración'), dateLabel(last.fecha)].filter(Boolean).join(' · '))}</small>${M.campo(last.texto, 'Socializó con otros perros') === 'Sí' ? '<small>Socializó con otros perros.</small>' : ''}${M.campo(last.texto, 'Cuidado') ? `<small>${esc(M.campo(last.texto, 'Cuidado'))}</small>` : ''}</span><b aria-hidden="true">›</b></button>` : '<p class="home-muted">Tus paseos, juegos y cuidados aparecerán aquí.</p>';
+    $('[data-home-open-activity]').disabled = !current;
     $('[data-home-health]').disabled = !current;
     $('[data-home-attentions]').disabled = !current;
     $('[data-home-attentions]').dataset.openAtenciones = selected;
-    $('[data-home-register-walk]').disabled = !current;
   }
   function changeSession(next) {
     if ((next?.user?.id || null) !== (session?.user?.id || null)) {
       request++; state = null; selected = ''; selectedCareDate = ''; uncertain = null; careBusy = false; careLoading = false; careReadFailed = false;
       if (dialog.open) dialog.close();
-      if (detail.open) detail.close();
       if (careDialog.open) careDialog.close();
       careForm.reset(); careMessage.textContent = ''; planAnimal = ''; customHabits = {}; mealHours = [];
       form.reset(); msg.textContent = ''; $('[data-home-care-message]').textContent = ''; screen('');
@@ -118,24 +111,14 @@
     if (!pet()) { screen('Agrega una mascota en Mi perfil para registrar su actividad.'); return false; }
     return true;
   };
-  const updateFields = () => {
-    const isWalk = typeInput.value === 'paseo';
-    $('[data-home-walk-fields]', dialog).hidden = !isWalk;
-    $('[data-home-walk-fields]', dialog).querySelectorAll('input,select').forEach(i => { i.required = isWalk; i.disabled = !isWalk; });
-    const minimum = routine(petInput.value || selected).paseo_minutos;
-    form.elements.duracion.min = minimum;
-    form.elements.duracion.placeholder = minimum;
-    $('[data-home-walk-minimum]', dialog).textContent = `Mínimo ${minimum} minutos.`;
-  };
-  function openForm(type = 'paseo', activityDate = M.fechaLocal()) {
+  function openForm() {
     if (!requirePet() || saving) return;
     form.reset(); msg.textContent = ''; msg.classList.remove('is-error');
     petInput.innerHTML = pets().map(p => `<option value="${esc(p.ref_id)}">${esc(p.nombre)}</option>`).join('');
     petInput.value = selected;
-    typeInput.value = type;
     const date = $('[data-home-activity-date]', dialog);
-    date.value = activityDate; date.max = M.fechaLocal();
-    updateFields(); dialog.showModal();
+    date.value = M.fechaLocal(); date.max = M.fechaLocal();
+    dialog.showModal();
   }
   function addMoment(id, type, date, text, animalId) {
     state.momentos ||= [];
@@ -175,7 +158,6 @@
     const task = event.target.dataset.homeTask;
     if (!task || careBusy || careLoading || careReadFailed || !requirePet()) return;
     if (!M.fechaCuidadoValida(careDate())) { render(); return; }
-    if (task === 'paseo') { render(); openForm('paseo', careDate()); return; }
     const slot = Number(event.target.dataset.homeSlot) || 1;
     const owner = session.user.id, animal = selected, date = careDate(), checked = event.target.checked;
     const plan = routine();
@@ -185,13 +167,18 @@
     try {
       if (!await readCareDay(owner, date)) return;
       const previous = M.cuidadoActual(state, animal, task, date, slot);
+      if (!previous && task === 'paseo' && M.paseosCumplidos(state, animal, plan.paseo_minutos, date) >= slot) {
+        $('[data-home-care-message]').textContent = 'Ese paseo ya estaba registrado.';
+        return;
+      }
+      const type = previous?.tipo || (task === 'paseo' ? 'paseo' : 'cuidado');
       const hour = task === 'comida' ? M.campo(previous?.texto, 'Hora programada') || plan.horarios_comida[slot - 1] : '';
       const text = `Cuidado: ${name}${task.startsWith('habito_') ? '\nHábito: ' + task : ''}\nTurno: ${slot}\nEstado: ${checked ? 'completado' : 'pendiente'}${hour ? '\nHora programada: ' + hour : ''}`;
-      const response = previous ? await db.rpc('arbol_editar_momento', { p_id: previous.id, p_tipo: 'cuidado', p_fecha: date, p_texto: text, p_visibilidad: 'privado' }) : await db.rpc('arbol_registrar_momento', { p_tipo: 'cuidado', p_fecha: date, p_texto: text, p_visibilidad: 'privado', p_participantes: [{ t: 'animal', id: animal }] });
+      const response = previous ? await db.rpc('arbol_editar_momento', { p_id: previous.id, p_tipo: type, p_fecha: date, p_texto: text, p_visibilidad: 'privado' }) : await db.rpc('arbol_registrar_momento', { p_tipo: type, p_fecha: date, p_texto: text, p_visibilidad: 'privado', p_participantes: [{ t: 'animal', id: animal }] });
       if (response.error) throw response.error;
       if (owner !== session?.user?.id) return;
       if (previous) previous.texto = text;
-      else addMoment(response.data, 'cuidado', date, text, animal);
+      else addMoment(response.data, type, date, text, animal);
       $('[data-home-care-message]').textContent = 'Guardado · ' + dateLabel(date) + ' · solo tú';
       document.dispatchEvent(new CustomEvent('experiencia:actualizada'));
     } catch {
@@ -215,8 +202,7 @@
       changeCareDate(M.fechaLocal(day));
     }
     if (event.target.closest('[data-home-retry]')) void load();
-    if (event.target.closest('[data-home-open-activity]')) openForm('juego');
-    if (event.target.closest('[data-home-register-walk]')) openForm();
+    if (event.target.closest('[data-home-open-activity]')) openForm();
     if (event.target.closest('[data-home-edit-care]') && requirePet() && !planSaving) {
       planAnimal = selected;
       const plan = routine();
@@ -229,19 +215,9 @@
       renderMealHours(); updateCareFields(); careDialog.showModal();
     }
     if (event.target.closest('[data-home-health]') && requirePet()) window.auraLadraFicha?.abrirCarnet(selected);
-    if (event.target.closest('[data-home-last]')) {
-      const last = items()[0];
-      if (!last) return;
-      $('#home-detail-title', detail).textContent = activityLabel(last);
-      $('[data-home-detail-content]', detail).innerHTML = `<strong>${esc(pet()?.nombre)} · ${esc(dateLabel(last.fecha))}</strong><p>${esc(last.texto || 'Sin nota adicional.')}</p>`;
-      detail.showModal();
-    }
   });
   $('[data-home-activity-close]', dialog).addEventListener('click', () => { if (!saving) dialog.close(); });
-  $('[data-home-detail-close]', detail).addEventListener('click', () => detail.close());
   dialog.addEventListener('cancel', event => { if (saving) event.preventDefault(); });
-  typeInput.addEventListener('change', updateFields);
-  petInput.addEventListener('change', updateFields);
   function captureMealHours() {
     careForm.querySelectorAll('[data-home-meal-hour]').forEach(input => { mealHours[Number(input.dataset.homeMealHour)] = input.value; });
   }
@@ -260,7 +236,7 @@
       <div class="home-habit-config" data-home-habit-config>
         <div class="home-form-row">
           <label class="home-field"><span>${countLabel}</span><input type="number" name="${key}" value="${plan[key] || 1}" min="1" max="6" inputmode="numeric" required></label>
-          ${key === 'paseo' ? `<label class="home-field"><span>Mínimo por paseo (min)</span><input type="number" name="paseo_minutos" value="${plan.paseo_minutos}" min="20" max="600" inputmode="numeric" required></label>` : ''}
+          ${key === 'paseo' ? `<label class="home-field"><span>Meta por paseo (min)</span><input type="number" name="paseo_minutos" value="${plan.paseo_minutos}" min="20" max="600" inputmode="numeric" required></label>` : ''}
         </div>
         ${key === 'comida' ? '<div data-home-meal-hours class="home-meal-hours"></div>' : ''}
         <label class="home-field"><span>Frecuencia</span><select name="${key}_frecuencia" aria-label="Frecuencia de ${esc(name)}"><option value="semana">Días de la semana</option><option value="intervalo"${interval ? ' selected' : ''}>Cada cierta cantidad de días</option></select></label>
@@ -360,19 +336,10 @@
     if (saving || !session) return;
     const owner = session.user.id, values = new FormData(form);
     const animal = String(values.get('animal_id') || ''), type = String(values.get('tipo') || ''), date = String(values.get('fecha') || '');
-    const notes = [];
     const fail = text => { msg.textContent = text; msg.classList.add('is-error'); };
     if (!pets().some(a => a.ref_id === animal) || !M.fechaCuidadoValida(date)) return fail('Elige una mascota y una fecha válida, hasta hoy.');
-    if (type === 'paseo') {
-      const duration = Number(values.get('duracion')), place = String(values.get('lugar') || '').trim();
-      const minimum = routine(animal).paseo_minutos;
-      if (!Number.isInteger(duration) || duration < minimum || duration > 600 || place.length < 2) return fail(`Completa la duración (mínimo ${minimum} minutos) y el parque o sector.`);
-      notes.push(`Duración: ${duration} min`, `Socializó con otros perros: ${values.get('socializo') === 'si' ? 'Sí' : 'No'}`, `Lugar: ${place}`);
-    }
     const note = String(values.get('nota') || '').trim();
-    if (note) notes.push('Nota: ' + note);
-    const text = notes.join('\n');
-    if (text.length > 600) return fail('Acorta la nota para guardar los detalles (máximo 600 caracteres en total).');
+    const text = note ? 'Nota: ' + note : '';
     saving = true; const button = $('[type="submit"]', form); button.disabled = true; button.textContent = 'Guardando…'; msg.textContent = '';
     try {
       // Si se perdió la respuesta, comprobar el registro antes de volver a enviar.

@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="js/vendor/leaflet-markercluster/MarkerCluster.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f2a93b'/%3E%3Cpath d='M20 30c-5-1-7 5-4 8 3 3 7 0 7-3 0-2-1-4-3-5Zm24 0c5-1 7 5 4 8-3 3-7 0-7-3 0-2 1-4 3-5ZM27 21c-4-3-8 2-6 6 2 4 7 2 8-1 1-2 0-4-2-5Zm10 0c4-3 8 2 6 6-2 4-7 2-8-1-1-2 0-4 2-5Zm-5 9c-7 0-13 8-10 14 2 5 8 3 10 1 2 2 8 4 10-1 3-6-3-14-10-14Z' fill='%23102a43'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css?v=carnet-vacunas-1">
-  <link rel="stylesheet" href="css/mobile-refresh.css?v=header-orden-2">
+  <link rel="stylesheet" href="css/styles.css?v=inicio-cuidados-1">
+  <link rel="stylesheet" href="css/mobile-refresh.css?v=repertorio-fichas-1">
   <link rel="stylesheet" href="css/mi-espacio.css?v=perfil-personal-1">
   <link rel="stylesheet" href="css/servicios.css?v=4">
   <link rel="stylesheet" href="css/market.css?v=1">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/ventas.css?v=1">
 <link rel="stylesheet" href="css/comunidad-demo.css?v=ofertas-fotos-1">
 <link rel="stylesheet" href="css/core-controls.css">
-<link rel="stylesheet" href="css/inicio.css?v=habitos-1">
+<link rel="stylesheet" href="css/inicio.css?v=inicio-cuidados-1">
 <link rel="stylesheet" href="css/atenciones.css?v=1">
 </head>
 <body>
@@ -86,16 +86,6 @@
           <div class="home-pets-list" data-home-pets aria-live="polite"><p class="home-muted">Cargando tus mascotas…</p></div>
           <a class="home-add-pet" href="#mi-espacio">＋ Agregar mascota</a>
         </div>
-        <section class="home-panel home-walk-panel" aria-labelledby="home-walk-title">
-          <div class="home-walk-main">
-            <img class="home-park" src="assets/inicio-parque.svg" width="360" height="270" alt="">
-            <div class="home-walk-content">
-              <h2 id="home-walk-title">Paseos</h2>
-              <button class="home-walk-register" data-home-register-walk type="button" disabled>Registrar paseo</button>
-              <button class="home-text-button" data-home-open-activity type="button">Registrar otra actividad</button>
-            </div>
-          </div>
-        </section>
         <section class="home-panel home-care-panel" aria-labelledby="home-care-title">
           <div class="home-care-heading"><h2 id="home-care-title">Cuidados de hoy</h2><button type="button" class="home-text-button" data-home-edit-care disabled>Configurar hábitos</button></div>
           <div class="home-care-date-nav" role="group" aria-label="Fecha de los cuidados">
@@ -109,14 +99,11 @@
           <p class="home-form-message" data-home-care-message role="status" aria-live="polite"></p>
           <button type="button" class="home-text-button" data-home-care-retry hidden>Reintentar lectura</button>
         </section>
-        <section class="home-panel home-latest-panel" aria-labelledby="home-activity-title">
-          <h2 id="home-activity-title">Último registro</h2>
-          <div data-home-activity-list aria-live="polite"><p class="home-muted">Tus paseos y cuidados aparecerán aquí.</p></div>
-        </section>
         <section class="home-panel home-streak-panel" aria-labelledby="home-streak-title">
           <h2 id="home-streak-title">Tu constancia</h2>
           <div class="home-week" data-home-week></div>
           <p class="home-streak-summary" data-home-streak-summary>Esta semana</p>
+          <button class="home-text-button home-activity-link" data-home-open-activity type="button" disabled>Registrar otra actividad</button>
         </section>
         <section class="home-panel home-health-panel" aria-label="Salud y atenciones"><span class="home-health-icon" aria-hidden="true">♡</span><div><h2>Salud y atenciones</h2><div class="home-health-links"><button class="home-text-button" type="button" data-home-health disabled>Carnet de vacunas ›</button><button class="home-text-button" type="button" data-home-attentions data-open-atenciones disabled>Historial de atenciones ›</button></div></div></section>
         <p class="home-screen-message home-muted" data-home-screen-message role="status" aria-live="polite"></p>
@@ -780,22 +767,24 @@
       <header class="home-dialog-heading"><div><p class="home-kicker">TU REGISTRO PRIVADO</p><h2 id="home-activity-dialog-title">Registrar actividad</h2></div><button type="button" class="home-dialog-close" data-home-activity-close aria-label="Cerrar">×</button></header>
       <label class="home-field"><span>¿Con quién estuviste?</span><select name="animal_id" required data-home-activity-pets></select></label>
       <div class="home-form-row">
-        <label class="home-field"><span>Actividad</span><select name="tipo" required data-home-activity-type><option value="paseo">Paseo</option><option value="juego">Juego</option><option value="cuidado">Cuidado</option><option value="encuentro">Encuentro</option><option value="recuerdo">Otro momento</option></select></label>
+        <label class="home-field"><span>Actividad</span><select name="tipo" required><option value="juego">Juego</option><option value="cuidado">Cuidado</option><option value="encuentro">Encuentro</option><option value="recuerdo">Otro momento</option></select></label>
         <label class="home-field"><span>Fecha</span><input name="fecha" type="date" required data-home-activity-date></label>
       </div>
-      <fieldset class="home-walk-fields" data-home-walk-fields>
-        <legend>Detalles del paseo</legend>
-        <div class="home-form-row">
-          <label class="home-field"><span>Duración (minutos)</span><input name="duracion" type="number" min="20" max="600" inputmode="numeric" placeholder="20" required><small data-home-walk-minimum>Mínimo 20 minutos.</small></label>
-          <label class="home-field"><span>¿Socializó con otros perros?</span><select name="socializo" required><option value="no">No</option><option value="si">Sí</option></select></label>
-        </div>
-        <label class="home-field"><span>Lugar o sector</span><input name="lugar" type="text" maxlength="160" placeholder="Ej.: Parque o plaza" autocomplete="off" required><small>Escribe el parque o sector; evita anotar tu domicilio.</small></label>
-      </fieldset>
       <label class="home-field"><span>Nota (opcional)</span><textarea name="nota" rows="3" maxlength="300" placeholder="Algo que quieras recordar"></textarea></label>
       <p class="home-private-note">Este registro queda privado en tu cuenta.</p>
       <p class="home-form-message" data-home-activity-message role="status" aria-live="polite"></p>
       <button class="home-register-submit" type="submit">Guardar actividad</button>
     </form>
+  </dialog>
+
+  <dialog class="home-activity-dialog trick-guide-dialog" data-trick-guide-dialog aria-labelledby="trick-guide-title">
+    <div class="home-activity-form">
+      <header class="home-dialog-heading">
+        <h2 id="trick-guide-title"></h2>
+        <button class="home-dialog-close" type="button" data-trick-guide-close aria-label="Cerrar">×</button>
+      </header>
+      <div class="trick-guide-content" data-trick-guide-content></div>
+    </div>
   </dialog>
 
   <dialog class="home-activity-dialog" data-home-care-dialog aria-labelledby="home-care-dialog-title">
@@ -809,10 +798,6 @@
       <p class="home-form-message" data-home-care-form-message role="status" aria-live="polite"></p>
       <button class="home-register-submit" type="submit">Guardar cuidados</button>
     </form>
-  </dialog>
-
-  <dialog class="home-activity-dialog" data-home-detail-dialog aria-labelledby="home-detail-title">
-    <div class="home-activity-form"><header class="home-dialog-heading"><div><p class="home-kicker">TU REGISTRO PRIVADO</p><h2 id="home-detail-title">Actividad</h2></div><button type="button" class="home-dialog-close" data-home-detail-close aria-label="Cerrar">×</button></header><div data-home-detail-content></div></div>
   </dialog>
 
   <footer class="site-footer">
@@ -1195,12 +1180,12 @@
 <script src="js/eventos.js"></script>
 <script src="js/comunidad-demo.js?v=fotos-demo-3"></script>
 <script src="js/descubrir.js?v=demo-seguidos-1"></script>
-<script src="js/trucos.js?v=galeria-trucos-1"></script>
+<script src="js/trucos.js?v=repertorio-fichas-1"></script>
 <script src="js/encuentros.js"></script>
 <script src="js/arbol.js"></script>
 <script src="js/vistas.js?v=negocios-ladra-feed-local-2"></script>
 <script src="js/atenciones.js?v=1"></script>
-<script src="js/inicio.js?v=carnet-vacunas-1"></script>
+<script src="js/inicio.js?v=inicio-cuidados-1"></script>
 <script src="js/login-google.js?v=1"></script>
 <script src="js/tienda-transferencia.js?v=entregas-2"></script>
 <script src="js/tienda.js?v=stock-vendedor-1"></script>

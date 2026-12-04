@@ -1883,8 +1883,6 @@ dialog.feed-historia-dialog::backdrop { background: #000; }
 .home-field input, .home-field select, .home-field textarea { width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px; border: 1px solid rgba(18, 59, 39, .2); border-radius: 12px; background: #fff; color: #173b29; font: inherit; font-weight: 500; }
 .home-field textarea { min-height: 84px; resize: vertical; }
 .home-field small { color: #64736a; font-size: .78rem; font-weight: 500; line-height: 1.4; }
-.home-walk-fields { display: grid; gap: 12px; margin: 0; padding: 14px; border: 1px solid rgba(30, 90, 56, .2); border-radius: 16px; background: #f0f5ed; }
-.home-walk-fields legend { padding: 0 6px; color: #1e5a38; font-weight: 800; }
 .home-private-note, .home-form-message { margin: 0; color: #64736a; font-size: .84rem; line-height: 1.45; }
 .home-form-message:empty { display: none; }
 .home-form-message.is-error { color: #9b332d; }

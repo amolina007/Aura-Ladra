@@ -76,7 +76,7 @@ export function segundosPaseo(momento){
  return (Number.parseInt(campo(momento.texto,'Duración'),10)||0)*60;
 }
 export function paseosCumplidos(estado,animalId,minutos=20,dia=fechaLocal()){
- return registros(estado,animalId).filter(m=>m.tipo==='paseo'&&m.fecha===dia&&segundosPaseo(m)>=minutos*60).length;
+ return registros(estado,animalId).filter(m=>m.tipo==='paseo'&&!cuidadoDelMomento(m)&&m.fecha===dia&&segundosPaseo(m)>=minutos*60).length;
 }
 export function constancia(estado,animalId,hoy=new Date()){
  const fecha=fechaLocal(hoy),lunes=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate(),12);
