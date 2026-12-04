@@ -1826,6 +1826,7 @@
       openPetProfileById(id);
       return true;
     },
+    abrirCarnet: (id) => openVaccineCard(id),
     editar: (id) => {
       const animal = ownAnimals.find((item) => item.id === id);
       if (!animal) return false;
@@ -1939,6 +1940,82 @@
     if (!items && !legacy) return 'Sin antecedentes registrados';
     return `${items ? `<ul class="health-record-list is-view">${items}</ul>` : ''}${legacy}`;
   };
+  const vaccineCard = document.querySelector('[data-vaccine-card-dialog]');
+  const vaccineCardContent = vaccineCard?.querySelector('[data-vaccine-card-content]');
+  const vaccineCardPet = vaccineCard?.querySelector('[data-vaccine-card-pet]');
+  let vaccineCardRequest = 0;
+  let vaccineCardOwner = null;
+
+  const clearVaccineCard = () => {
+    vaccineCardRequest++;
+    vaccineCardOwner = null;
+    vaccineCardContent?.replaceChildren();
+    if (vaccineCardPet) {
+      vaccineCardPet.textContent = '';
+      vaccineCardPet.hidden = true;
+    }
+  };
+  vaccineCard?.querySelector('[data-vaccine-card-close]').addEventListener('click', () => vaccineCard.close());
+  vaccineCard?.addEventListener('click', (event) => { if (event.target === vaccineCard) vaccineCard.close(); });
+  vaccineCard?.addEventListener('close', () => { if (!vaccineCard.open) clearVaccineCard(); });
+  document.addEventListener('sesion:cambio', (event) => {
+    if (vaccineCardOwner && vaccineCardOwner !== event.detail?.session?.user?.id) {
+      clearVaccineCard();
+      vaccineCard.close();
+    }
+  });
+
+  async function openVaccineCard(id) {
+    const owner = currentSession?.user?.id;
+    if (!owner || !id || !vaccineCard) return;
+    clearVaccineCard();
+    vaccineCardOwner = owner;
+    const request = vaccineCardRequest;
+    const isCurrent = () => request === vaccineCardRequest && vaccineCard.open && owner === currentSession?.user?.id;
+    vaccineCardContent.textContent = 'Cargando el carnet…';
+    if (!vaccineCard.open) vaccineCard.showModal();
+    try {
+      const [{ data, error }, { resumirCarnet }] = await Promise.all([
+        db.rpc('ficha_animal_segun_relacion', { p_animal_id: id }),
+        import('./carnet-vacunas.mjs?v=1'),
+      ]);
+      if (!isCurrent()) return;
+      if (error) throw error;
+      if (!data?.salud || typeof data.salud !== 'object') {
+        vaccineCardContent.textContent = 'El carnet no está disponible para esta cuenta.';
+        return;
+      }
+      const now = new Date();
+      const hoy = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      const model = resumirCarnet(allVaccinesOf(data.salud), hoy);
+      const summaryTitle = { pendiente: 'Pendiente', en_orden: 'En orden', sin_confirmar: 'Por confirmar' }[model.estado];
+      const rowTitles = { hoy: 'Refuerzo para hoy', vencida: 'Refuerzo vencido', en_orden: 'En orden', sin_confirmar: 'Fechas por confirmar' };
+      const summaryLines = [];
+      if (model.pendientes) summaryLines.push(model.pendientes === 1 ? '1 refuerzo pendiente' : `${model.pendientes} refuerzos pendientes`);
+      if (model.proxima) summaryLines.push(`Próximo refuerzo registrado: ${model.proxima.nombre} · ${formatHealthDate(model.proxima.proxima)}`);
+      if (!model.filas.length) summaryLines.push('Sin vacunas con fechas registradas.');
+      else if (model.sinConfirmar) summaryLines.push('Hay vacunas con fechas por confirmar.');
+      const rows = model.filas.map(vacuna => `
+        <li class="vaccine-card-row">
+          <div class="vaccine-card-row-heading"><strong>${escapeHtml(vacuna.nombre)}</strong>${rowTitles[vacuna.estado] ? `<span class="vaccine-card-badge" data-vaccine-state="${vacuna.estado}">${rowTitles[vacuna.estado]}</span>` : ''}</div>
+          <small>Aplicación: ${vacuna.fecha ? escapeHtml(formatHealthDate(vacuna.fecha)) : 'Sin fecha'} · Próxima dosis: ${vacuna.proxima ? escapeHtml(formatHealthDate(vacuna.proxima)) : 'Sin fecha'}</small>
+          ${vacuna.notas ? `<small>${escapeHtml(vacuna.notas)}</small>` : ''}
+        </li>`).join('');
+      const legacy = legacyVaccineText(data.salud);
+      vaccineCardPet.textContent = data.nombre || '';
+      vaccineCardPet.hidden = !data.nombre;
+      vaccineCardContent.innerHTML = `
+        <div class="vaccine-card-status" data-vaccine-state="${model.estado}">
+          <strong>${summaryTitle}</strong>
+          ${summaryLines.map(line => `<p>${escapeHtml(line)}</p>`).join('')}
+        </div>
+        ${rows ? `<ul class="health-record-list">${rows}</ul>` : ''}
+        ${legacy.trim() ? `<p class="vaccine-card-notes">${escapeHtml(legacy)}</p>` : ''}`;
+    } catch {
+      if (isCurrent()) vaccineCardContent.textContent = 'No pudimos cargar el carnet. Cierra esta ventana e intenta de nuevo.';
+    }
+  }
+
   const healthSummaryCardHtml = (health, readOnly = false) => {
     const today = healthTodayIso();
     const allergies = (Array.isArray(health.antecedentes) ? health.antecedentes : []).filter((record) => record && record.tipo === 'alergia' && typeof record.nombre === 'string');
@@ -2748,9 +2825,12 @@
     if (event.target.closest('a[href="#repertorio"]')) dialog.close();
     const jumpButton = event.target.closest('[data-health-jump]');
     if (jumpButton && activePetProfile && ownAnimals.some((item) => item.id === activePetProfile.id)) {
-      startPetProfileEdit('salud');
-      const target = jumpButton.dataset.healthJump === 'vacunas' ? '[data-vaccine-group]' : '[data-health-type]';
-      document.querySelector(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (jumpButton.dataset.healthJump === 'vacunas') {
+        void openVaccineCard(activePetProfile.id);
+      } else {
+        startPetProfileEdit('salud');
+        document.querySelector('[data-health-type]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
       return;
     }
     const editButton = event.target.closest('[data-edit-pet-section]');

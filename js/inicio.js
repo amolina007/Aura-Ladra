@@ -228,7 +228,7 @@
       careOptions.innerHTML = Object.entries(M.habitosRutina(plan)).map(([key, name]) => habitOption(key, name, plan)).join('');
       renderMealHours(); updateCareFields(); careDialog.showModal();
     }
-    if (event.target.closest('[data-home-health]')) { if (!window.auraLadraFicha?.abrir(selected)) location.hash = '#mi-espacio'; }
+    if (event.target.closest('[data-home-health]') && requirePet()) window.auraLadraFicha?.abrirCarnet(selected);
     if (event.target.closest('[data-home-last]')) {
       const last = items()[0];
       if (!last) return;
