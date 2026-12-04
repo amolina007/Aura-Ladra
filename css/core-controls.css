@@ -10,3 +10,8 @@ html body .core-campana>a.core-campana__inicio[data-core-inicio] {
 html body .core-campana>a.core-campana__inicio[data-core-inicio]:hover { background:#24534e; color:#e8fff8; }
 .core-campana a.core-campana__inicio:focus-visible { outline:2px solid #287c52; outline-offset:3px; }
 .core-campana>.core-campana__btn { box-sizing:border-box; width:44px; height:44px; flex:0 0 44px; border:1px solid #52726f; border-radius:12px; background:#f0f6f2; cursor:pointer; }
+
+/* Ladra mantiene la cinta móvil hasta los 900 px, incluso en algunos tamaños de tablet. */
+@media (max-width: 900px) {
+  [data-globo-aura] { --globo-abajo: calc(76px + env(safe-area-inset-bottom, 0px)) !important; }
+}
