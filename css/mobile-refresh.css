@@ -47,14 +47,13 @@ body { --navy: #063d24; --navy-deep: #042c1a; --ink: #173d2c; --muted: #596d60; 
 .mis-boton { width: 40px; height: 40px; box-shadow: none; background: #fff; border: 1px solid var(--line); }
 .mis-panel { position: fixed; top: 86px; bottom: auto; right: 16px; max-height: calc(100dvh - 180px); overflow-y: auto; }
 .home-community a:focus-visible, .map-search input:focus-visible { outline: 3px solid #b96a09; outline-offset: 3px; }
-/* En móvil y tablet, las notificaciones quedan inmediatamente antes del menú. */
-@media (max-width: 900px) {
-  .nav-shell { justify-content: flex-start; gap: 12px; }
-  .nav-shell > .brand-group { margin-right: auto; }
-  .nav-shell > [aria-label="Avisos"],
-  .nav-shell > :has([aria-label="Avisos"]) { order: 2; }
-  .nav-shell > [data-menu-button] { order: 3; margin-left: 0; }
-}
+/* Core monta la campana después del menú; se muestran juntos a la derecha. */
+.nav-shell { justify-content: flex-start; gap: 12px; }
+.nav-shell > .brand-group { margin-right: auto; }
+.nav-shell > .core-campana,
+.nav-shell > [aria-label="Avisos"],
+.nav-shell > :has([aria-label="Avisos"]) { order: 2; }
+.nav-shell > [data-menu-button] { order: 3; margin-left: 0; }
 .home-landing { min-height: min(68vh, 620px); display: grid; align-items: center; padding: clamp(36px, 7vw, 86px) 22px; background: radial-gradient(ellipse at 85% 15%, #f1ebd7 0, transparent 42%), linear-gradient(135deg, #fffdf8, #f5f7ef); }
 .home-landing-shell { width: min(100%, 920px); margin-inline: auto; }
 .home-landing h1 { max-width: 780px; margin: 8px 0 14px; color: #173a2e; font: 750 clamp(2.5rem, 7vw, 5.1rem)/1.02 'Fraunces', Georgia, serif; letter-spacing: -.035em; }

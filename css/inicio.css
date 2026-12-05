@@ -69,16 +69,6 @@
 .home-screen-message { grid-column: 1 / -1; font-size: .86rem; }
 .home-screen-message:empty { display: none; }
 .home-view .site-footer { display: none; }
-.home-view .menu-button { display: flex; order: 3; }
-.home-view .nav-shell { flex-wrap: nowrap; gap: 12px; }
-.home-view .brand-group { margin-right: auto; }
-.home-view .core-campana { order: 2; margin-left: auto; }
-@media (min-width: 901px) {
- .home-view .site-nav:not(.is-open) { display: none; }
- .home-view .site-nav.is-open { display: flex; position: absolute; top: 100%; right: max(24px,calc((100vw - 1200px)/2)); flex-direction: column; width: 270px; padding: 18px; background: #fffdf9; border: 1px solid #d7dfd0; border-radius: 16px; box-shadow: 0 12px 30px #123b2720; align-items: stretch; }
- .home-view .ladra-tabbar { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: min(100% - 48px,1100px); z-index: 40; border: 1px solid #dce4d4; border-radius: 24px; background: #fffefaed; backdrop-filter: blur(12px); box-shadow: 0 5px 25px #163b2112; padding: 8px 20px; }
- .home-view.menu-open .ladra-tabbar { display: none; }
-}
 @media (max-width: 900px) {
  #inicio { padding: 22px 16px 34px; }
  #inicio .home-dashboard-shell { grid-template-columns: minmax(0,1fr); gap: 14px; max-width: 600px; }
@@ -99,9 +89,3 @@
  .home-add-pet { padding: 5px 0; border: 0; }
 }
 #inicio [hidden], .home-activity-dialog [hidden] { display: none !important; }
-.home-view .menu-button { display: block; }
-@media (min-width: 901px) {
- .home-view .ladra-tabbar a { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 6px 0; border-bottom: 2px solid transparent; color: #61715d; font-size: .8rem; font-weight: 700; text-decoration: none; }
- .home-view .ladra-tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
- .home-view .ladra-tabbar a[aria-current="true"] { color: #063d24; border-bottom-color: #063d24; }
-}
