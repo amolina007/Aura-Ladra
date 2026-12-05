@@ -1,0 +1,157 @@
+#mapa {
+  --cerca-surface: #fffdf9;
+  --cerca-line: #dbe4d9;
+  padding-block: clamp(20px, 3vw, 38px) 32px;
+}
+
+.cerca-heading { margin: 0 0 16px; }
+.cerca-heading h2 {
+  margin: 0;
+  color: var(--logo-verde);
+  font: 800 clamp(2rem, 4.8vw, 3rem)/1.08 'Nunito', system-ui, sans-serif;
+  letter-spacing: -.035em;
+}
+.cerca-heading p { margin: 2px 0 0; font-size: .93rem; }
+#mapa .cerca-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #eee9df;
+  border-radius: 16px;
+  margin: 0 0 16px;
+}
+.cerca-tabs .mapa-tab { border-radius: 12px; min-height: 44px; }
+
+.cerca-controls { display: flex; align-items: center; gap: 10px; }
+.cerca-controls .map-search { flex: 1 1 230px; min-width: 0; margin: 0; }
+.cerca-controls .map-search input { min-height: 44px; padding: 9px 13px; }
+.cerca-quick-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+#mapa .map-filter, #mapa .map-filters-toggle {
+  min-height: 44px;
+  padding: 7px 13px;
+  border: 1px solid var(--cerca-line);
+  border-radius: 11px;
+  background: var(--cerca-surface);
+  color: var(--logo-verde);
+  font: 700 .88rem/1.2 'DM Sans', system-ui, sans-serif;
+}
+#mapa .map-filter.is-active, #mapa .map-filters-toggle[aria-expanded="true"] {
+  background: var(--logo-verde);
+  color: #fff;
+  border-color: var(--logo-verde);
+}
+#mapa .map-filters-toggle { display: inline-flex; align-items: center; gap: 7px; max-width: none; cursor: pointer; }
+#mapa .map-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; }
+#mapa [hidden].map-filters, .cerca-month[hidden], [data-map-pet-preview][hidden] { display: none; }
+#mapa .map-filter:focus-visible, #mapa .map-filters-toggle:focus-visible,
+.cerca-tabs button:focus-visible, .cerca-agenda button:focus-visible {
+  outline: 2px solid #a45912;
+  outline-offset: 2px;
+}
+.cerca-map-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  min-height: 22px;
+  margin: 8px 0 10px;
+  color: var(--muted);
+}
+.cerca-map-status .map-summary { margin: 0; font-size: .83rem; }
+.cerca-map-status small { font-size: .78rem; }
+
+#mapa .map-layout { border-color: var(--cerca-line); border-radius: 18px; min-height: 0; }
+#mapa .community-map { height: clamp(370px, 62dvh, 620px); min-height: 0; }
+.cerca-results { min-width: 0; background: var(--cerca-surface); }
+.cerca-results .place-list { border: 0; padding: 12px; }
+[data-map-pet-preview] { margin: 12px 12px 0; }
+[data-map-pet-preview] .pet-map-card {
+  padding: 12px;
+  border: 1px solid var(--cerca-line);
+  border-radius: 14px;
+  background: #fff;
+}
+[data-map-pet-preview] .pet-map-card-photo { height: clamp(100px, 24dvh, 190px); background: #edf2eb; }
+[data-map-pet-preview] .pet-map-card > strong { font-size: 1.32rem; }
+.cerca-pet-meta { display: flex; align-items: center; gap: 5px 8px; flex-wrap: wrap; }
+.cerca-pet-meta .pet-distance:not([hidden]) { width: auto; height: auto; padding: 2px 8px; margin: 0; border: 1px solid #94bdac; border-radius: 12px; }
+.cerca-pet-age { font-size: .82rem; color: var(--muted); }
+.cerca-event-map-popup > small { display: block; }
+#mapa .map-pet-photo.is-selected { outline: 3px solid var(--logo-naranja); outline-offset: 2px; }
+#mapa .pet-cluster-count { background: #eef2da; color: var(--logo-verde); border-color: #8aa97d; }
+
+.cerca-agenda { max-width: 880px; margin-inline: auto; }
+.cerca-agenda-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+.cerca-agenda-head h3 { margin: 0; font-size: clamp(1.24rem, 3vw, 1.55rem); }
+.cerca-agenda-head > button { min-height: 40px; }
+.cerca-agenda-dias { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 7px; margin-bottom: 12px; }
+.cerca-agenda-dias .cal-nav { min-width: 33px; padding: 0 8px; }
+.cerca-tira { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.cerca-tira .cal-dia-btn {
+  min-height: 56px;
+  aspect-ratio: auto;
+  padding: 5px 0 3px;
+  gap: 0;
+  border-color: var(--cerca-line);
+  border-radius: 11px;
+  background: var(--cerca-surface);
+}
+.cerca-tira .cal-sem { padding: 0; color: inherit; text-transform: capitalize; }
+.cerca-tira .cal-n { height: 22px; }
+.cerca-tira .cal-dia-btn.es-elegido { background: var(--logo-verde); border-color: var(--logo-verde); color: #fff; }
+.cerca-tira .cal-dia-btn.es-hoy .cal-n { background: transparent; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.cerca-tira .cal-dia-btn.es-elegido .cal-punto { background: #f1d194; }
+.cerca-agenda .cal-filtros { align-items: center; margin-bottom: 10px; }
+.cerca-agenda .cal-chip { min-height: 38px; font-size: .84rem; }
+.cerca-hoy { margin-left: auto; min-height: 40px; }
+.cerca-agenda .cal-layout { grid-template-columns: minmax(0, 1fr); }
+.cerca-agenda .cal-dia { background: var(--cerca-surface); border-color: var(--cerca-line); }
+.cerca-agenda .cal-ev {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  border: 1px solid var(--cerca-line);
+  border-radius: 12px;
+  background: #fff;
+}
+.cal-agenda-tipo {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 9px;
+  background: #eef2df;
+  font-size: 1.15rem;
+}
+.cal-agenda-content { min-width: 0; display: grid; gap: 4px; }
+.cerca-agenda .cal-ev-cab { flex-wrap: wrap; gap: 2px 6px; color: var(--logo-verde); font-size: .94rem; }
+.cerca-agenda .cal-ev-hora { margin: 0; }
+.cerca-agenda .cal-ev-acc { flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.cerca-agenda .cerca-ver-punto { border: 1px solid var(--logo-verde); border-radius: 8px; min-height: 38px; padding: 3px 10px; text-decoration: none; }
+.cerca-agenda-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cerca-agenda-actions .cal-nuevo { flex: 1 1 235px; width: auto; min-height: 44px; margin: 0; border-radius: 11px; padding: 6px 12px; font-size: .88rem; }
+.cerca-agenda-actions .cal-nuevo-sec { background: #fff3df; border-color: #c97b24; color: #764208; }
+.cerca-agenda [data-enc-aviso]:empty { display: none; }
+
+@media (min-width: 901px) {
+  #mapa .map-layout { grid-template-columns: minmax(0, 2.3fr) minmax(260px, 1fr); }
+  .cerca-results { max-height: clamp(370px, 62dvh, 620px); overflow: auto; border-left: 1px solid var(--cerca-line); }
+  .cerca-results .place-list { max-height: none; overflow: visible; }
+  #mapa .pet-map-popup { display: none; }
+  .cerca-agenda .cal-layout:has(.cerca-month:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
+}
+
+@media (max-width: 900px) {
+  #mapa .map-layout { grid-template-columns: minmax(0, 1fr); }
+  .cerca-results { border-top: 1px solid var(--cerca-line); }
+  [data-map-pet-preview] { display: none; }
+  #mapa .community-map { height: clamp(310px, 52dvh, 460px); }
+}
+
+@media (max-width: 640px) {
+  .cerca-controls { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .cerca-quick-filters { gap: 6px; }
+  #mapa .map-filter, #mapa .map-filters-toggle { padding-inline: 9px; }
+  .cerca-agenda .cal-dia { padding: 12px; }
+  .cerca-agenda .cal-filtros { gap: 5px; }
+}

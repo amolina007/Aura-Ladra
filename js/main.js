@@ -3,6 +3,7 @@
 
   const db = window.auraLadraDb;
   const dateFormatter = new Intl.DateTimeFormat('es-CL', { dateStyle: 'medium', timeStyle: 'short' });
+  const santiagoCalendarDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', year: 'numeric', month: '2-digit', day: '2-digit' });
   const statusLabels = {
     pendiente: 'Pendiente',
     verificado: 'Verificado',
@@ -19,6 +20,8 @@
     mascota_perdida: 'Mascotas perdidas', mascota_encontrada: 'Mascotas encontradas', mascota_sin_clasificar: 'Mascotas por clasificar', servicio: 'Servicio', comercio: 'Comercio', otro: 'Otro',
   };
   const placeIcons = { canil: '🐾', parque: '🌳', puesto: '💧', veterinaria: '✚', refugio: '⌂', casa_acogida: '♡', tienda_mascotas: '◆', alimento: '●', juguetes_accesorios: '◈', animal_comunitario: '♥', mascota_perdida: '🐾', mascota_encontrada: '🐾', mascota_sin_clasificar: '🐾', servicio: '＋', comercio: '◇', otro: '⌖' };
+  const petPlaceCategories = new Set(['mascota_perdida', 'mascota_encontrada', 'mascota_sin_clasificar']);
+  const carePlaceCategories = new Set(['canil', 'parque', 'veterinaria', 'refugio', 'casa_acogida', 'puesto', 'tienda_mascotas', 'alimento', 'juguetes_accesorios', 'servicio', 'comercio']);
   const petSkillLabels = {
     reconoce_nombre: 'Reconoce su nombre', contacto_visual: 'Hace contacto visual', sentarse: 'Se sienta', dar_patita: 'Da la patita', echarse: 'Se echa',
     esperar: 'Espera', venir_llamado: 'Acude al llamado', soltar: 'Suelta objetos', paseo_correa: 'Pasea con correa', higiene: 'Hace sus necesidades en lugar indicado', socializa: 'Socializa con otros animales',
@@ -38,6 +41,9 @@
   let communityMap = null;
   let markerLayer = null;
   let petClusterLayer = null;
+  let userLocationMarker = null;
+  let agendaPopup = null;
+  let selectedMapPet = null;
   let lastFitCoordinates = [];
   let publicPlaces = [];
   let basePlaces = []; // lugares y alertas que vienen de la base de datos (sin los puestos de comida y agua)
@@ -201,6 +207,7 @@
   }));
 
   const scrollToMapWithFilter = (filter) => {
+    window.auraLadraEventos?.verMapa();
     const search = document.querySelector('[data-map-search]');
     if (search) search.value = '';
     placeSearch = '';
@@ -502,6 +509,7 @@
   const placeMatchesFilter = (place) => {
     if (placeSearch && !normalizePlaceSearch([place.nombre, place.direccion_publica, placeCategoryLabels[place.categoria]].join(' ')).includes(placeSearch)) return false;
     if (activePlaceFilter === 'todos') return true;
+    if (activePlaceFilter === 'cuidados') return carePlaceCategories.has(place.categoria);
     if (activePlaceFilter === 'urgencia') return place.categoria === 'veterinaria' && place.servicio_urgencia;
     if (activePlaceFilter === 'tienda') return ['tienda_mascotas', 'alimento', 'juguetes_accesorios', 'comercio'].includes(place.categoria);
     return place.categoria === activePlaceFilter;
@@ -649,8 +657,12 @@
           marker.openPopup();
         }
       };
-      article.addEventListener('click', focusMarker);
-      article.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') focusMarker(); });
+      article.addEventListener('click', (event) => { if (!event.target.closest('a, button')) focusMarker(); });
+      article.addEventListener('keydown', (event) => {
+        if (event.target !== article || !['Enter', ' '].includes(event.key)) return;
+        event.preventDefault();
+        focusMarker();
+      });
     }
     return article;
   };
@@ -660,6 +672,56 @@
     return '';
   };
 
+  const mapPetPhoto = (place) => sosafePhoto(place) || cleanUrl(publicAnimals.find(animal => animal.id === place.animal_id)?.foto_url);
+  const mapPetCard = (place, photo) => {
+    const card = document.createElement('article');
+    card.className = 'pet-map-card';
+    const name = place.nombre_mascota || place.nombre;
+    if (photo) {
+      const image = document.createElement('img');
+      image.src = photo;
+      image.alt = name;
+      image.className = 'pet-map-card-photo';
+      image.referrerPolicy = 'no-referrer';
+      card.append(image);
+    }
+    const title = document.createElement('strong');
+    title.textContent = name;
+    const meta = document.createElement('div');
+    meta.className = 'cerca-pet-meta';
+    const type = document.createElement('span');
+    type.textContent = place.tipo_aviso_texto || ({ mascota_perdida: 'Perdida', mascota_encontrada: 'Encontrada' })[place.categoria] || 'Por clasificar';
+    meta.append(type);
+    const distance = window.auraLadraDistancia?.crear(place);
+    if (distance) meta.append(distance);
+    card.append(title, meta);
+    if (place.antiguedad_texto || place.fecha_extravio_texto) {
+      const age = document.createElement('small');
+      age.className = 'cerca-pet-age';
+      age.textContent = place.antiguedad_texto || place.fecha_extravio_texto;
+      card.append(age);
+    }
+    const action = document.createElement(place.origen === 'sosafe' ? 'button' : 'a');
+    action.className = 'button button-dark';
+    if (place.origen === 'sosafe') {
+      action.type = 'button';
+      action.textContent = 'Contactar';
+      action.addEventListener('click', () => window.auraLadraSosafe?.contactar(place.id.replace(/^sosafe-/, '')));
+    } else {
+      action.href = '#most-wanted';
+      action.textContent = 'Ver en Most Wanted';
+    }
+    card.append(action);
+    return card;
+  };
+
+  const showMapPetPreview = (place) => {
+    const target = document.querySelector('[data-map-pet-preview]');
+    if (!target) return;
+    target.replaceChildren(...(place ? [mapPetCard(place, mapPetPhoto(place))] : []));
+    target.hidden = !place;
+  };
+
   const renderPlaces = () => {
     const container = document.querySelector('[data-place-list]');
     const summary = document.querySelector('[data-map-summary]');
@@ -667,17 +729,20 @@
     markerLayer.clearLayers();
     petClusterLayer?.clearLayers();
     const filtered = publicPlaces.filter(placeMatchesFilter).sort((a,b) => (window.auraLadraDistancia?.distanceTo(a.latitud,a.longitud) ?? Infinity) - (window.auraLadraDistancia?.distanceTo(b.latitud,b.longitud) ?? Infinity));
+    const selected = filtered.find(place => selectedMapPet === place.id);
+    if (!selected) selectedMapPet = null;
+    showMapPetPreview(selected || filtered.find(place => petPlaceCategories.has(place.categoria)));
     const visibleCoordinates = [];
     const cardsByCategory = new Map();
     filtered.forEach((place) => {
       let marker = null;
       if (place.latitud !== null && place.longitud !== null) {
-        const petPhoto = ['mascota_perdida', 'mascota_encontrada', 'mascota_sin_clasificar'].includes(place.categoria)
-          ? sosafePhoto(place) || cleanUrl(publicAnimals.find(animal => animal.id === place.animal_id)?.foto_url)
-          : '';
+        const pet = petPlaceCategories.has(place.categoria);
+        const petPhoto = pet ? mapPetPhoto(place) : '';
         const pinContent = document.createElement('div');
         if (petPhoto) {
           pinContent.className = 'map-pet-photo' + (place.tipo_aviso === 'encontrada' ? ' is-found' : '');
+          pinContent.classList.toggle('is-selected', place.id === selectedMapPet);
           const image = document.createElement('img');
           image.src = petPhoto; image.alt = place.nombre; image.draggable = false; image.referrerPolicy = 'no-referrer';
           image.addEventListener('error', () => { pinContent.textContent = '🐾'; }, {once:true});
@@ -685,7 +750,7 @@
         } else {
           pinContent.className = 'map-pin';
           const symbol = document.createElement('span');
-          symbol.textContent = ['mascota_perdida', 'mascota_encontrada', 'mascota_sin_clasificar'].includes(place.categoria) ? '🐾' : placeIcons[place.categoria] || '⌖';
+          symbol.textContent = pet ? '🐾' : placeIcons[place.categoria] || '⌖';
           pinContent.append(symbol);
         }
         const pin = window.L.divIcon({
@@ -694,28 +759,23 @@
           iconAnchor: petPhoto ? [27, 50] : [18, 34],
           popupAnchor: petPhoto ? [0, -48] : [0, -32],
         });
-        const popup = document.createElement('div');
-        const popupTitle = document.createElement('strong');
-        popupTitle.textContent = place.nombre;
-        const popupMeta = document.createElement('small');
-        popupMeta.textContent = `${placeCategoryLabels[place.categoria] || place.categoria}${place.servicio_urgencia ? ' · Urgencias' : ''}`;
-        popup.append(popupTitle, popupMeta);
-        if (place.antiguedad_texto) { const age=document.createElement('span');age.className='pet-age';age.textContent=place.antiguedad_texto;popup.append(age);popup.classList.add('has-pet-age'); }
-        if (['mascota_perdida', 'mascota_encontrada', 'mascota_sin_clasificar'].includes(place.categoria)) { const distance=window.auraLadraDistancia?.crear(place); if (distance) popup.append(distance); }
-        if (place.tipo_aviso_texto) popupMeta.textContent = place.tipo_aviso_texto;
-        if (place.origen === 'sosafe') {
-          popup.className = 'pet-map-card';
-          popupTitle.textContent = place.nombre_mascota || 'Mascota sin nombre informado';
-          popup.replaceChildren(popupTitle);
-          if (petPhoto) {
-            const image = document.createElement('img'); image.src = petPhoto; image.referrerPolicy = 'no-referrer'; image.alt = popupTitle.textContent; image.className = 'pet-map-card-photo'; popup.append(image);
-          }
-          const contact = document.createElement('button'); contact.type = 'button'; contact.className = 'button button-dark'; contact.textContent = 'Contactar';
-          contact.addEventListener('click', () => window.auraLadraSosafe?.contactar(place.id.replace(/^sosafe-/, '')));
-          popup.append(contact);
+        const popup = pet ? mapPetCard(place, petPhoto) : document.createElement('div');
+        if (!pet) {
+          const popupTitle = document.createElement('strong');
+          popupTitle.textContent = place.nombre;
+          const popupMeta = document.createElement('small');
+          popupMeta.textContent = `${placeCategoryLabels[place.categoria] || place.categoria}${place.servicio_urgencia ? ' · Urgencias' : ''}`;
+          popup.append(popupTitle, popupMeta);
         }
         marker = window.L.marker([Number(place.latitud), Number(place.longitud)], { icon: pin, title: place.nombre, alt: place.nombre })
-          .bindPopup(popup, { pane: petPhoto && window.innerWidth <= 1024 ? 'petPopupPane' : 'popupPane', autoPan: !petPhoto, className: place.origen === 'sosafe' ? 'pet-map-popup' : '', maxWidth: 280, maxHeight: place.origen === 'sosafe' ? undefined : Math.max(160, Math.min(340, window.innerHeight - 180)) })
+          .bindPopup(popup, { pane: pet ? 'petPopupPane' : 'popupPane', autoPan: !pet, className: pet ? 'pet-map-popup' : '', maxWidth: 280 })
+          .on('popupopen', () => {
+            if (!pet) return;
+            selectedMapPet = place.id;
+            showMapPetPreview(place);
+            document.querySelector('#community-map .map-pet-photo.is-selected')?.classList.remove('is-selected');
+            pinContent.classList.toggle('is-selected', Boolean(petPhoto));
+          })
           .on('add', function () {
             if (!petPhoto) return;
             const icon=this.getElement();
@@ -725,7 +785,7 @@
             // Un gesto iniciado sobre una foto elige la mascota, no arrastra el mapa.
             ['touchstart','pointerdown','mousedown'].forEach(type => icon.addEventListener(type, event => event.stopPropagation(), {passive:true}));
           })
-          .addTo(['mascota_perdida', 'mascota_encontrada', 'mascota_sin_clasificar'].includes(place.categoria) ? petClusterLayer : markerLayer);
+          .addTo(pet ? petClusterLayer : markerLayer);
         visibleCoordinates.push([Number(place.latitud), Number(place.longitud)]);
       }
       const categoria = place.categoria || 'otro';
@@ -750,28 +810,40 @@
       )));
     }
     if (summary) {
-      summary.textContent = `${filtered.length} ${filtered.length === 1 ? 'punto visible' : 'puntos visibles'} · solo comuna de Maipú`;
+      summary.textContent = `${filtered.length} ${filtered.length === 1 ? 'resultado' : 'resultados'}`;
     }
     communityMap.invalidateSize();
     lastFitCoordinates = visibleCoordinates;
-    if (visibleCoordinates.length) {
+    if (visibleCoordinates.length && !(agendaPopup && communityMap.hasLayer(agendaPopup))) {
       communityMap.fitBounds(visibleCoordinates, { padding: [32, 32], maxZoom: 14 });
     }
   };
 
-  document.addEventListener('ubicacion:cambio', () => renderPlaces());
+  const showUserLocation = () => {
+    const point = window.auraLadraDistancia?.ubicacion?.();
+    if (!point || !communityMap) return;
+    if (!userLocationMarker) {
+      userLocationMarker = window.L.circleMarker([point.lat, point.lng], {
+        radius: 7, fillColor: '#277be4', fillOpacity: 1, color: '#fff', weight: 3, interactive: false,
+      }).addTo(communityMap);
+    } else userLocationMarker.setLatLng([point.lat, point.lng]);
+  };
 
-  document.addEventListener('vista:cambio', (event) => {
-    if (event.detail?.vista !== 'mapa') return;
-    // El mapa se calculó con la sección oculta (tamaño 0): al mostrarse hay que recalcularlo
-    // y volver a encuadrarlo sobre los lugares visibles.
+  document.addEventListener('ubicacion:cambio', () => { showUserLocation(); renderPlaces(); });
+
+  const refreshVisibleMap = () => {
     setTimeout(() => {
+      if (document.querySelector('[data-mapa-panel="mapa"]')?.hidden) return;
       communityMap?.invalidateSize();
       locationPickerMap?.invalidateSize();
-      if (communityMap && lastFitCoordinates.length) {
+      if (communityMap && lastFitCoordinates.length && !(agendaPopup && communityMap.hasLayer(agendaPopup))) {
         communityMap.fitBounds(lastFitCoordinates, { padding: [32, 32], maxZoom: 14 });
       }
     }, 0);
+  };
+  document.addEventListener('mapa:visible', refreshVisibleMap);
+  document.addEventListener('vista:cambio', (event) => {
+    if (event.detail?.vista === 'mapa') refreshVisibleMap();
   });
 
   const initializeMap = () => {
@@ -801,6 +873,7 @@
         return window.L.divIcon({html:content, className:'pet-cluster', iconSize:[60,60], iconAnchor:[30,30]});
       },
     }).addTo(communityMap);
+    showUserLocation();
   };
 
   async function loadPlaces() {
@@ -818,6 +891,15 @@
       animal_id: alert.animal_id,
       slug: `mascota-perdida-${alert.id}`,
       nombre: `Se busca: ${alert.nombre}`,
+      nombre_mascota: alert.nombre,
+      antiguedad_texto: window.auraLadraAntiguedad?.({
+        tipo_aviso: 'perdida',
+        fecha_extravio_info: {
+          fecha: alert.perdida_en && Number.isFinite(Date.parse(alert.perdida_en)) ? santiagoCalendarDay.format(new Date(alert.perdida_en)) : '',
+          precision: 'indicada',
+        },
+        publicado_en: alert.creado_en,
+      }) || '',
       descripcion: alert.descripcion,
       direccion_publica: alert.direccion_publica,
       comuna: 'Maipú',
@@ -831,11 +913,10 @@
       horario_publico: `Vista por última vez: ${dateFormatter.format(new Date(alert.perdida_en))}`,
       precision_ubicacion: 'exacta',
     }));
-    window.auraLadraAlertas = alertsResult.error ? [] : (alertsResult.data || []);
-    document.dispatchEvent(new CustomEvent('alertas:cambio'));
     basePlaces = [...alerts, ...places];
     publicPlaces = [...basePlaces, ...puestosComoLugares(), ...sosafeComoLugares()];
     renderPlaces();
+    document.dispatchEvent(new CustomEvent('lugares:cambio'));
   }
 
   // Si los puestos cambian (o cargan después que el mapa), se actualizan los pines.
@@ -844,11 +925,11 @@
     renderPlaces();
   });
 
-  // En celular los filtros están escondidos tras el botón «Filtros» (ver css, bloque «Mapa en celular»).
+  // Los filtros específicos se abren desde la barra de filtros rápidos.
   const mapFiltersToggle = document.querySelector('[data-map-filters-toggle]');
   const mapFiltersPanel = document.querySelector('#map-filters');
   const setMapFiltersOpen = (open) => {
-    mapFiltersPanel?.classList.toggle('is-open', open);
+    if (mapFiltersPanel) mapFiltersPanel.hidden = !open;
     mapFiltersToggle?.setAttribute('aria-expanded', String(open));
   };
   mapFiltersToggle?.addEventListener('click', () => setMapFiltersOpen(mapFiltersToggle.getAttribute('aria-expanded') !== 'true'));
@@ -860,13 +941,16 @@
       item.setAttribute('aria-pressed', String(item === button));
     });
     const filterLabel = document.querySelector('[data-map-filters-label]');
-    if (filterLabel) filterLabel.textContent = activePlaceFilter === 'todos' ? 'Filtros' : `Filtros · ${button.textContent.trim()}`;
+    if (filterLabel) filterLabel.textContent = mapFiltersPanel?.contains(button) ? `Filtros · ${button.textContent.trim()}` : 'Filtros';
+    if (agendaPopup) communityMap?.closePopup(agendaPopup);
     setMapFiltersOpen(false);
+    if (mapFiltersPanel?.contains(button)) mapFiltersToggle?.focus({ preventScroll: true });
     renderPlaces();
   }));
 
   document.querySelector('[data-map-search]')?.addEventListener('input', (event) => {
     placeSearch = normalizePlaceSearch(event.target.value);
+    if (agendaPopup) communityMap?.closePopup(agendaPopup);
     renderPlaces();
   });
   const fillSelect = (select, rows, placeholder) => {
@@ -1790,21 +1874,32 @@
     return true;
   };
 
-  // Puente para el calendario (js/eventos.js, js/encuentros.js): lugares públicos y enfocar el mapa.
+  const focusMapCoordinates = ({ lat, lng }, title, address) => {
+    if (!communityMap || !window.L || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return false;
+    const popup = document.createElement('div');
+    popup.className = 'cerca-event-map-popup';
+    const heading = document.createElement('strong');
+    heading.textContent = title;
+    popup.append(heading);
+    if (address) {
+      const detail = document.createElement('small');
+      detail.textContent = address;
+      popup.append(detail);
+    }
+    communityMap.invalidateSize();
+    communityMap.setView([lat, lng], 16);
+    agendaPopup = window.L.popup().setLatLng([lat, lng]).setContent(popup).openOn(communityMap);
+    return true;
+  };
+
+  // Puente para la Agenda: lugares públicos y enfoque puntual de eventos.
   window.auraLadraMapa = {
-    lugares: () => publicPlaces.filter((p) => p.id && p.latitud !== null && p.longitud !== null && !['mascota_perdida', 'mascota_encontrada', 'mascota_sin_clasificar'].includes(p.categoria)).map((p) => ({ id: p.id, nombre: p.nombre, categoria: p.categoria })),
+    lugares: () => publicPlaces.filter((p) => p.id && p.latitud !== null && p.longitud !== null && !petPlaceCategories.has(p.categoria)).map((p) => ({ id: p.id, nombre: p.nombre, categoria: p.categoria })),
     lugar: (id) => publicPlaces.find((p) => p.id === id) || null,
-    // Centra el mapa en un lugar (por id) y abre un globo con el título; se llama tras mostrar la pestaña Mapa.
+    enfocarCoordenadas: focusMapCoordinates,
     enfocar: (id, titulo) => {
       const place = publicPlaces.find((p) => p.id === id);
-      if (!communityMap || !place || place.latitud === null || place.longitud === null || !window.L) return false;
-      const globo = document.createElement('div');
-      const t = document.createElement('strong'); t.textContent = titulo || place.nombre;
-      const m = document.createElement('small'); m.textContent = place.nombre;
-      globo.append(t, document.createElement('br'), m);
-      communityMap.setView([Number(place.latitud), Number(place.longitud)], 16);
-      window.L.popup().setLatLng([Number(place.latitud), Number(place.longitud)]).setContent(globo).openOn(communityMap);
-      return true;
+      return place ? focusMapCoordinates({ lat: place.latitud, lng: place.longitud }, titulo || place.nombre, place.nombre) : false;
     },
   };
 

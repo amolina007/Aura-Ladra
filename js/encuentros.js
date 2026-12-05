@@ -1,4 +1,4 @@
-// Encuentros en el Calendario de Locaciones. Usa las funciones del servidor de la migración
+// Encuentros en la Agenda. Usa las funciones del servidor de la migración
 // 20261010010000_encuentros.sql (aún NO aplicada en ningún entorno). Si el servidor no las tiene, el botón
 // queda desactivado y lo explica: no se simula ningún encuentro.
 (() => {
@@ -58,9 +58,6 @@
     if (r.mi_estado === 'invitado') nota.push('Estás invitada o invitado');
     const detalle = [TIPOS[r.tipo], r.descripcion, r.condiciones && `Condiciones: ${r.condiciones}`, r.necesidades_animal && `Necesidades del animal (no garantiza compatibilidad ni seguridad): ${r.necesidades_animal}`].filter(Boolean).join(' · ');
     const acciones = [];
-    if (r.lugar_id && window.auraLadraMapa?.lugar?.(r.lugar_id)) {
-      acciones.push({ txt: 'Ver en el mapa', fn: () => { window.auraLadraEventos.verMapa(); setTimeout(() => window.auraLadraMapa.enfocar(r.lugar_id, r.titulo), 450); } });
-    }
     acciones.push({ txt: 'Guardar en calendario', fn: () => descargar(r) });
     if (!cancelado && hayCuenta()) {
       if (r.soy_organizador) {
@@ -80,7 +77,7 @@
     }
     return {
       id: `en-${r.id}`, tipo: 'encuentro', titulo: `${cancelado ? 'Cancelado: ' : ''}${r.titulo}`, fecha: new Date(r.inicia_en), conHora: true,
-      lugar: r.lugar_texto || lugar?.nombre || '', detalle, nota: nota.join(' · '), acciones,
+      lugar: r.lugar_texto || lugar?.nombre || '', lugarId: r.lugar_id, detalle, nota: nota.join(' · '), acciones,
     };
   };
 

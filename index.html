@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="css/core-controls.css?v=mensajes-1">
 <link rel="stylesheet" href="css/inicio.css?v=navegacion-web-1">
 <link rel="stylesheet" href="css/atenciones.css?v=1">
+<link rel="stylesheet" href="css/cerca.css?v=1">
 </head>
 <body>
 <div class="paw-backdrop" aria-hidden="true">
@@ -238,31 +239,32 @@
 
     <section class="map-section section" id="mapa" data-vista-de="mapa">
       <div class="shell">
-        <div class="section-heading split-heading">
-          <div>
-            <p class="kicker">Mapa · Maipú</p>
-            <h2>Cerca de ti</h2>
-          </div>
-          <p>Encuentra lugares para cuidar y compartir. Confirma los horarios y servicios antes de visitar.</p>
+        <div class="cerca-heading">
+          <h2>Cerca de ti</h2>
+          <p><span aria-hidden="true">⌖</span> Maipú</p>
         </div>
 
-        <div class="mapa-tabs" role="tablist" aria-label="Mapa o calendario">
+        <div class="mapa-tabs cerca-tabs" role="tablist" aria-label="Cerca de ti">
           <button class="mapa-tab is-active" type="button" role="tab" id="mapa-tab-mapa" aria-selected="true" aria-controls="mapa-panel-mapa" data-mapa-tab="mapa">Mapa</button>
-          <button class="mapa-tab" type="button" role="tab" id="mapa-tab-calendario" aria-selected="false" aria-controls="mapa-panel-calendario" tabindex="-1" data-mapa-tab="calendario">Calendario</button>
+          <button class="mapa-tab" type="button" role="tab" id="mapa-tab-agenda" aria-selected="false" aria-controls="mapa-panel-agenda" tabindex="-1" data-mapa-tab="agenda">Agenda</button>
         </div>
 
         <div id="mapa-panel-mapa" role="tabpanel" aria-labelledby="mapa-tab-mapa" data-mapa-panel="mapa">
-        <label class="map-search"><span class="sr-only">Buscar lugares en Maipú</span><input type="search" data-map-search placeholder="Busca un lugar en Maipú" maxlength="100" autocomplete="off"></label>
-        <div class="map-toolbar">
-          <button class="map-filters-toggle" type="button" aria-expanded="false" aria-controls="map-filters" data-map-filters-toggle>
-            <span aria-hidden="true">☰</span> <span data-map-filters-label>Filtros</span>
-          </button>
-          <div class="pet-location-control"><small data-distance-status role="status">Solicitando ubicación para mostrar las mascotas más cercanas.</small></div>
-          <p class="map-summary" data-map-summary aria-live="polite">Cargando lugares públicos de Maipú…</p>
+        <div class="cerca-controls">
+          <label class="map-search"><span class="sr-only">Buscar lugares o mascotas en Maipú</span><input type="search" data-map-search placeholder="Buscar en Maipú" maxlength="100" autocomplete="off"></label>
+          <div class="cerca-quick-filters" role="group" aria-label="Filtros rápidos del mapa">
+            <button class="map-filter is-active" type="button" data-place-filter="todos" aria-pressed="true">Todos</button>
+            <button class="map-filter" type="button" data-place-filter="mascota_perdida" aria-pressed="false">Perdidas</button>
+            <button class="map-filter" type="button" data-place-filter="mascota_encontrada" aria-pressed="false">Encontradas</button>
+            <button class="map-filter" type="button" data-place-filter="cuidados" aria-pressed="false">Cuidados</button>
+            <button class="map-filters-toggle" type="button" aria-expanded="false" aria-controls="map-filters" data-map-filters-toggle>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 17h18"/><circle cx="8" cy="7" r="2.5" fill="currentColor"/><circle cx="16" cy="17" r="2.5" fill="currentColor"/></svg>
+              <span data-map-filters-label>Filtros</span>
+            </button>
+          </div>
         </div>
 
-        <div class="map-filters" id="map-filters" role="group" aria-label="Filtrar lugares">
-          <button class="map-filter is-active" type="button" data-place-filter="todos" aria-pressed="true">Todos</button>
+        <div class="map-filters" id="map-filters" role="group" aria-label="Más filtros del mapa" hidden>
           <button class="map-filter" type="button" data-place-filter="canil" aria-pressed="false">Caniles</button>
           <button class="map-filter" type="button" data-place-filter="veterinaria" aria-pressed="false">Veterinarias</button>
           <button class="map-filter" type="button" data-place-filter="urgencia" aria-pressed="false">Urgencias</button>
@@ -271,41 +273,56 @@
           <button class="map-filter" type="button" data-place-filter="casa_acogida" aria-pressed="false">Casas de acogida</button>
           <button class="map-filter" type="button" data-place-filter="tienda" aria-pressed="false">Tiendas</button>
           <button class="map-filter" type="button" data-place-filter="animal_comunitario" aria-pressed="false">Animales comunitarios</button>
-          <button class="map-filter" type="button" data-place-filter="mascota_perdida" aria-pressed="false">Mascotas perdidas</button>
-          <button class="map-filter" type="button" data-place-filter="mascota_encontrada" aria-pressed="false">Mascotas encontradas</button>
         </div>
 
+        <div class="cerca-map-status">
+          <p class="map-summary" data-map-summary aria-live="polite">Cargando lugares públicos de Maipú…</p>
+          <small data-distance-status role="status">Solicitando ubicación para mostrar las mascotas más cercanas.</small>
+        </div>
         <div class="map-layout">
           <div class="community-map" id="community-map" aria-label="Mapa de lugares de Ladra"></div>
-          <div class="place-list" data-place-list aria-live="polite">
-            <p class="empty-state">Cargando lugares…</p>
-          </div>
+          <aside class="cerca-results" aria-label="Resultados del mapa">
+            <div data-map-pet-preview aria-live="polite" aria-atomic="true" hidden></div>
+            <div class="place-list" data-place-list><p class="empty-state">Cargando lugares…</p></div>
+          </aside>
         </div>
         </div>
 
-        <div class="cal" id="mapa-panel-calendario" role="tabpanel" aria-labelledby="mapa-tab-calendario" data-mapa-panel="calendario" data-cal hidden>
-          <div class="cal-cab">
-            <button class="cal-nav" type="button" data-cal-prev aria-label="Mes anterior">‹</button>
-            <h3 class="cal-mes" data-cal-mes aria-live="polite"></h3>
-            <button class="cal-nav" type="button" data-cal-sig aria-label="Mes siguiente">›</button>
-            <button class="cal-hoy" type="button" data-cal-hoy>Hoy</button>
+        <div class="cal cerca-agenda" id="mapa-panel-agenda" role="tabpanel" aria-labelledby="mapa-tab-agenda" data-mapa-panel="agenda" data-cal hidden>
+          <div class="cerca-agenda-head">
+            <h3>Agenda del barrio</h3>
+            <button class="cal-link" type="button" data-cal-modo aria-controls="cerca-mes" aria-expanded="false">Ver mes</button>
+          </div>
+          <div class="cerca-agenda-dias">
+            <button class="cal-nav" type="button" data-cal-tira-prev aria-label="Días anteriores">‹</button>
+            <div class="cerca-tira" data-cal-tira role="group" aria-label="Días de la agenda"></div>
+            <button class="cal-nav" type="button" data-cal-tira-sig aria-label="Días siguientes">›</button>
           </div>
           <div class="cal-filtros" role="group" aria-label="Tipo de evento">
             <button class="cal-chip is-active" type="button" data-cal-filtro="todos" aria-pressed="true">Todos</button>
             <button class="cal-chip" type="button" data-cal-filtro="ayudar" aria-pressed="false"><span class="cal-punto t-ayudar" aria-hidden="true"></span>Ayudar</button>
-            <button class="cal-chip" type="button" data-cal-filtro="perdida" aria-pressed="false"><span class="cal-punto t-perdida" aria-hidden="true"></span>Mascotas perdidas</button>
             <button class="cal-chip" type="button" data-cal-filtro="puesto" aria-pressed="false"><span class="cal-punto t-puesto" aria-hidden="true"></span>Comida y agua</button>
             <button class="cal-chip" type="button" data-cal-filtro="encuentro" aria-pressed="false"><span class="cal-punto t-encuentro" aria-hidden="true"></span>Encuentros</button>
             <button class="cal-chip" type="button" data-cal-filtro="propio" aria-pressed="false"><span class="cal-punto t-propio" aria-hidden="true"></span>Mis eventos</button>
+            <button class="cal-link cerca-hoy" type="button" data-cal-hoy>Hoy</button>
           </div>
           <div class="cal-layout">
-            <div class="cal-grid" data-cal-grid role="grid" aria-label="Calendario del mes"></div>
+            <div class="cerca-month" id="cerca-mes" data-cal-mes-panel hidden>
+              <div class="cal-cab">
+                <button class="cal-nav" type="button" data-cal-prev aria-label="Mes anterior">‹</button>
+                <h4 class="cal-mes" data-cal-mes aria-live="polite"></h4>
+                <button class="cal-nav" type="button" data-cal-sig aria-label="Mes siguiente">›</button>
+              </div>
+              <div class="cal-grid" data-cal-grid role="group" aria-label="Calendario del mes"></div>
+            </div>
             <aside class="cal-dia" aria-live="polite">
               <h4 data-cal-dia-titulo></h4>
               <ul class="cal-lista" data-cal-dia-lista></ul>
-              <button class="cal-nuevo" type="button" data-enc-nuevo>＋ Proponer un encuentro</button>
+              <div class="cerca-agenda-actions">
+                <button class="cal-nuevo cal-nuevo-sec" type="button" data-cal-nuevo>＋ Agregar evento personal</button>
+                <button class="cal-nuevo" type="button" data-enc-nuevo>＋ Proponer un encuentro</button>
+              </div>
               <p class="cal-demo" data-enc-aviso aria-live="polite"></p>
-              <button class="cal-nuevo cal-nuevo-sec" type="button" data-cal-nuevo>＋ Agregar evento personal</button>
               <p class="cal-demo" data-cal-demo>Tus eventos personales se guardan solo en este navegador; no se publican ni se sincronizan con otros dispositivos.</p>
             </aside>
           </div>
@@ -1159,18 +1176,18 @@
 <script src="js/supabase-client.js?v=fragmentos-3"></script>
 <script src="js/aura-acceso-secundario.js"></script>
 <script src="js/visitas.js"></script>
-<script src="js/distancia-mascotas.js?v=2"></script>
-<script src="js/main.js?v=marca-ladra-1"></script>
+<script src="js/distancia-mascotas.js?v=cerca-1"></script>
+<script src="js/main.js?v=cerca-1"></script>
 <script src="js/patrocinio-ac.js?v=1"></script>
 <script src="js/puestos.js?v=marca-ladra-1"></script>
 <script src="js/feed-fotos.js"></script>
 <script src="js/feed-datos.js?v=feed-comments-1"></script>
 <script src="js/feed.js?v=fotos-demo-3"></script>
-<script src="js/eventos.js"></script>
+<script src="js/eventos.js?v=cerca-1"></script>
 <script src="js/comunidad-demo.js?v=fotos-demo-3"></script>
 <script src="js/descubrir.js?v=demo-seguidos-1"></script>
 <script src="js/trucos.js?v=repertorio-fichas-1"></script>
-<script src="js/encuentros.js"></script>
+<script src="js/encuentros.js?v=cerca-1"></script>
 <script src="js/arbol.js"></script>
 <script src="js/vistas.js?v=menu-ladra-1"></script>
 <script src="js/atenciones.js?v=1"></script>

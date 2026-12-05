@@ -33,7 +33,7 @@
     badge.dataset.distanceLat=place.latitud;badge.dataset.distanceLng=place.longitud;
     return badge;
   };
-  window.auraLadraDistancia={crear, distanceTo};
+  window.auraLadraDistancia={crear, distanceTo, ubicacion: () => origin && { ...origin }};
   const status = (text,code='') => document.querySelectorAll('[data-distance-status]').forEach(el=>{el.textContent=text;el.dataset.locationState=code;});
   let pending=false;
   const request = (retry=false) => {
