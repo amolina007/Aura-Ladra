@@ -16,13 +16,36 @@
     if (typeof CSSStyleSheet !== 'function' || !CSSStyleSheet.prototype.replaceSync) return;
     const ajustes = new CSSStyleSheet();
     ajustes.replaceSync(`
+      .raiz {
+        --margen-mensajes: var(--ladra-globo-abajo, var(--globo-abajo, 16px));
+        bottom: var(--margen-mensajes);
+      }
       .ventana .herramientas-aura { min-width: 0; flex-wrap: wrap; }
-      .raiz .ventana { max-height: calc(100dvh - var(--globo-abajo, 16px) - 84px); }
+      .raiz .ventana {
+        max-width: calc(var(--ladra-ancho-visible, 100vw) - 32px);
+        max-height: calc(100dvh - var(--margen-mensajes) - 84px);
+      }
     `);
     const aplicar = () => {
-      const ventana = document.querySelector('[data-globo-aura]')?.shadowRoot;
-      if (!ventana) return false;
-      ventana.adoptedStyleSheets = [...ventana.adoptedStyleSheets, ajustes];
+      const globo = document.querySelector('[data-globo-aura]');
+      if (!globo?.shadowRoot) return false;
+      const sombra = globo.shadowRoot;
+      sombra.adoptedStyleSheets = [...sombra.adoptedStyleSheets, ajustes];
+
+      const cinta = document.querySelector('.ladra-tabbar');
+      const ajustarMargen = () => {
+        const { clientWidth, clientHeight } = document.documentElement;
+        globo.style.setProperty('--ladra-ancho-visible', `${clientWidth}px`);
+        const borde = cinta?.getBoundingClientRect();
+        if (borde?.height) {
+          globo.style.setProperty('--ladra-globo-abajo', `${Math.ceil(clientHeight - borde.top) + 12}px`);
+        } else {
+          globo.style.removeProperty('--ladra-globo-abajo');
+        }
+      };
+      ajustarMargen();
+      window.addEventListener('resize', ajustarMargen);
+      if (cinta && typeof ResizeObserver === 'function') new ResizeObserver(ajustarMargen).observe(cinta);
       return true;
     };
     if (aplicar()) return;
