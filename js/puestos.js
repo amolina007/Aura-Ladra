@@ -277,7 +277,7 @@
   const compartir = async (p) => {
     const url = urlPublica(p);
     try {
-      if (navigator.share) { await navigator.share({ title: p.nombre, text: `${p.nombre} · AuraLadra`, url }); return; }
+      if (navigator.share) { await navigator.share({ title: p.nombre, text: `${p.nombre} · Ladra`, url }); return; }
     } catch (e) { if (e?.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(url); decirSocial(p, 'Enlace copiado. Pégalo donde quieras compartirlo.', 'success'); }
     catch { window.prompt('Copia este enlace para compartir:', url); }

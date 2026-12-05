@@ -229,7 +229,7 @@
   const copyOrShareNotice = async (notice, feedback) => {
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'Aviso AuraLadra', text: notice });
+        await navigator.share({ title: 'Aviso Ladra', text: notice });
         setMessage(feedback, 'Aviso compartido.', 'success');
         return;
       }
@@ -1355,7 +1355,7 @@
     event.preventDefault();
     if (!currentSession?.user) return;
     if (!ownPublicProfile?.id) {
-      setMessage(bioMessage, 'Todavía no tienes perfil en AuraLadra. Publica tu alias en Red animal y vuelve aquí.', 'error');
+      setMessage(bioMessage, 'Todavía no tienes perfil en Ladra. Publica tu alias en Red animal y vuelve aquí.', 'error');
       return;
     }
     const biografia = bioForm.elements.biografia.value.trim() || null;
@@ -2884,7 +2884,7 @@
       return;
     }
     form.elements.cuerpo.value = '';
-    setMessage(message, 'Mensaje enviado. La otra persona lo verá en AuraLadra, sin teléfono ni correo de por medio.', 'success');
+    setMessage(message, 'Mensaje enviado. La otra persona lo verá en Ladra, sin teléfono ni correo de por medio.', 'success');
   });
 
   document.querySelector('[data-open-pet-connect]')?.addEventListener('click', () => {
@@ -3176,7 +3176,7 @@
     if (!sessionChip) return;
     const signedInNow = Boolean(session?.user);
     sessionChip.classList.toggle('on', signedInNow);
-    sessionChip.setAttribute('aria-label', signedInNow ? 'AuraLadra: menú de tu cuenta' : 'AuraLadra: iniciar sesión');
+    sessionChip.setAttribute('aria-label', signedInNow ? 'Ladra: menú de tu cuenta' : 'Ladra: iniciar sesión');
     sessionChip.title = signedInNow ? 'Tu cuenta' : 'Iniciar sesión';
     if (signedInNow && loginDialog?.open) loginDialog.close();
   }
@@ -3618,7 +3618,7 @@
           p_motivo: 'Reclamo falso comprobado.',
         });
         if (error) throw error;
-        setMessage(message, 'Cuenta marcada como baneada de forma permanente en AuraLadra.', 'success');
+        setMessage(message, 'Cuenta marcada como baneada de forma permanente en Ladra.', 'success');
       }
       if (resolveButton || banButton) await refreshWanted();
     } catch (error) {
