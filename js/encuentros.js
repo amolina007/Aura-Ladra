@@ -1,10 +1,13 @@
-// Encuentros en la Agenda. Usa las funciones del servidor de la migración
-// 20261010010000_encuentros.sql (aún NO aplicada en ningún entorno). Si el servidor no las tiene, el botón
-// queda desactivado y lo explica: no se simula ningún encuentro.
+// Encuentros de la Agenda de Ladra dev.
 (() => {
   'use strict';
   const root = document.querySelector('[data-cal]');
   if (!root || !window.auraLadraEventos) return;
+  const dev = ['dev.convergenciaaura.cl', 'dev.ladra.convergenciaaura.cl', 'dev--auraladra-convergencia-aura.netlify.app', 'localhost', '127.0.0.1'].includes(location.hostname);
+  if (!dev) {
+    root.querySelector('[data-enc-nuevo]').hidden = true;
+    return;
+  }
   const db = window.auraLadraDb;
   const $ = (s) => document.querySelector(s);
   const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
@@ -43,7 +46,7 @@
   };
 
   const responder = async (r, estado, personas = 1, animales = []) => {
-    const { error } = await db.rpc('responder_encuentro', { p_id: r.id, p_estado: estado, p_personas: personas, p_animales: animales });
+    const { error } = await db.rpc('responder_encuentro_dev', { p_id: r.id, p_estado: estado, p_personas: personas, p_animales: animales });
     return error;
   };
 
@@ -66,7 +69,7 @@
         acciones.push({ txt: confirmarCancelar === r.id ? 'Sí, cancelar encuentro' : 'Cancelar encuentro', cls: 'cal-link cal-eliminar', fn: async () => {
           if (confirmarCancelar !== r.id) { confirmarCancelar = r.id; window.auraLadraEventos.refrescar(); return; }
           confirmarCancelar = null;
-          const { error } = await db.rpc('cancelar_encuentro', { p_id: r.id, p_motivo: null });
+          const { error } = await db.rpc('cancelar_encuentro_dev', { p_id: r.id, p_motivo: null });
           aviso.textContent = error ? (error.message || 'No pudimos cancelar el encuentro.') : '';
           window.auraLadraEventos.refrescar();
         } });
@@ -83,7 +86,7 @@
 
   window.auraLadraEventos.fuente(async (desde, hasta) => {
     if (!db) { disponible = false; pintarEstado(); return []; }
-    const { data, error } = await db.rpc('encuentros_visibles', { p_desde: desde.toISOString(), p_hasta: hasta.toISOString() });
+    const { data, error } = await db.rpc('encuentros_visibles_dev', { p_desde: desde.toISOString(), p_hasta: hasta.toISOString() });
     if (error) { if (faltaBackend(error)) disponible = false; pintarEstado(); return []; }
     disponible = true; pintarEstado();
     return (data || []).map(comoEvento);
@@ -146,7 +149,7 @@
     const ids = [...formI.querySelectorAll('input[name="amigo"]:checked')].map((i) => i.value);
     if (!ids.length) { msgI.textContent = 'Elige al menos una amistad.'; return; }
     msgI.textContent = 'Enviando…';
-    const { data, error } = await db.rpc('invitar_a_encuentro', { p_id: invitando.id, p_usuarios: ids });
+    const { data, error } = await db.rpc('invitar_a_encuentro_dev', { p_id: invitando.id, p_usuarios: ids });
     if (error) { msgI.textContent = faltaBackend(error) ? MSG_NO : (error.message || 'No pudimos enviar las invitaciones.'); return; }
     dlgI.close();
     aviso.textContent = Number(data) ? `Invitaste a ${cuenta(Number(data), 'amistad', 'amistades')}.` : 'Esas amistades ya estaban invitadas.';
@@ -177,7 +180,12 @@
     const sel = $('[data-enc-lugares]');
     sel.replaceChildren(el('option', null, 'Otro punto de encuentro (lo escribo)'));
     sel.firstChild.value = '';
-    (window.auraLadraMapa?.lugares?.() || []).forEach((l) => { const o = el('option', null, l.nombre); o.value = l.id; sel.append(o); });
+    for (const lugar of window.auraLadraMapa?.lugares?.() || []) {
+      if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(lugar.id)) continue;
+      const option = el('option', null, lugar.nombre);
+      option.value = lugar.id;
+      sel.append(option);
+    }
     const hoy = new Date(); hoy.setDate(hoy.getDate() + 1);
     form.elements.fecha.value = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
     dlg.showModal?.() ?? dlg.setAttribute('open', '');
@@ -195,11 +203,11 @@
     if (termina && termina <= inicia) { msg.textContent = 'La hora de término debe ser después del inicio.'; return; }
     msg.textContent = 'Guardando…';
     if (editando) {
-      const { error: errE } = await db.rpc('actualizar_encuentro', { p_id: editando.id, p_titulo: titulo, p_descripcion: f.descripcion.value.trim() || null, p_condiciones: f.condiciones.value.trim() || null, p_necesidades_animal: f.necesidades.value.trim() || null, p_inicia_en: inicia.toISOString(), p_termina_en: termina ? termina.toISOString() : null, p_lugar_texto: f.lugar_texto.value.trim() || null });
+      const { error: errE } = await db.rpc('actualizar_encuentro_dev', { p_id: editando.id, p_titulo: titulo, p_descripcion: f.descripcion.value.trim() || null, p_condiciones: f.condiciones.value.trim() || null, p_necesidades_animal: f.necesidades.value.trim() || null, p_inicia_en: inicia.toISOString(), p_termina_en: termina ? termina.toISOString() : null, p_lugar_texto: f.lugar_texto.value.trim() || null });
       if (errE) { msg.textContent = faltaBackend(errE) ? MSG_NO : (errE.message || 'No pudimos guardar los cambios.'); return; }
       window.auraLadraEventos.elegirDia(f.fecha.value); dlg.close(); window.auraLadraEventos.refrescar(); return;
     }
-    const { error } = await db.rpc('crear_encuentro', {
+    const { error } = await db.rpc('crear_encuentro_dev', {
       p_tipo: f.tipo.value, p_titulo: titulo, p_inicia_en: inicia.toISOString(), p_termina_en: termina ? termina.toISOString() : null,
       p_lugar_id: f.lugar.value || null, p_lugar_texto: f.lugar_texto.value.trim() || null, p_visibilidad: f.visibilidad.value,
       p_descripcion: f.descripcion.value.trim() || null, p_condiciones: f.condiciones.value.trim() || null, p_necesidades_animal: f.necesidades.value.trim() || null,

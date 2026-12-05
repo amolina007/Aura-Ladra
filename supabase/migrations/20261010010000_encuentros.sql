@@ -1,5 +1,5 @@
 -- Encuentros (paseos, juntas de canil, jornadas de adopción, campañas, mantenimiento de estaciones).
--- Solo schema ladra. PREPARADA PARA REVISIÓN: no se ha ejecutado en producción ni en ninguna rama.
+-- Objetos de dev en el esquema ladra, separados de las funciones que carga el sitio de producción.
 --
 -- Mapa y Calendario leen el MISMO conjunto de encuentros. Visibilidad por ahora: 'publico' o 'privado'
 -- (la visibilidad 'grupo' llega con la migración de grupos). Un encuentro privado solo lo ven quien lo organiza
@@ -10,13 +10,13 @@
 
 do $$
 begin
-  if to_regprocedure('core.hay_bloqueo(uuid,uuid)') is null then
+  if to_regprocedure('core.hay_bloqueo(uuid,uuid)') is null or to_regprocedure('core.son_amigos(uuid,uuid)') is null then
     raise exception using errcode = '55000',
-      message = 'Faltan las migraciones de Convergencia Aura Core (bloqueos). Aplícalas antes de esta.';
+      message = 'Faltan funciones de bloqueos o amistades de Convergencia Aura Core.';
   end if;
 end $$;
 
-create table if not exists ladra.encuentros (
+create table if not exists ladra.encuentros_dev (
   id uuid primary key default gen_random_uuid(),
   organizador_id uuid not null references auth.users(id) on delete cascade,
   tipo text not null check (tipo in ('paseo', 'junta_canil', 'jornada_adopcion', 'campana', 'mantenimiento_estacion', 'otro')),
@@ -36,11 +36,11 @@ create table if not exists ladra.encuentros (
   check (lugar_id is not null or lugar_texto is not null),
   check (termina_en is null or termina_en > inicia_en)
 );
-create index if not exists encuentros_inicia_idx on ladra.encuentros (inicia_en);
-create index if not exists encuentros_organizador_idx on ladra.encuentros (organizador_id);
+create index if not exists encuentros_inicia_idx_dev on ladra.encuentros_dev (inicia_en);
+create index if not exists encuentros_organizador_idx_dev on ladra.encuentros_dev (organizador_id);
 
-create table if not exists ladra.encuentros_participantes (
-  encuentro_id uuid not null references ladra.encuentros(id) on delete cascade,
+create table if not exists ladra.encuentros_participantes_dev (
+  encuentro_id uuid not null references ladra.encuentros_dev(id) on delete cascade,
   usuario_id uuid not null references auth.users(id) on delete cascade,
   estado text not null default 'invitado' check (estado in ('invitado', 'confirmado', 'rechazado')),
   personas smallint not null default 1 check (personas between 1 and 10),
@@ -48,14 +48,14 @@ create table if not exists ladra.encuentros_participantes (
   actualizado_en timestamptz not null default now(),
   primary key (encuentro_id, usuario_id)
 );
-create index if not exists encuentros_participantes_usuario_idx on ladra.encuentros_participantes (usuario_id);
+create index if not exists encuentros_participantes_usuario_idx_dev on ladra.encuentros_participantes_dev (usuario_id);
 
-alter table ladra.encuentros enable row level security;
-alter table ladra.encuentros_participantes enable row level security;
-revoke all on ladra.encuentros, ladra.encuentros_participantes from public, anon, authenticated;
+alter table ladra.encuentros_dev enable row level security;
+alter table ladra.encuentros_participantes_dev enable row level security;
+revoke all on ladra.encuentros_dev, ladra.encuentros_participantes_dev from public, anon, authenticated;
 
 -- ¿Puede la persona ver este encuentro? Organiza, está invitada, o es público; y no hay bloqueo con quien organiza.
-create or replace function ladra.puede_ver_encuentro(p_id uuid, p_usuario uuid)
+create or replace function ladra.puede_ver_encuentro_dev(p_id uuid, p_usuario uuid)
 returns boolean
 language sql
 stable
@@ -63,19 +63,18 @@ security definer
 set search_path = pg_catalog
 as $$
   select exists (
-    select 1 from ladra.encuentros e
+    select 1 from ladra.encuentros_dev e
      where e.id = p_id
        and (e.organizador_id = p_usuario
             or (p_usuario is not null
                 and not core.hay_bloqueo(p_usuario, e.organizador_id)
                 and (e.visibilidad = 'publico'
-                     or exists (select 1 from ladra.encuentros_participantes p
-                                 where p.encuentro_id = e.id and p.usuario_id = p_usuario)))
-            or (p_usuario is null and e.visibilidad = 'publico'))
+                     or exists (select 1 from ladra.encuentros_participantes_dev p
+                                 where p.encuentro_id = e.id and p.usuario_id = p_usuario))))
   );
 $$;
 
-create or replace function ladra.crear_encuentro(
+create or replace function ladra.crear_encuentro_dev(
   p_tipo text, p_titulo text, p_inicia_en timestamptz, p_termina_en timestamptz default null,
   p_lugar_id uuid default null, p_lugar_texto text default null, p_visibilidad text default 'privado',
   p_descripcion text default null, p_condiciones text default null, p_necesidades_animal text default null)
@@ -94,10 +93,14 @@ begin
   if p_inicia_en is null or p_inicia_en < now() - interval '1 hour' then
     raise exception using errcode = '22023', message = 'La fecha del encuentro debe ser futura.';
   end if;
-  if p_lugar_id is not null and not exists (select 1 from ladra.lugares_publicos l where l.id = p_lugar_id and l.publicado) then
+  if p_lugar_id is not null and not exists (
+    select 1 from ladra.lugares_publicos l
+     where l.id = p_lugar_id and l.publicado and l.comuna = 'Maipú'
+       and l.latitud is not null and l.longitud is not null
+  ) then
     raise exception using errcode = '22023', message = 'Ese lugar no está disponible.';
   end if;
-  insert into ladra.encuentros (organizador_id, tipo, titulo, descripcion, condiciones, necesidades_animal,
+  insert into ladra.encuentros_dev (organizador_id, tipo, titulo, descripcion, condiciones, necesidades_animal,
                                 lugar_id, lugar_texto, inicia_en, termina_en, visibilidad)
   values (v_yo, p_tipo, btrim(p_titulo), nullif(btrim(p_descripcion), ''), nullif(btrim(p_condiciones), ''),
           nullif(btrim(p_necesidades_animal), ''), p_lugar_id, nullif(btrim(p_lugar_texto), ''),
@@ -106,7 +109,7 @@ begin
   return v_id;
 end $$;
 
-create or replace function ladra.actualizar_encuentro(
+create or replace function ladra.actualizar_encuentro_dev(
   p_id uuid, p_titulo text default null, p_descripcion text default null, p_condiciones text default null,
   p_necesidades_animal text default null, p_inicia_en timestamptz default null, p_termina_en timestamptz default null,
   p_lugar_texto text default null)
@@ -117,7 +120,7 @@ set search_path = pg_catalog
 as $$
 declare v_yo uuid := (select auth.uid());
 begin
-  update ladra.encuentros e set
+  update ladra.encuentros_dev e set
     titulo = coalesce(btrim(p_titulo), e.titulo),
     descripcion = coalesce(nullif(btrim(p_descripcion), ''), e.descripcion),
     condiciones = coalesce(nullif(btrim(p_condiciones), ''), e.condiciones),
@@ -132,7 +135,7 @@ begin
   end if;
 end $$;
 
-create or replace function ladra.cancelar_encuentro(p_id uuid, p_motivo text default null)
+create or replace function ladra.cancelar_encuentro_dev(p_id uuid, p_motivo text default null)
 returns void
 language plpgsql
 security definer
@@ -140,7 +143,7 @@ set search_path = pg_catalog
 as $$
 declare v_yo uuid := (select auth.uid());
 begin
-  update ladra.encuentros e set estado = 'cancelado', motivo_cancelacion = nullif(btrim(p_motivo), ''), actualizado_en = now()
+  update ladra.encuentros_dev e set estado = 'cancelado', motivo_cancelacion = nullif(btrim(p_motivo), ''), actualizado_en = now()
    where e.id = p_id and e.organizador_id = v_yo and e.estado = 'programado';
   if not found then
     raise exception using errcode = '42501', message = 'Solo quien organiza puede cancelar un encuentro programado.';
@@ -148,7 +151,7 @@ begin
 end $$;
 
 -- Quien organiza invita a sus AMISTADES (amistad aceptada en Core), también en encuentros públicos. Devuelve cuántas invitaciones nuevas se crearon.
-create or replace function ladra.invitar_a_encuentro(p_id uuid, p_usuarios uuid[])
+create or replace function ladra.invitar_a_encuentro_dev(p_id uuid, p_usuarios uuid[])
 returns integer
 language plpgsql
 security definer
@@ -158,13 +161,13 @@ declare
   v_yo uuid := (select auth.uid());
   v_n integer;
 begin
-  if not exists (select 1 from ladra.encuentros where id = p_id and organizador_id = v_yo and estado = 'programado') then
+  if not exists (select 1 from ladra.encuentros_dev where id = p_id and organizador_id = v_yo and estado = 'programado') then
     raise exception using errcode = '42501', message = 'Solo quien organiza puede invitar a un encuentro programado.';
   end if;
   if p_usuarios is null or cardinality(p_usuarios) > 50 then
     raise exception using errcode = '22023', message = 'Invita hasta 50 personas por vez.';
   end if;
-  insert into ladra.encuentros_participantes (encuentro_id, usuario_id)
+  insert into ladra.encuentros_participantes_dev (encuentro_id, usuario_id)
     select p_id, u from unnest(p_usuarios) as u
      where u <> v_yo and exists (select 1 from auth.users x where x.id = u)
        and core.son_amigos(v_yo, u)        -- solo amistades: no se invita a desconocidos
@@ -175,7 +178,7 @@ begin
 end $$;
 
 -- Responder: confirmar (con personas y mascotas propias) o rechazar. En un encuentro público cualquiera puede confirmar.
-create or replace function ladra.responder_encuentro(
+create or replace function ladra.responder_encuentro_dev(
   p_id uuid, p_estado text, p_personas smallint default 1, p_animales uuid[] default '{}')
 returns void
 language plpgsql
@@ -195,8 +198,8 @@ begin
   if p_estado not in ('confirmado', 'rechazado') then
     raise exception using errcode = '22023', message = 'Respuesta no válida.';
   end if;
-  select organizador_id, visibilidad, estado, inicia_en into v_org, v_vis, v_est, v_inicio from ladra.encuentros where id = p_id;
-  if not found or not ladra.puede_ver_encuentro(p_id, v_yo) then
+  select organizador_id, visibilidad, estado, inicia_en into v_org, v_vis, v_est, v_inicio from ladra.encuentros_dev where id = p_id;
+  if not found or not ladra.puede_ver_encuentro_dev(p_id, v_yo) then
     raise exception using errcode = 'P0002', message = 'Ese encuentro no está disponible.';
   end if;
   if v_est <> 'programado' then
@@ -209,7 +212,7 @@ begin
                                  where h.animal_id = a and p.usuario_id = v_yo)) then
     raise exception using errcode = '42501', message = 'Solo puedes llevar tus propias mascotas.';
   end if;
-  insert into ladra.encuentros_participantes (encuentro_id, usuario_id, estado, personas, animales)
+  insert into ladra.encuentros_participantes_dev (encuentro_id, usuario_id, estado, personas, animales)
   values (p_id, v_yo, p_estado, case when p_estado = 'confirmado' then greatest(p_personas, 1) else 1 end,
           case when p_estado = 'confirmado' then p_animales else '{}' end)
   on conflict (encuentro_id, usuario_id) do update
@@ -217,8 +220,8 @@ begin
 end $$;
 
 -- Encuentros visibles entre dos fechas (para Calendario y Mapa). No devuelve nombres de participantes:
--- solo totales. «mi_estado» es la respuesta de quien consulta. Sin sesión: solo públicos.
-create or replace function ladra.encuentros_visibles(p_desde timestamptz, p_hasta timestamptz)
+-- solo totales. «mi_estado» es la respuesta de quien consulta. Sin sesión: lista vacía.
+create or replace function ladra.encuentros_visibles_dev(p_desde timestamptz, p_hasta timestamptz)
 returns table (
   id uuid, tipo text, titulo text, descripcion text, condiciones text, necesidades_animal text,
   lugar_id uuid, lugar_texto text, inicia_en timestamptz, termina_en timestamptz,
@@ -237,25 +240,25 @@ begin
   return query
     select e.id, e.tipo, e.titulo, e.descripcion, e.condiciones, e.necesidades_animal, e.lugar_id, e.lugar_texto,
            e.inicia_en, e.termina_en, e.visibilidad, e.estado, (e.organizador_id = v_yo),
-           (select p.estado from ladra.encuentros_participantes p where p.encuentro_id = e.id and p.usuario_id = v_yo),
-           coalesce((select sum(p.personas) from ladra.encuentros_participantes p where p.encuentro_id = e.id and p.estado = 'confirmado'), 0)::bigint,
-           coalesce((select sum(cardinality(p.animales)) from ladra.encuentros_participantes p where p.encuentro_id = e.id and p.estado = 'confirmado'), 0)::bigint
-      from ladra.encuentros e
+           (select p.estado from ladra.encuentros_participantes_dev p where p.encuentro_id = e.id and p.usuario_id = v_yo),
+           coalesce((select sum(p.personas) from ladra.encuentros_participantes_dev p where p.encuentro_id = e.id and p.estado = 'confirmado'), 0)::bigint,
+           coalesce((select sum(cardinality(p.animales)) from ladra.encuentros_participantes_dev p where p.encuentro_id = e.id and p.estado = 'confirmado'), 0)::bigint
+      from ladra.encuentros_dev e
      where e.inicia_en >= p_desde and e.inicia_en < p_hasta
-       and ladra.puede_ver_encuentro(e.id, v_yo)
+       and ladra.puede_ver_encuentro_dev(e.id, v_yo)
      order by e.inicia_en;
 end $$;
 
-revoke all on function ladra.puede_ver_encuentro(uuid, uuid) from public, anon, authenticated;
-revoke all on function ladra.crear_encuentro(text, text, timestamptz, timestamptz, uuid, text, text, text, text, text) from public, anon, authenticated;
-revoke all on function ladra.actualizar_encuentro(uuid, text, text, text, text, timestamptz, timestamptz, text) from public, anon, authenticated;
-revoke all on function ladra.cancelar_encuentro(uuid, text) from public, anon, authenticated;
-revoke all on function ladra.invitar_a_encuentro(uuid, uuid[]) from public, anon, authenticated;
-revoke all on function ladra.responder_encuentro(uuid, text, smallint, uuid[]) from public, anon, authenticated;
-revoke all on function ladra.encuentros_visibles(timestamptz, timestamptz) from public, anon, authenticated;
-grant execute on function ladra.crear_encuentro(text, text, timestamptz, timestamptz, uuid, text, text, text, text, text) to authenticated, service_role;
-grant execute on function ladra.actualizar_encuentro(uuid, text, text, text, text, timestamptz, timestamptz, text) to authenticated, service_role;
-grant execute on function ladra.cancelar_encuentro(uuid, text) to authenticated, service_role;
-grant execute on function ladra.invitar_a_encuentro(uuid, uuid[]) to authenticated, service_role;
-grant execute on function ladra.responder_encuentro(uuid, text, smallint, uuid[]) to authenticated, service_role;
-grant execute on function ladra.encuentros_visibles(timestamptz, timestamptz) to authenticated, anon, service_role;
+revoke all on function ladra.puede_ver_encuentro_dev(uuid, uuid) from public, anon, authenticated;
+revoke all on function ladra.crear_encuentro_dev(text, text, timestamptz, timestamptz, uuid, text, text, text, text, text) from public, anon, authenticated;
+revoke all on function ladra.actualizar_encuentro_dev(uuid, text, text, text, text, timestamptz, timestamptz, text) from public, anon, authenticated;
+revoke all on function ladra.cancelar_encuentro_dev(uuid, text) from public, anon, authenticated;
+revoke all on function ladra.invitar_a_encuentro_dev(uuid, uuid[]) from public, anon, authenticated;
+revoke all on function ladra.responder_encuentro_dev(uuid, text, smallint, uuid[]) from public, anon, authenticated;
+revoke all on function ladra.encuentros_visibles_dev(timestamptz, timestamptz) from public, anon, authenticated;
+grant execute on function ladra.crear_encuentro_dev(text, text, timestamptz, timestamptz, uuid, text, text, text, text, text) to authenticated, service_role;
+grant execute on function ladra.actualizar_encuentro_dev(uuid, text, text, text, text, timestamptz, timestamptz, text) to authenticated, service_role;
+grant execute on function ladra.cancelar_encuentro_dev(uuid, text) to authenticated, service_role;
+grant execute on function ladra.invitar_a_encuentro_dev(uuid, uuid[]) to authenticated, service_role;
+grant execute on function ladra.responder_encuentro_dev(uuid, text, smallint, uuid[]) to authenticated, service_role;
+grant execute on function ladra.encuentros_visibles_dev(timestamptz, timestamptz) to authenticated, anon, service_role;
