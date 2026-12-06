@@ -35,8 +35,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Cloe",
-        "evidencia": "Ella es la Cloe (revisado visualmente en el afiche)"
+        "evidencia": "Ella es la Cloe (revisado visualmente en el afiche)",
+        "nombre": "Cloe"
       }
     ],
     "recorte_sha256": "5a25193bdd8ee5e8fc08124d7f74ec6412d92338b5e93893241a41c0daaf3120"
@@ -944,13 +944,13 @@
     "tipo_aviso": {
       "valor": "reencuentro",
       "descripcion_sha256": "83e9a3bf288377f3ab996be4fef4bdd378653de5743ac8cd727eb96389505e89",
-      "motivo": "Descripción revisada: distingue búsqueda de mascota, hallazgo o avistamiento y avisos de cierre; no atribuye propiedad al autor."
+      "motivo": "La actualización anuncia explícitamente que la familia fue encontrada."
     },
     "segmentacion": {
       "original_sha256": "8cefd32ca5c1dbfc17739ef879630911e9ad47bc001dbdc6897e49cadda8ab6f",
       "imagen_sha256": "fb74868a4d1b541b3d36be8a2ef39904e1867385a21957503efc7d7334b29bae",
       "estado": "rechazada",
-      "motivo": "La comparación con el original no permite confirmar una silueta íntegra y limpia: se prefiere recorte rectangular real o revisión pendiente."
+      "motivo": "El cuerpo queda cortado parcialmente en la máscara."
     }
   },
   "969dea71-9a1a-55f0-ad4a-31b196d22524": {
@@ -1126,6 +1126,21 @@
       "imagen_sha256": "526b15e1d68d50e41d44e33d0e03b27e34554ff2c3b3c6063e8fa92118fe7576",
       "estado": "rechazada",
       "motivo": "Texto, fondo residual, baja definición o partes ausentes; mostrar afiche original."
+    },
+    "afiche_recortado": {
+      "encuadre": [
+        0.18,
+        0.001,
+        0.82,
+        0.34
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "497f587cffb07e3806476196558c7de2fbb2e62a239bc03b08fe9c98f569f5b6"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "34b80a2b4a74da3d6148055673d048f76b805b986000f86cbc0e36223820457d",
+      "motivo": "El afiche busca al gato Taz y pide información para que vuelva a su hogar.",
+      "valor": "perdida"
     }
   },
   "d23aa0bd-d109-593c-92b1-f3e82a93f7a4": {
@@ -1134,6 +1149,16 @@
       "imagen_sha256": "526b15e1d68d50e41d44e33d0e03b27e34554ff2c3b3c6063e8fa92118fe7576",
       "estado": "rechazada",
       "motivo": "Texto, fondo residual, baja definición o partes ausentes; mostrar afiche original."
+    },
+    "afiche_recortado": {
+      "encuadre": [
+        0.18,
+        0.001,
+        0.82,
+        0.34
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "497f587cffb07e3806476196558c7de2fbb2e62a239bc03b08fe9c98f569f5b6"
     }
   },
   "9f6a2d4e-bc15-5559-b3ca-19e0f421a47e": {
@@ -1984,8 +2009,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "León",
-        "evidencia": "Nombre León visible en afiche; mismas fotos y teléfono +56 9 9812 1632 en ambas publicaciones."
+        "evidencia": "Nombre León visible en afiche; mismas fotos y teléfono +56 9 9812 1632 en ambas publicaciones.",
+        "nombre": "León"
       }
     ]
   },
@@ -2162,8 +2187,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "León",
-        "evidencia": "Nombre León visible en afiche; mismas fotos y teléfono +56 9 9812 1632 en ambas publicaciones."
+        "evidencia": "Nombre León visible en afiche; mismas fotos y teléfono +56 9 9812 1632 en ambas publicaciones.",
+        "nombre": "León"
       }
     ]
   },
@@ -2316,8 +2341,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Moshi",
-        "evidencia": "Descripción explícita: responde al nombre de moshi."
+        "evidencia": "Descripción explícita: responde al nombre de moshi.",
+        "nombre": "Moshi"
       }
     ]
   },
@@ -2418,8 +2443,7 @@
     "tipo_aviso": {
       "valor": "reencuentro",
       "descripcion_sha256": "d81f895c4ee366812ac51e4646b4a435e3a859ca226e5b31863cb875692b43a1",
-      "evidencia": "ENCONTRADA \n\nSe perdió mi perrita Mía \n\nEs viejita y muy tímida, tiene pelaje blanco y en el lomo tiene una línea cafecita \n\nPorfavor si la ven me pueden avisar al número ±569 6701 1802",
-      "motivo": "Revisión de la descripción y, cuando corresponde, del afiche completo; no se atribuye propiedad a quien publica."
+      "motivo": "El aviso actualizado comienza con ENCONTRADA."
     }
   },
   "6829602b-7b3b-5752-845c-c81c07835389": {
@@ -2494,8 +2518,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Snoopy",
-        "evidencia": "Afiches muestran Snoopy, misma fotografía de bullterrier blanco y negro y teléfono 969089096; texto del tercer reporte coincide."
+        "evidencia": "Afiches muestran Snoopy, misma fotografía de bullterrier blanco y negro y teléfono 969089096; texto del tercer reporte coincide.",
+        "nombre": "Snoopy"
       }
     ]
   },
@@ -2543,8 +2567,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Snoopy",
-        "evidencia": "Afiches muestran Snoopy, misma fotografía de bullterrier blanco y negro y teléfono 969089096; texto del tercer reporte coincide."
+        "evidencia": "Afiches muestran Snoopy, misma fotografía de bullterrier blanco y negro y teléfono 969089096; texto del tercer reporte coincide.",
+        "nombre": "Snoopy"
       }
     ]
   },
@@ -2569,8 +2593,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Snoopy",
-        "evidencia": "Afiches muestran Snoopy, misma fotografía de bullterrier blanco y negro y teléfono 969089096; texto del tercer reporte coincide."
+        "evidencia": "Afiches muestran Snoopy, misma fotografía de bullterrier blanco y negro y teléfono 969089096; texto del tercer reporte coincide.",
+        "nombre": "Snoopy"
       }
     ]
   },
@@ -2757,8 +2781,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Cloid",
-        "evidencia": "Nombre explícito en descripción o afiche, revisado visualmente."
+        "evidencia": "Nombre explícito en descripción o afiche, revisado visualmente.",
+        "nombre": "Cloid"
       }
     ]
   },
@@ -2867,8 +2891,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Michu",
-        "evidencia": "Nombre explícito en descripción o afiche, revisado visualmente."
+        "evidencia": "Nombre explícito en descripción o afiche, revisado visualmente.",
+        "nombre": "Michu"
       }
     ]
   },
@@ -2909,8 +2933,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Cloid",
-        "evidencia": "Nombre explícito en descripción o afiche, revisado visualmente."
+        "evidencia": "Nombre explícito en descripción o afiche, revisado visualmente.",
+        "nombre": "Cloid"
       }
     ]
   },
@@ -2951,16 +2975,15 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Tarzan",
-        "evidencia": "Nombre explícito en descripción o afiche, revisado visualmente."
+        "evidencia": "Nombre explícito en descripción o afiche, revisado visualmente.",
+        "nombre": "Tarzan"
       }
     ]
   },
   "f7bd528e-9924-5efd-8bc3-3f6e4baf19ec": {
     "exclusion": {
       "descripcion_sha256": "185d03de5a88a98602d79ffa4d76b1dbc27ef563a87aadc1ffb1a042012b479e",
-      "original_sha256": "da1794b0474c0f7bd00ae54a4a69a79d5411abcad983d103dfae3b44e973585f",
-      "motivo": "Af iche y descripción indican Noviciado con Ruta 68, Pudahuel; fuera de la comuna requerida."
+      "motivo": "El afiche ubica el extravío en Noviciado, Pudahuel."
     },
     "segmentacion": {
       "original_sha256": "da1794b0474c0f7bd00ae54a4a69a79d5411abcad983d103dfae3b44e973585f",
@@ -2995,8 +3018,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Cloid",
-        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente."
+        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente.",
+        "nombre": "Cloid"
       }
     ]
   },
@@ -3039,8 +3062,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Fiona",
-        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente."
+        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente.",
+        "nombre": "Fiona"
       }
     ],
     "afiche_recortado": {
@@ -3098,8 +3121,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Roma",
-        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente."
+        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente.",
+        "nombre": "Roma"
       }
     ]
   },
@@ -3160,8 +3183,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Cloid",
-        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente."
+        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente.",
+        "nombre": "Cloid"
       }
     ]
   },
@@ -3191,8 +3214,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Cloid",
-        "evidencia": "Nombre explícito en texto o afiche comparado visualmente."
+        "evidencia": "Nombre explícito en texto o afiche comparado visualmente.",
+        "nombre": "Cloid"
       }
     ]
   },
@@ -3263,8 +3286,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Mocka y Shebu",
-        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente."
+        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente.",
+        "nombre": "Mocka y Shebu"
       }
     ],
     "fecha_extravio": {
@@ -3294,8 +3317,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Cloid",
-        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente."
+        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente.",
+        "nombre": "Cloid"
       }
     ]
   },
@@ -3320,8 +3343,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Cloid",
-        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente."
+        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente.",
+        "nombre": "Cloid"
       }
     ]
   },
@@ -3392,8 +3415,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Cloid",
-        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente."
+        "evidencia": "Nombre explícito en descripción o afiche, cotejado visualmente.",
+        "nombre": "Cloid"
       }
     ]
   },
@@ -3509,8 +3532,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Cloid",
-        "evidencia": "Nombre explícito en descripción."
+        "evidencia": "Nombre explícito en descripción.",
+        "nombre": "Cloid"
       }
     ]
   },
@@ -3540,8 +3563,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Nami",
-        "evidencia": "Nombre explícito en texto o afiche comparado visualmente."
+        "evidencia": "Nombre explícito en texto o afiche comparado visualmente.",
+        "nombre": "Nami"
       }
     ]
   },
@@ -3612,8 +3635,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Angela",
-        "evidencia": "Nombre explícito en texto o afiche comparado visualmente."
+        "evidencia": "Nombre explícito en texto o afiche comparado visualmente.",
+        "nombre": "Angela"
       }
     ]
   },
@@ -3753,8 +3776,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Charol",
-        "evidencia": "Nombre explícito en texto o afiche comparado visualmente."
+        "evidencia": "Nombre explícito en texto o afiche comparado visualmente.",
+        "nombre": "Charol"
       }
     ]
   },
@@ -3797,8 +3820,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Luna",
-        "evidencia": "Nombre explícito en texto o afiche comparado visualmente."
+        "evidencia": "Nombre explícito en texto o afiche comparado visualmente.",
+        "nombre": "Luna"
       }
     ],
     "afiche_recortado": {
@@ -3903,8 +3926,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Cloid",
-        "evidencia": "Nombre explícito en texto o afiche comparado visualmente."
+        "evidencia": "Nombre explícito en texto o afiche comparado visualmente.",
+        "nombre": "Cloid"
       }
     ]
   },
@@ -3934,8 +3957,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Cloid",
-        "evidencia": "Nombre explícito en texto o afiche comparado visualmente."
+        "evidencia": "Nombre explícito en texto o afiche comparado visualmente.",
+        "nombre": "Cloid"
       }
     ]
   },
@@ -3976,8 +3999,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Waffle",
-        "evidencia": "Nombre leído en el afiche o descripción original."
+        "evidencia": "Nombre leído en el afiche o descripción original.",
+        "nombre": "Waffle"
       }
     ],
     "fecha_extravio": {
@@ -4013,8 +4036,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Dulcita",
-        "evidencia": "Nombre leído en el afiche o descripción original."
+        "evidencia": "Nombre leído en el afiche o descripción original.",
+        "nombre": "Dulcita"
       }
     ]
   },
@@ -4187,8 +4210,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Waffle",
-        "evidencia": "Nombre explícito en afiche revisado."
+        "evidencia": "Nombre explícito en afiche revisado.",
+        "nombre": "Waffle"
       }
     ],
     "contactos_afiche": {
@@ -4266,8 +4289,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Kevin",
-        "evidencia": "Nombre explícito en descripción y afiche revisado."
+        "evidencia": "Nombre explícito en descripción y afiche revisado.",
+        "nombre": "Kevin"
       }
     ]
   },
@@ -4683,8 +4706,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Tigger",
-        "evidencia": "Nombre explícito en descripción revisada."
+        "evidencia": "Nombre explícito en descripción revisada.",
+        "nombre": "Tigger"
       }
     ],
     "fecha_extravio_estimacion": {
@@ -4769,8 +4792,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Kakashi",
-        "evidencia": "Nombre explícito en descripción revisada."
+        "evidencia": "Nombre explícito en descripción revisada.",
+        "nombre": "Kakashi"
       }
     ],
     "fecha_extravio_estimacion": {
@@ -4801,8 +4824,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Roma",
-        "evidencia": "Nombre explícito en descripción revisada."
+        "evidencia": "Nombre explícito en descripción revisada.",
+        "nombre": "Roma"
       }
     ],
     "fecha_extravio_estimacion": {
@@ -5012,13 +5035,13 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Lucy",
-        "evidencia": "Nombre explícito en texto y afiche completo revisado."
+        "evidencia": "Nombre explícito en texto y afiche completo revisado.",
+        "nombre": "Lucy"
       },
       {
         "etiqueta": "Contacto del afiche",
-        "nombre": "Giselle Aravena",
-        "evidencia": "Contacto: Giselle Aravena, en afiche original; no se infiere propiedad."
+        "evidencia": "Contacto: Giselle Aravena, en afiche original; no se infiere propiedad.",
+        "nombre": "Giselle Aravena"
       }
     ],
     "contactos_afiche": {
@@ -5100,8 +5123,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Bianca",
-        "evidencia": "Nombre explícito en texto y afiche completo revisado."
+        "evidencia": "Nombre explícito en texto y afiche completo revisado.",
+        "nombre": "Bianca"
       }
     ],
     "contactos_afiche": {
@@ -5241,8 +5264,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Pantruquito",
-        "evidencia": "Nombre explícito del texto o afiche revisado."
+        "evidencia": "Nombre explícito del texto o afiche revisado.",
+        "nombre": "Pantruquito"
       }
     ]
   },
@@ -5295,8 +5318,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Oliver",
-        "evidencia": "Nombre explícito del texto o afiche revisado."
+        "evidencia": "Nombre explícito del texto o afiche revisado.",
+        "nombre": "Oliver"
       }
     ]
   },
@@ -5326,8 +5349,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Mocka y Shebu",
-        "evidencia": "Nombre explícito del texto o afiche revisado."
+        "evidencia": "Nombre explícito del texto o afiche revisado.",
+        "nombre": "Mocka y Shebu"
       }
     ]
   },
@@ -5549,8 +5572,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Mara",
-        "evidencia": "Nombre explícito del texto o afiche revisado."
+        "evidencia": "Nombre explícito del texto o afiche revisado.",
+        "nombre": "Mara"
       }
     ]
   },
@@ -5574,8 +5597,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Mara",
-        "evidencia": "Nombre explícito del texto o afiche revisado."
+        "evidencia": "Nombre explícito del texto o afiche revisado.",
+        "nombre": "Mara"
       }
     ]
   },
@@ -5673,8 +5696,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Pantruquito",
-        "evidencia": "Nombre explícito del texto o afiche revisado."
+        "evidencia": "Nombre explícito del texto o afiche revisado.",
+        "nombre": "Pantruquito"
       }
     ]
   },
@@ -5698,8 +5721,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Coco",
-        "evidencia": "Nombre explícito del texto o afiche revisado."
+        "evidencia": "Nombre explícito del texto o afiche revisado.",
+        "nombre": "Coco"
       }
     ]
   },
@@ -5723,8 +5746,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Coco",
-        "evidencia": "Nombre explícito del texto o afiche revisado."
+        "evidencia": "Nombre explícito del texto o afiche revisado.",
+        "nombre": "Coco"
       }
     ]
   },
@@ -5963,8 +5986,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Mapache",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Mapache"
       }
     ]
   },
@@ -5995,8 +6018,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Mapache",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Mapache"
       }
     ]
   },
@@ -6052,8 +6075,7 @@
     "tipo_aviso": {
       "valor": "reencuentro",
       "descripcion_sha256": "b46770e322254ec86bc9aa5b59b90cefe66f2182b3bc01c488cf2f206e6d850e",
-      "evidencia": "Encontrada moiza 💖💖",
-      "motivo": "Revisión de la descripción y, cuando corresponde, del afiche completo; no se atribuye propiedad a quien publica."
+      "motivo": "La actualización indica que Moiza ya fue encontrada."
     }
   },
   "52d45884-4ffe-52b0-a3e0-975acaab91bf": {
@@ -6411,8 +6433,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Luna",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Luna"
       }
     ],
     "fecha_extravio": {
@@ -6451,8 +6473,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Luna",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Luna"
       }
     ],
     "fecha_extravio": {
@@ -6472,8 +6494,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Luna",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Luna"
       }
     ],
     "fecha_extravio": {
@@ -6499,8 +6521,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Luna",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Luna"
       }
     ],
     "fecha_extravio": {
@@ -6525,8 +6547,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Luna",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Luna"
       }
     ],
     "fecha_extravio": {
@@ -6598,8 +6620,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Diana",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Diana"
       }
     ],
     "fecha_extravio": {
@@ -6625,8 +6647,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Diana",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Diana"
       }
     ],
     "fecha_extravio": {
@@ -6652,8 +6674,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Diana",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Diana"
       }
     ],
     "fecha_extravio": {
@@ -6679,8 +6701,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Diana",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Diana"
       }
     ],
     "fecha_extravio": {
@@ -6707,7 +6729,6 @@
       "motivo": "Encuadre rectangular de píxeles originales, cercano a la mascota y fuera de todo el sello. Se conserva el contexto real y cualquier oclusión; no se borran ni reconstruyen rasgos."
     }
   },
-  "dbad96a9-3693-5cb7-aef5-4cc16be6066a": {},
   "fd0c03e2-1258-583a-852b-839588b2b68c": {
     "segmentacion": {
       "original_sha256": "4098800e6d70b700c2393898f4550eb9a06483cc1449310a5a97fd1c3a9432df",
@@ -6766,6 +6787,20 @@
       "imagen_sha256": "e129b8a40cadc35d8ab4f3e7f21c56da4db573821c6962d8d5f4b557b85954b8",
       "estado": "rechazada",
       "motivo": "La máscara conserva texto o parte del sello; no debe publicarse como silueta."
+    },
+    "afiche_recortado": {
+      "encuadre": [
+        0,
+        0.1,
+        0.96,
+        0.81
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "e71cd6e710fcd39f738300428d5cac5e6f4496e918f18a94dd465ea23520af67"
+    },
+    "exclusion": {
+      "descripcion_sha256": "8fc25a8be7c67eb16d7cd20cdfc3dde0d23200539b505c973ae5491e0b2f2e91",
+      "motivo": "La descripción solicita hogares definitivos o temporales para cachorros abandonados; es una difusión de adopción."
     }
   },
   "0bd51e0a-a1bd-51f1-87a9-a699958a7c56": {
@@ -6808,8 +6843,7 @@
     },
     "exclusion": {
       "descripcion_sha256": "0ba6cb0bed1cb9cd359cad7d292a3997a7096484ec9661f62de1960e972e12d5",
-      "original_sha256": "edcc240f6c4b8ada0e5be4d39a6a20a4f528d923e8f576026fc6d9c085edfcc8",
-      "motivo": "La descripción ubica actualmente a la mascota en un refugio de Pedro Aguirre Cerda, fuera de la comuna solicitada."
+      "motivo": "El afiche busca adopción y no corresponde a una mascota extraviada."
     }
   },
   "d73e1aba-521a-5986-91ec-9f766cceaad9": {
@@ -6818,6 +6852,10 @@
       "imagen_sha256": "ee1c5b228d6d7743f65314cd6d0230f8f6aaeacd2d32ba1347bd19702c24688e",
       "estado": "rechazada",
       "motivo": "La máscara conserva texto o parte del sello; no debe publicarse como silueta."
+    },
+    "exclusion": {
+      "descripcion_sha256": "ef5fc1992554d68a7e590d0b982f7094c35f810dc2718e83f90906f319555d46",
+      "motivo": "Difusión de adopción de cachorros abandonados, sin búsqueda por extravío."
     }
   },
   "fdb66ab6-ef96-567a-9ea3-844dc432aa1d": {
@@ -6882,7 +6920,12 @@
       "motivo": "Encuadre rectangular de píxeles originales, cercano a la mascota y fuera de todo el sello. Se conserva el contexto real y cualquier oclusión; no se borran ni reconstruyen rasgos."
     }
   },
-  "8c1119da-8b02-596d-a1d6-8824e5492560": {},
+  "8c1119da-8b02-596d-a1d6-8824e5492560": {
+    "exclusion": {
+      "descripcion_sha256": "ccdc3163640fe2198aa181be3ff55fc43ce2e42721099af81bde5d27195eea79",
+      "motivo": "Rescate de una paloma silvestre; la descripción no corresponde a una mascota."
+    }
+  },
   "3874007e-55db-568c-913f-121f4df3b0db": {
     "segmentacion": {
       "original_sha256": "9ec071fc97753f2e2d6c1a9ca0ee7e9a7bec7b8321bd63158ab2a9eef2fae4a9",
@@ -6922,8 +6965,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Floky",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Floky"
       }
     ],
     "fecha_extravio": {
@@ -6959,8 +7002,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Floky",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Floky"
       }
     ],
     "fecha_extravio": {
@@ -6977,7 +7020,6 @@
       "motivo": "Comparada visualmente con el original completo: conserva los rasgos y las partes visibles del animal; no se observa sello, texto ni fondo residual."
     }
   },
-  "357f08d4-947a-5af0-9aef-3051f2be8310": {},
   "8c8f95f5-7922-5fb2-8020-c35fb3876ced": {
     "segmentacion": {
       "original_sha256": "64483d9d5c67eaf7ce95609ef291ee3fa81d288a5934a710fafd710ec37f6807",
@@ -6997,8 +7039,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Rufina",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Rufina"
       }
     ]
   },
@@ -7047,8 +7089,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Rolfi",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Rolfi"
       }
     ]
   },
@@ -7115,8 +7157,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Rolfi",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Rolfi"
       }
     ]
   },
@@ -7131,8 +7173,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Rolfi",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Rolfi"
       }
     ]
   },
@@ -7147,8 +7189,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Rolfi",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Rolfi"
       }
     ]
   },
@@ -7163,8 +7205,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Rolfi",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Rolfi"
       }
     ]
   },
@@ -7179,8 +7221,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Rolfi",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Rolfi"
       }
     ]
   },
@@ -7195,8 +7237,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Dulcecito",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Dulcecito"
       }
     ]
   },
@@ -7211,8 +7253,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Dulcecito",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Dulcecito"
       }
     ]
   },
@@ -7227,8 +7269,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Dulcecito",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Dulcecito"
       }
     ]
   },
@@ -7243,8 +7285,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Dulcecito",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Dulcecito"
       }
     ]
   },
@@ -7277,8 +7319,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Lou",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Lou"
       }
     ]
   },
@@ -7293,8 +7335,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Lou",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Lou"
       }
     ]
   },
@@ -7309,8 +7351,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Lou",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Lou"
       }
     ]
   },
@@ -7333,8 +7375,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Rolfi",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Rolfi"
       }
     ]
   },
@@ -7349,8 +7391,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Rolfi",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Rolfi"
       }
     ]
   },
@@ -7423,8 +7465,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Apolo",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Apolo"
       }
     ],
     "fecha_extravio": {
@@ -7433,7 +7475,6 @@
       "evidencia": "Afiche y descripción: Se perdió el 25 de Octubre."
     }
   },
-  "5231fdcc-625c-53aa-8dd1-af35bd5185dc": {},
   "0deea600-ec16-5bf4-894a-b4bc65424389": {
     "segmentacion": {
       "original_sha256": "f0073e986274cf9247dcee9a4ce19ce6e8024d5da67053210c564ffcc2b0fe3c",
@@ -7455,8 +7496,8 @@
     "nombres": [
       {
         "etiqueta": "Nombre de la mascota",
-        "nombre": "Bambi",
-        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía."
+        "evidencia": "Nombre explícito en la descripción o en el afiche completo, revisado junto con la fotografía.",
+        "nombre": "Bambi"
       }
     ]
   },
@@ -7561,7 +7602,7 @@
       "original_sha256": "3df9c29606d2ecac72b5b8a5456891a67e8d565b7f5078318a9a94d6b11b9791",
       "imagen_sha256": "3f77582df9175134b283fb3def8b0265233b477beaa3882ada6cdf4280837d05",
       "estado": "aprobada",
-      "motivo": "Silueta comparada con el original; rasgos visibles conservados y sin sello ni texto del afiche."
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello."
     }
   },
   "ad2cffea-dc6c-5624-bdd1-1ce7247fedfb": {
@@ -7569,7 +7610,7 @@
       "original_sha256": "3df9c29606d2ecac72b5b8a5456891a67e8d565b7f5078318a9a94d6b11b9791",
       "imagen_sha256": "3f77582df9175134b283fb3def8b0265233b477beaa3882ada6cdf4280837d05",
       "estado": "aprobada",
-      "motivo": "Silueta comparada con el original; rasgos visibles conservados y sin sello ni texto del afiche."
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello."
     }
   },
   "b1be96fe-c349-5799-ad88-4418ec9f7bbf": {
@@ -7577,7 +7618,7 @@
       "original_sha256": "3df9c29606d2ecac72b5b8a5456891a67e8d565b7f5078318a9a94d6b11b9791",
       "imagen_sha256": "3f77582df9175134b283fb3def8b0265233b477beaa3882ada6cdf4280837d05",
       "estado": "aprobada",
-      "motivo": "Silueta comparada con el original; rasgos visibles conservados y sin sello ni texto del afiche."
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello."
     }
   },
   "c9980543-cae4-5c6e-8ca6-332ce15647e8": {
@@ -7585,7 +7626,7 @@
       "original_sha256": "3df9c29606d2ecac72b5b8a5456891a67e8d565b7f5078318a9a94d6b11b9791",
       "imagen_sha256": "3f77582df9175134b283fb3def8b0265233b477beaa3882ada6cdf4280837d05",
       "estado": "aprobada",
-      "motivo": "Silueta comparada con el original; rasgos visibles conservados y sin sello ni texto del afiche."
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello."
     }
   },
   "5ea824de-460a-5df4-a0e5-145780ac8b17": {
@@ -7873,8 +7914,7 @@
     },
     "exclusion": {
       "descripcion_sha256": "a69a96e4ef6feb0ae9add18a1695a7250992950682227636991b5354dc706516",
-      "original_sha256": "9847a30474c2ebafa43bcfc280f7735c8723570b1e2ecd3999873d86fe38c9e1",
-      "motivo": "La descripción ubica el hallazgo en calle Héroes de Maipú, comuna de Cerrillos."
+      "motivo": "El texto ubica el hallazgo en Cerrillos."
     }
   },
   "a58c103f-f96f-525c-958f-d55444641aa7": {
@@ -7894,8 +7934,7 @@
     },
     "exclusion": {
       "descripcion_sha256": "5e4e10a83e35bee982218f5841d6dbcb7fc855037cf4127f5da5fb60d285234a",
-      "original_sha256": "69eb1de795d1b453384783616d17a896511ae21600dca19281b0c4e4396f2acc",
-      "motivo": "Se ofrece en adopción una gatita con hogar temporal; el aviso no busca ni reporta una mascota extraviada."
+      "motivo": "Aviso de adopción de un animal en hogar temporal."
     }
   },
   "a59ed8dd-ead3-5ad9-afaa-0853e292e52d": {
@@ -8090,7 +8129,7 @@
       "original_sha256": "ab5bd9bd10f32c0322eba76a2d77a4ac1fdd016d3dfb9ad3a12910ad724782b6",
       "imagen_sha256": "fdaaea2e172ac617f9850423b4976036fb8d493e896f69ae00ad6494e6aef05b",
       "estado": "rechazada",
-      "motivo": "No se distingue una silueta fiable entre ramas y tela."
+      "motivo": "La máscara conserva ramas, hierbas y una parte de la marca en la esquina."
     },
     "tipo_aviso": {
       "valor": "fallecida",
@@ -8221,6 +8260,750 @@
       "valor": "encontrada",
       "descripcion_sha256": "8b6c3d585706620814ca97d5f78b1e1bc6c507760b7bed6c3ede94028c609f8a",
       "motivo": "Se informa quién tiene al perro con arnés."
+    }
+  },
+  "088007fe-62b0-56d9-ab28-4097bb363793": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "1a24310f4d2ad96445b865d642f0345f32feb426fc2f7fd814abf82c52fe94af",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "517a0f09a615cab5e5c75f20410f1a3bf83b357586e06d3d2046e76bc39ff051"
+    }
+  },
+  "097def83-3758-5f2c-9920-8e7fe5a9255d": {
+    "afiche_recortado": {
+      "encuadre": [
+        0,
+        0.27,
+        1,
+        0.89
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "ebef11c9f657614ecb2802c7b36caaef1d684b86e49b46f20a8a697a04998c30"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "7b26dfcaf45fdc827c2677e5347b8da4ae85bf2af16f518c53aa37195bfe2014",
+      "motivo": "Quedan briznas y fondo entre las patas de la perrita.",
+      "original_sha256": "ebef11c9f657614ecb2802c7b36caaef1d684b86e49b46f20a8a697a04998c30"
+    }
+  },
+  "09cf0404-11b2-5144-9486-549d1a7f953e": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "1a24310f4d2ad96445b865d642f0345f32feb426fc2f7fd814abf82c52fe94af",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "517a0f09a615cab5e5c75f20410f1a3bf83b357586e06d3d2046e76bc39ff051"
+    }
+  },
+  "10035f27-80e4-53bd-ae82-d1620150600a": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "b6d909a1a763a313ca05e2609ec6108c7d0b1ccb44cde4f0a028f06470182cbf",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "9fa76284a32432cfdcb584019956e58a132757f3611c826d5c1251e71e17e064"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "f67d172fbcc9c7cc09790ca605914486786a252d03c6c01fff5c095c6341a80d",
+      "motivo": "Quien publica busca a su perro y aporta características distintivas.",
+      "valor": "perdida"
+    }
+  },
+  "1026cb53-fa88-5112-bdf2-71b1bab0040f": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "49d8183fd0140b988ce7f4a118d42a3a4d1222075e8bdb6d7549c514b90f1222",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "a79b368d95af80d38e2fa054a4f4b9a3cf6981a10c1cc2ad9a6bab7c8b90d596"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "729731337bcb9b6232d361f854dd70fe4a7cc3caed1598f3b0ea7515b77008e4",
+      "motivo": "El texto breve no aclara si la persona busca o avistó al cachorro.",
+      "valor": "por_confirmar"
+    }
+  },
+  "1a36c2ff-69aa-554c-b2e1-97ba143c7a1c": {
+    "afiche_recortado": {
+      "encuadre": [
+        0.18,
+        0.32,
+        0.79,
+        0.64
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "70464eb976967b80617d91c537c52d806d9f33776f2f50f1b21766a6c883f2a2"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "ed2f6c6a7dec913d67f0df4e550e10a61d0d091f15105c19430ead15752c2f78",
+      "motivo": "Quien publica indica que retiene temporalmente a la perrita tras encontrarla.",
+      "valor": "encontrada"
+    }
+  },
+  "1e290c1e-db81-5d1c-bc31-12ed5f0c169d": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "2c7ec9a50184f287cb76b028c5ecad335974dde4b1d583cfc854c78698c2aacf",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "da3f509d2f74a41afec614702621116134a1e3b4b923d5fef4befd6e7dd165b6"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "cbeb61047d51bfb05f58e488ac5bc20ed0456ebdae3be873c70f75fb0a80e7a7",
+      "motivo": "Declara haber encontrado al perro corriendo con correa.",
+      "valor": "encontrada"
+    }
+  },
+  "27feca4c-93f1-59c6-b7e8-b71eb030b50b": {
+    "exclusion": {
+      "descripcion_sha256": "e7a6623e6b7298d2109d12bd6370a38bd39169fe8f6b6cb7f7e5ac2216662a32",
+      "motivo": "El aviso indica Claudio Arrau, Pudahuel Sur."
+    },
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "bee93295d2bdb53b3f58932a8e0c6d500efa7f7bf4ded077206bd954afa8965a",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "85db5d920010900c1f74ece196c4d2a52d54c16bef204cea92422aa55e892c89"
+    }
+  },
+  "2ebef738-dcf6-5361-ab6d-9de679ad1f64": {
+    "afiche_recortado": {
+      "encuadre": [
+        0.03,
+        0.02,
+        0.96,
+        0.86
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "ecbb9e0ec259088828acb300c339e87d2781e67c0cae818769acf06c2d592fbc"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "7225ea6469235f1e75102ef76864961d8fcf83c4b17e0f0a370f9cba92d808e4",
+      "motivo": "La máscara corta el sombrero y conserva letras rosadas.",
+      "original_sha256": "ecbb9e0ec259088828acb300c339e87d2781e67c0cae818769acf06c2d592fbc"
+    }
+  },
+  "3218175f-6579-5e10-81cc-12f2897477f0": {
+    "fecha_extravio_estimacion": {
+      "criterio": "referencia relativa del aviso",
+      "descripcion_sha256": "33df5c7d2e1ec79a07a788350d255dc575806ce9a71e18f4f08ee246e01d9438",
+      "evidencia": "Se escapó el día miércoles en la mañana; publicado el viernes 4 de diciembre.",
+      "fecha": "2026-12-02"
+    }
+  },
+  "37abcd48-8bcd-562f-969b-0eb18b3e148d": {
+    "afiche_recortado": {
+      "encuadre": [
+        0.06,
+        0.04,
+        0.89,
+        0.69
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "1ad6804b85557c9718543d47ad4aed8dcad2e4e1d6a2988406e7200f3eafe871"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "6025499b81264320be034d87705ed55d47ce6f0c5a47acd2d5afb53026952dc7",
+      "motivo": "La máscara conserva tejido pegado a la cabeza y pierde el contorno de la oreja.",
+      "original_sha256": "1ad6804b85557c9718543d47ad4aed8dcad2e4e1d6a2988406e7200f3eafe871"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "11c0bfb0951a9f9f1aad441bce952e8f485f0aed8658cf19d84cf2a1e2fc4403",
+      "motivo": "La persona describe el hallazgo de un gato y pide acogida temporal.",
+      "valor": "encontrada"
+    }
+  },
+  "3a7928dd-356b-5063-a040-46c2b6312235": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "7c71d20de8243985bfa73a02621731d7ff03409c6799ab4041cd398bfc7cf36f",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "7b8741e61356e72e97182a77083b4bef890c4795984cb70fd0744329d0982ca4"
+    }
+  },
+  "3a8eb7c5-795c-5d08-b087-6ddaf60cf4ec": {
+    "afiche_recortado": {
+      "encuadre": [
+        0,
+        0,
+        1,
+        0.88
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "df2396d001d9ee46d42b7bc9db3b04ee8f73b7553780aa969e9aaf3669d380de"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "c37275c17d3a47fee00c7a9906c7cbf624a49a06546c67477838183a563c532b",
+      "motivo": "La máscara conserva residuos de césped y pierde el borde de la cola.",
+      "original_sha256": "df2396d001d9ee46d42b7bc9db3b04ee8f73b7553780aa969e9aaf3669d380de"
+    }
+  },
+  "4baa50d8-b8b7-5961-8bec-04761b03d5e4": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "7c71d20de8243985bfa73a02621731d7ff03409c6799ab4041cd398bfc7cf36f",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "7b8741e61356e72e97182a77083b4bef890c4795984cb70fd0744329d0982ca4"
+    }
+  },
+  "51418f8a-ad8f-52f5-a778-3792c96046e2": {
+    "afiche_recortado": {
+      "encuadre": [
+        0.03,
+        0.21,
+        0.95,
+        0.6
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "254437bbef0dfd78f737472d51df51a6899315596fade5b879f1ec0caa994fc8"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "814692412d86a55eb3545d7eb77542037019f86719f7a49b1936e185d16495ba",
+      "motivo": "La segmentación conserva pasto entre las patas.",
+      "original_sha256": "254437bbef0dfd78f737472d51df51a6899315596fade5b879f1ec0caa994fc8"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "867162fba98eb1aada34327c193f1504f5868454dd1a63cc0058342806d9034d",
+      "motivo": "Declara que encontraron a la perrita y señala el sector.",
+      "valor": "encontrada"
+    }
+  },
+  "54b07830-91c7-5c6e-b6cc-3a50d07eab20": {
+    "afiche_recortado": {
+      "encuadre": [
+        0,
+        0.04,
+        0.94,
+        0.86
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "44a3016fa7915a65554517ba76d5edefdff1f86d0fd18215eb91b4d6ef8718a5"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "4a2f33d5f36ae57ce794a0ce71066e96c93f0dda9ea21f686972dd338d2794d2",
+      "motivo": "La máscara conserva el sello sobre el borde inferior.",
+      "original_sha256": "44a3016fa7915a65554517ba76d5edefdff1f86d0fd18215eb91b4d6ef8718a5"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "74894b076a9c99142d8afd277b862d3834646411bb3058636b071d37bd4d2760",
+      "motivo": "Describe el avistamiento en la plaza y no una búsqueda de quien publica.",
+      "valor": "encontrada"
+    }
+  },
+  "5a130712-d333-5f6f-99a0-2db1304dfcc1": {
+    "afiche_recortado": {
+      "encuadre": [
+        0,
+        0,
+        1,
+        0.86
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "5806027f40dc0c9f36bf3eda09a65118f8bd13842de90d1683ca30facfe98cc4"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "607eab04749f8f7ccab7f3bfcb4269c85efc203671d75fd537cad8d98bcc3b6e",
+      "motivo": "El recorte de la máscara corta parte de las patas y retiene restos de la ropa.",
+      "original_sha256": "5806027f40dc0c9f36bf3eda09a65118f8bd13842de90d1683ca30facfe98cc4"
+    }
+  },
+  "5e2714ab-48b7-5bba-a4a9-dff6e2c5b2f6": {
+    "fecha_extravio": {
+      "evidencia": "El afiche de Killua dice «Se perdió durante el día 4 de diciembre».",
+      "fecha": "2026-12-04",
+      "original_sha256": "c2ceecf9405ee422a5df4ea1f8748a333eeb7d8b5f7c236bdf3b015dc4f59875"
+    },
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "fafb8ca039460351d6ad4cc1073b6a1ef35abc462d2ef1063eac6435386f6ed3",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "c2ceecf9405ee422a5df4ea1f8748a333eeb7d8b5f7c236bdf3b015dc4f59875"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "0f7c73dc442f03f0c2cfeff87bf36b76297360eeaab57d4e6cae4d9558d205ea",
+      "motivo": "El encabezado del afiche declara que Killua está perdido.",
+      "valor": "perdida"
+    }
+  },
+  "66b8cba8-9c2a-5136-bfda-2edfdb372cca": {
+    "afiche_recortado": {
+      "encuadre": [
+        0.03,
+        0,
+        1,
+        0.86
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "c8c820368fa6a518278104550b5e696ff709dabebf85d781c3d5ee9461cf1a9c"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "4d6b0ead9f0c6eebd42236ca305244100a616c91dd4f0330429f1fb5deae6921",
+      "motivo": "El recorte corta el borde según el contorno de la mano que sujeta el collar.",
+      "original_sha256": "c8c820368fa6a518278104550b5e696ff709dabebf85d781c3d5ee9461cf1a9c"
+    }
+  },
+  "6c772bc2-ad0b-59f0-b87a-83ff7e50c963": {
+    "afiche_recortado": {
+      "encuadre": [
+        0,
+        0.035,
+        0.96,
+        0.84
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "7d935f445feb0afcb4f58b2036f40e61165e0e8d6dd1ef13ccb8d79f8a704983"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "2a777bd09e25e1af7182ed32ee79331cc7cacaa9ab41b4b289831fee1b665eeb",
+      "motivo": "El recorte separa la cabeza del cuerpo e incluye parte de la mano y del sello.",
+      "original_sha256": "7d935f445feb0afcb4f58b2036f40e61165e0e8d6dd1ef13ccb8d79f8a704983"
+    }
+  },
+  "73bc1bea-0369-5e56-a94a-33517c95b169": {
+    "fecha_extravio": {
+      "evidencia": "El afiche de Benito indica «Fecha: 3 de diciembre» debajo del último lugar donde fue visto.",
+      "fecha": "2026-12-03",
+      "original_sha256": "7b8741e61356e72e97182a77083b4bef890c4795984cb70fd0744329d0982ca4"
+    },
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "7c71d20de8243985bfa73a02621731d7ff03409c6799ab4041cd398bfc7cf36f",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "7b8741e61356e72e97182a77083b4bef890c4795984cb70fd0744329d0982ca4"
+    }
+  },
+  "74069183-c546-5ca6-ba8c-98827ef907be": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "aed742a35d5d0baa35b616f355cbd00c23e17a7f6118dfed1a41e4d703d680c0",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "7ec5dd1372e4cbba8ba6dc21169aceaff67165d5c4da6dee82be771590b448b7"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "8a5d2d57a40de2fc1cd5f200874712968442b5b9ee1a4e609bdae81f3b1be34d",
+      "motivo": "Pide retener al gato; la misma fotografía aparece en la búsqueda de Killua.",
+      "valor": "perdida"
+    }
+  },
+  "7f7e7dba-c129-5dc9-aaf1-41022b7a5bca": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "34ba839d5af53a613afed3f7625bbc8bd394a16de7d327581274d860e866cf44",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "dcc7ff8d8e06187c7d1e4b97dd1df587cc0ffd8e6ca3f21f0aebf2ff250c6041"
+    }
+  },
+  "81b070c5-502d-5e58-be6d-f054ec9af355": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "49d8183fd0140b988ce7f4a118d42a3a4d1222075e8bdb6d7549c514b90f1222",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "a79b368d95af80d38e2fa054a4f4b9a3cf6981a10c1cc2ad9a6bab7c8b90d596"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "7fdd0de2816796685ad785005c30b92296f5b2562dbbe6acc305b6b62a5c9a70",
+      "motivo": "El texto breve no aclara si la persona busca o avistó al cachorro.",
+      "valor": "por_confirmar"
+    }
+  },
+  "90c2d746-cb78-5446-be9e-6452e7dcb12d": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "1a24310f4d2ad96445b865d642f0345f32feb426fc2f7fd814abf82c52fe94af",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "517a0f09a615cab5e5c75f20410f1a3bf83b357586e06d3d2046e76bc39ff051"
+    }
+  },
+  "98f148f3-5dd3-587e-a514-f3d0cecbb4c3": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "7c71d20de8243985bfa73a02621731d7ff03409c6799ab4041cd398bfc7cf36f",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "7b8741e61356e72e97182a77083b4bef890c4795984cb70fd0744329d0982ca4"
+    }
+  },
+  "9f8b6f83-9050-54a4-b151-2cd34f415eaf": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "34ba839d5af53a613afed3f7625bbc8bd394a16de7d327581274d860e866cf44",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "dcc7ff8d8e06187c7d1e4b97dd1df587cc0ffd8e6ca3f21f0aebf2ff250c6041"
+    }
+  },
+  "a047d7e0-ceb2-52cc-83cc-3f53308157bd": {
+    "afiche_recortado": {
+      "encuadre": [
+        0,
+        0.31,
+        0.92,
+        0.88
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "1488862f58fd7f2162ba09fa92575a2105321337e2f1f3e57356b295f1fa95a3"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "938d1b6c9b65747fecb4cb8c37e9a5695feec19b02e3fab8e12c3d72a7a5527b",
+      "motivo": "Queda parte de la marca rosada bajo la silueta del gato.",
+      "original_sha256": "1488862f58fd7f2162ba09fa92575a2105321337e2f1f3e57356b295f1fa95a3"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "45c9f306e1d647f512f56409ba3bea04cf16bb9eb89993538a2bc2a2dea4f632",
+      "motivo": "El texto informa el avistamiento reiterado de un gato con collar.",
+      "valor": "encontrada"
+    }
+  },
+  "a6ba8d75-187b-51b6-a530-140f1f34d329": {
+    "afiche_recortado": {
+      "encuadre": [
+        0.09,
+        0.15,
+        0.91,
+        0.86
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "1af51ca8428e743c689e9b01bf6543d0b5eae751a39c7efcdcdee525c1f5bf73"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "e6402e21fcbc301d7447975baacb6c16f0460dcb5eef44c4e96426e10171bc31",
+      "motivo": "Quedan briznas verdes adheridas a las patas.",
+      "original_sha256": "1af51ca8428e743c689e9b01bf6543d0b5eae751a39c7efcdcdee525c1f5bf73"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "0a71fdff2aa8c612b0368042b835ec66f3fe0b29e38acee7901bc192e9b02e1b",
+      "motivo": "Informa el avistamiento de un perro en la plaza.",
+      "valor": "encontrada"
+    }
+  },
+  "a8b7cdaa-7ba2-5138-97e5-3d6aabf34f48": {
+    "fecha_extravio_estimacion": {
+      "criterio": "referencia relativa del aviso",
+      "descripcion_sha256": "2d62968e5f76b6a6c4b891150043ad31bfa9e84db26dba871a1c06454f79bd7e",
+      "evidencia": "Se perdió ayer tipo 10 am",
+      "fecha": "2026-12-03"
+    },
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "27431828753081913d2c60f8e7a4be080ecfd977fe93866f899cc7c9f9c32597",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "6bd7eab61000d98be9169713373d04ee88295c78b79a3fb1b61b742e4f7a491e"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "2d62968e5f76b6a6c4b891150043ad31bfa9e84db26dba871a1c06454f79bd7e",
+      "motivo": "La familia sigue buscando a Micky y da referencias del extravío.",
+      "valor": "perdida"
+    }
+  },
+  "b42ec324-fbc7-59bf-ad67-3ba8ea0adc9a": {
+    "tipo_aviso": {
+      "descripcion_sha256": "9d60ea612af56a5cc7a8b469059fb574dca8b9cfb8f5ceb2781207f7ecbc104d",
+      "motivo": "La autora de la búsqueda anuncia explícitamente que encontraron a Killua.",
+      "valor": "reencuentro"
+    }
+  },
+  "b48012c2-3cd0-5d3f-b6dd-df7cb427ef67": {
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "f8633aed71ff01ef63ab0ed568d6b1ebda86c7adb8b4ec10c4522506308a1cbe",
+      "motivo": "La máscara corta el borde del cuerpo y conserva un fragmento separado.",
+      "original_sha256": "986c9f555becef865d3b8b57f9b66fcffdcfec5feaf6a5c7dd87d0556526c2d9"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "0dac05eddeb46b13787e91e55634b7ededca0efbad0434a9ecaa831b98567f11",
+      "motivo": "El aviso actualizado dice que aparecieron las personas responsables.",
+      "valor": "reencuentro"
+    }
+  },
+  "bbb9b07b-6c42-5af5-917e-069928066424": {
+    "afiche_recortado": {
+      "encuadre": [
+        0.03,
+        0.51,
+        0.497,
+        0.99
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "58b5df0b45a824ab95e8d0a6ca01a765b1ecfb9c63913cb5892dc7d7a1564bf5"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "4a6885e904a8b1b251c36dcbb10dbf1d098a6dcdce0dfeb1b982a5b484fba380",
+      "motivo": "La máscara fusiona fotos distintas del collage y conserva parte de la marca rosada.",
+      "original_sha256": "58b5df0b45a824ab95e8d0a6ca01a765b1ecfb9c63913cb5892dc7d7a1564bf5"
+    }
+  },
+  "bc35c60e-7d14-5ee8-8e0e-36b54789a9b6": {
+    "afiche_recortado": {
+      "encuadre": [
+        0.03,
+        0.02,
+        0.96,
+        0.86
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "ecbb9e0ec259088828acb300c339e87d2781e67c0cae818769acf06c2d592fbc"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "7225ea6469235f1e75102ef76864961d8fcf83c4b17e0f0a370f9cba92d808e4",
+      "motivo": "La máscara corta el sombrero y conserva letras rosadas.",
+      "original_sha256": "ecbb9e0ec259088828acb300c339e87d2781e67c0cae818769acf06c2d592fbc"
+    }
+  },
+  "bc656169-72da-503c-9d8f-8aadf5f2c08a": {
+    "afiche_recortado": {
+      "encuadre": [
+        0.03,
+        0.02,
+        0.96,
+        0.86
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "ecbb9e0ec259088828acb300c339e87d2781e67c0cae818769acf06c2d592fbc"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "7225ea6469235f1e75102ef76864961d8fcf83c4b17e0f0a370f9cba92d808e4",
+      "motivo": "La máscara corta el sombrero y conserva letras rosadas.",
+      "original_sha256": "ecbb9e0ec259088828acb300c339e87d2781e67c0cae818769acf06c2d592fbc"
+    }
+  },
+  "bd5de95c-0ac2-5df7-8e1b-47ca9a5de4a1": {
+    "afiche_recortado": {
+      "encuadre": [
+        0,
+        0.18,
+        0.96,
+        0.9
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "ee3d7c57479f4ca9142a0710e6659682176bf073b4cdbdf5abd4dca016285f00"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "e6704986e2143f32749a36fad15eb9f1e069fc2c1c4472a9852d08ebaf1e6c1b",
+      "motivo": "La máscara aísla solo a uno de los dos animales en la imagen.",
+      "original_sha256": "ee3d7c57479f4ca9142a0710e6659682176bf073b4cdbdf5abd4dca016285f00"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "d0c0a013661a9beddd65ae083718eae7c77ba70508bd17f4a07e76a6f8c57da7",
+      "motivo": "La descripción confirma el hallazgo de un perro.",
+      "valor": "encontrada"
+    }
+  },
+  "c975ad73-e105-592b-b045-f0114fb2fef3": {
+    "afiche_recortado": {
+      "encuadre": [
+        0.01,
+        0.34,
+        0.67,
+        0.89
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "eb94bc624942534a46397a962de413c5a50ec21dd322d7bd8abc37fa03fa65a7"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "12276c7c03f03c6d42bd48b2382ca4f4d5fae0034b6a37c3a357f3a83f027f52",
+      "motivo": "La máscara corta el contorno de las patas y parte de la cabeza.",
+      "original_sha256": "eb94bc624942534a46397a962de413c5a50ec21dd322d7bd8abc37fa03fa65a7"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "4b22efafb70989cd68fede251be397ef55915bda4468f23942c960b54f3882c2",
+      "motivo": "La descripción informa del avistamiento de un perro amarrado y pide ayuda.",
+      "valor": "encontrada"
+    }
+  },
+  "cd127387-2094-5d3f-bc9a-4525301a0750": {
+    "afiche_recortado": {
+      "encuadre": [
+        0,
+        0.09,
+        0.93,
+        0.78
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "4019f59b40948b902c3599510c12c0b152d9cc43c5505510a3a2e2209f595244"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "684fafb3f4a905ffeca43964650757a31ead1dc97ee28357b8bf7490b3052658",
+      "motivo": "Se perdió parte de la cola y queda fondo rojo cerca del contorno.",
+      "original_sha256": "4019f59b40948b902c3599510c12c0b152d9cc43c5505510a3a2e2209f595244"
+    }
+  },
+  "d0d70ba4-5c5b-5632-bc37-ddf798938307": {
+    "exclusion": {
+      "descripcion_sha256": "e7a6623e6b7298d2109d12bd6370a38bd39169fe8f6b6cb7f7e5ac2216662a32",
+      "motivo": "El aviso indica Claudio Arrau, Pudahuel Sur."
+    }
+  },
+  "d16dffbb-6601-5ca3-9322-c64ae96ed0b7": {
+    "exclusion": {
+      "descripcion_sha256": "3f9d84582103fa1d02e86cc91289eb8763937fd3057978bed0bb0bcbd569d1e6",
+      "motivo": "La descripción indica que el perro se extravió en Pudahuel Sur."
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "0179da32fe6f235a925d4099d74b6b21cfc1f90cf464e396b00b60955c244071",
+      "motivo": "Se conserva un fragmento separado y hay cortes en el contorno.",
+      "original_sha256": "4630026a59d2dfbd6040ec802ba3ab026c41e471ac79de74956c623e3daf3bc7"
+    }
+  },
+  "d931dfd4-e311-57e9-b46b-f5ea8bf28248": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "d195354e30c66f0d5dd461e3628a87029357709a8bc4c9c77c088e47976026b1",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "a1f4d24a28aa3b70d6482d72b32166c6f2c5f17aa0d1d165420ef62f39759336"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "2fbaf1b2d4df3f42f2945e0bfe1b3811721216850772420fdd6d30ab049c47a3",
+      "motivo": "Avistamiento de una perrita en el parque.",
+      "valor": "encontrada"
+    }
+  },
+  "d99e6c6b-78f4-5d6e-ae74-1045c321bc45": {
+    "afiche_recortado": {
+      "encuadre": [
+        0.02,
+        0.02,
+        0.98,
+        0.84
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "6a761dd670c247824e08cb557fa216ce6a53b33e58ae9d2a678a7c9336130731"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "6e1c79d230f6fa8a792ed274614c1137b231afe65a9ce219e5c00fc5f67a9f09",
+      "motivo": "La máscara pierde la forma del cuerpo debajo de la cabeza.",
+      "original_sha256": "6a761dd670c247824e08cb557fa216ce6a53b33e58ae9d2a678a7c9336130731"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "cbcec61ada466c4452bd389528a10571f140c15ff403094380eb5ac8ceb1dabe",
+      "motivo": "La familia pide encontrar y devolver a Martita.",
+      "valor": "perdida"
+    }
+  },
+  "dab1360d-3a8e-5f97-a688-89f75bc90db3": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "1a24310f4d2ad96445b865d642f0345f32feb426fc2f7fd814abf82c52fe94af",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "517a0f09a615cab5e5c75f20410f1a3bf83b357586e06d3d2046e76bc39ff051"
+    }
+  },
+  "e3e50145-5958-5863-8c54-dc04fe3993a9": {
+    "afiche_recortado": {
+      "encuadre": [
+        0,
+        0.1,
+        0.9,
+        0.84
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "2b614f34906b8275ce41bcea11ae9df972bd611ef809c6ad16d17ad5a59dab37"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "d00e2b334f19514eb3f6b47dc5cfd1e69148fb331ad75fa103b68fc8ead3b08c",
+      "motivo": "La máscara conserva brazo, mano y fragmentos del fondo.",
+      "original_sha256": "2b614f34906b8275ce41bcea11ae9df972bd611ef809c6ad16d17ad5a59dab37"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "15b70ae32ebeb05ba4f1284b009c2aadf34d3ed99a1d4cf77ae13b98a51a5865",
+      "motivo": "Era un avistamiento de un perro que ya no pudo retener.",
+      "valor": "encontrada"
+    }
+  },
+  "e7ab6680-4721-5ed4-84dd-18a153d99b25": {
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "bd337b85d20e939c36504725fafcf789b8175ee7b1377d184fa2ef4aa3d4eb1e",
+      "motivo": "Quedan restos del diseño rosado del afiche y faltan contornos del cuerpo.",
+      "original_sha256": "d99ecd26999235a0441a158a73a1b748560ec0c4cff41ba77c6cd670620ae65a"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "e20fac12bf96e27af6377b168a219912156565d51a1b849538b5a2d1b77c6fdd",
+      "motivo": "El afiche dice que se busca a Lola y solicita retenerla si la ven.",
+      "valor": "perdida"
+    }
+  },
+  "ea4f47a6-f436-5475-9646-c4aecc5e98e4": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "a26d43a4c425b8d226101e55ea19b164c43f4facc77e80604736a585900d60a8",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "b8a24f1c48a7ad45e05f34fea95c2d7deebb6a7e07d4089c5f975676e96b068f"
+    }
+  },
+  "eaa2a4b9-9a9b-5f28-ba0f-0e4bc25edd83": {
+    "afiche_recortado": {
+      "encuadre": [
+        0,
+        0.02,
+        0.99,
+        0.87
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "ac97d91566fbd6f6c74ddbe43e3db3b2659b17c3b4964769adbd453bf84ea4c5"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "e4c5ce9485008e1c6ff02a1d07d4e1cd3469f12a9011ba64ad5dd6c2ec945927",
+      "motivo": "Hay huecos sobre el pelaje y la máscara corta el contorno junto a la oreja.",
+      "original_sha256": "ac97d91566fbd6f6c74ddbe43e3db3b2659b17c3b4964769adbd453bf84ea4c5"
+    }
+  },
+  "f0011541-927a-5206-9e3b-53b13095bcf9": {
+    "afiche_recortado": {
+      "encuadre": [
+        0.18,
+        0.3,
+        0.98,
+        0.78
+      ],
+      "motivo": "Encuadre comprobado contra el original; conserva los rasgos visibles y deja fuera el sello completo.",
+      "original_sha256": "a9a9c31cc63f887c62d041bea257f9a47f750c49941c89574ff14371abf08c20"
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "3ebc96efe4ea65799fa6e5b4876ba8a4f8ebe46c1f29df8e79ed89f930d96af4",
+      "motivo": "La figura queda recortada al borde y se pierde contexto de la foto distante.",
+      "original_sha256": "a9a9c31cc63f887c62d041bea257f9a47f750c49941c89574ff14371abf08c20"
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "2559e49a8748bb7af48b679ba6fe4cd008663038e390716e0dbd5c0eb71c840e",
+      "motivo": "La descripción dice que el perro fotografiado parece perdido.",
+      "valor": "encontrada"
+    }
+  },
+  "f0858b16-8405-533f-849a-204d40c65d06": {
+    "exclusion": {
+      "descripcion_sha256": "185fa1ff385aa77eb3f2cc917d5fbfbdc55e8dec34125aa19fee8152517bffe6",
+      "motivo": "Publicación de adopción de un perro que ronda un centro comercial; no se informa extravío ni búsqueda de su familia."
+    },
+    "segmentacion": {
+      "estado": "rechazada",
+      "imagen_sha256": "e90d9bbde90e6eec59c86671b7c99dc0185ed87fb34d0132019b3c21f0834fa7",
+      "motivo": "La silueta recorta partes visibles y retiene parte de la mano.",
+      "original_sha256": "593091d43239217eebb686bbe404b4330da223f8323800782c352d8247941a25"
+    }
+  },
+  "fff9a231-3576-536b-b4df-13310daac1a8": {
+    "segmentacion": {
+      "estado": "aprobada",
+      "imagen_sha256": "7c71d20de8243985bfa73a02621731d7ff03409c6799ab4041cd398bfc7cf36f",
+      "motivo": "Silueta comparada visualmente con el afiche original; conserva los rasgos visibles y no muestra el sello.",
+      "original_sha256": "7b8741e61356e72e97182a77083b4bef890c4795984cb70fd0744329d0982ca4"
     }
   }
 }
