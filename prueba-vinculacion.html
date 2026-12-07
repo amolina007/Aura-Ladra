@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vinculación de mascotas · Ladra dev</title>
+  <link rel="stylesheet" href="css/vinculacion-demo.css">
+  <script type="module" src="js/prueba-vinculacion.mjs"></script>
+</head>
+<body>
+  <main>
+    <a href="./">Volver a Ladra</a>
+    <h1>Vinculación de mascotas</h1>
+    <p>Prueba con fichas y cuentas demo. Los cambios se guardan en este navegador.</p>
+    <section id="demo" hidden>
+      <label for="cuenta">Cuenta de prueba</label>
+      <select id="cuenta"><option value="caterina">Caterina (demo)</option><option value="alex">Alex (demo)</option></select>
+      <section aria-labelledby="mis-mascotas">
+        <h2 id="mis-mascotas">Mis animales</h2>
+        <div id="propias"></div>
+      </section>
+      <section aria-labelledby="red">
+        <h2 id="red">Fichas públicas de prueba</h2>
+        <div id="publicas"></div>
+      </section>
+      <section aria-labelledby="pendientes">
+        <h2 id="pendientes">Invitaciones y solicitudes</h2>
+        <div id="bandeja"></div>
+      </section>
+      <button id="reiniciar" type="button">Reiniciar prueba</button>
+    </section>
+    <p id="mensaje" role="status"></p>
+  </main>
+</body>
+</html>
