@@ -336,5 +336,55 @@
       "a047d7e0-ceb2-52cc-83cc-3f53308157bd"
     ],
     "motivo": "Publicaciones del mismo autor con texto idéntico, misma intersección y la misma foto del gato negro sentado en la vereda."
+  },
+  {
+    "ids": [
+      "1b758ad4-92c0-538a-9d7e-ba1f3f0caab5",
+      "e9fafe75-f76b-5857-9392-aecdd8cf2e28"
+    ],
+    "motivo": "Dos tomas de un mismo cachorro, junto a las mismas personas con correa negra y en el mismo terreno de tierra; ambos avisos describen un animal dócil, desorientado y sin pulgas."
+  },
+  {
+    "ids": [
+      "394345f9-05c2-5162-89aa-06b49da48244",
+      "8219ef9d-f7d6-53f9-83aa-047ede1762b6"
+    ],
+    "motivo": "La segunda foto es la misma toma sin la interfaz del teléfono. Ambas describen el extravío de Lilo, la perrita de la abuela."
+  },
+  {
+    "ids": [
+      "177b0fd9-c06b-5b7a-ada6-fdfa20774399",
+      "ed67e82f-5e27-596b-87eb-187d649db554"
+    ],
+    "motivo": "Mismo salchicha castaño, con patrón distintivo oscuro alrededor de los ojos y hocico. Coinciden la persona que lo sostiene y el entorno en las dos tomas consecutivas."
+  },
+  {
+    "ids": [
+      "8cebf7c3-241b-59d5-8e05-001a3ff9e67f",
+      "fa336ef5-25a0-5ec0-b114-867979adb354"
+    ],
+    "motivo": "Repetición textual singular: el autor vio al perro comer de la basura en la Plaza de Maipú y lo entró a su lugar de trabajo para darle comida y agua."
+  },
+  {
+    "ids": [
+      "aeb505f3-c76f-5813-ba71-bcfd85dc0157",
+      "d6a480c7-ac48-5a70-beda-9056053402bc"
+    ],
+    "motivo": "Misma perra negra con el mismo arnés y postura, fotografiada en el mismo terreno. Ambos avisos ubican el hallazgo en Claudio Arrau, Pudahuel."
+  },
+  {
+    "ids": [
+      "2ebef738-dcf6-5361-ab6d-9de679ad1f64",
+      "bc35c60e-7d14-5ee8-8e0e-36b54789a9b6",
+      "bc656169-72da-503c-9d8f-8aadf5f2c08a"
+    ],
+    "motivo": "Las tres fuentes muestran la misma foto de Dewey y originalmente repetían su extravío sin collar en Los Castaños, en el mismo cruce. Dos fuentes confirman que fue encontrado."
+  },
+  {
+    "ids": [
+      "997d2884-22c6-5739-a5a2-35193bcc29e2",
+      "c975ad73-e105-592b-b045-f0114fb2fef3"
+    ],
+    "motivo": "Las publicaciones reproducen el mismo reporte de un perro amarrado en Judea con Quilín, El Abrazo, con la misma foto enlazada y el mismo texto."
   }
 ]
