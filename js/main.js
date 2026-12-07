@@ -1219,11 +1219,13 @@
       openButton.type = 'button';
       openButton.dataset.myProfileOpen = animal.id;
       openButton.textContent = 'Ver ficha';
+      if (animal.rol_familiar === 'secundario') meta.textContent += ' · Ficha compartida';
       const healthButton = document.createElement('button');
       healthButton.type = 'button';
       healthButton.dataset.myProfileHealth = animal.id;
       healthButton.textContent = 'Salud';
-      actions.append(openButton, healthButton);
+      actions.append(openButton);
+      if (animal.rol_familiar !== 'secundario') actions.append(healthButton);
       card.append(head, actions);
       return card;
     }));
@@ -1389,6 +1391,7 @@
     const target = panels.find((panel) => panel.dataset.myProfilePanel === name) || panels.find((panel) => panel.dataset.myProfilePanel === 'perfil');
     panels.forEach((panel) => { panel.hidden = panel !== target; });
     if (!target) return;
+    if (target.dataset.myProfilePanel === 'animales') void loadPetFamilyInbox();
     section.scrollIntoView({ block: 'start' });
     if (focus) target.querySelector('h3, h4')?.focus({ preventScroll: true });
     document.dispatchEvent(new CustomEvent('espacio:panel', { detail: { panel: target.dataset.myProfilePanel } }));
@@ -1653,7 +1656,8 @@
     activePetProfile = animal;
     form.hidden = true;
     view.hidden = false;
-    const isOwned = ownAnimals.some((item) => item.id === animal.id);
+    const familyPet = ownAnimals.find((item) => item.id === animal.id);
+    const isOwned = Boolean(familyPet && familyPet.rol_familiar !== 'secundario');
     const canShareMedia = isOwned && animal.estado === 'publicado' && animal.mostrar_en_red !== false;
     const health = animal.salud && typeof animal.salud === 'object' ? animal.salud : {};
     const skills = Array.isArray(animal.habilidades) ? animal.habilidades.filter((skill) => petSkillLabels[skill]) : [];
@@ -1675,6 +1679,7 @@
       <section class="pet-profile-section pet-community-media"><div class="pet-section-heading"><div><p class="kicker">Momentos</p><h4>Galería de fotos</h4></div>${canShareMedia ? '<label class="button button-dark media-upload-button">Subir fotos<input type="file" data-pet-photo-upload accept="image/jpeg,image/png,image/webp" multiple></label>' : ''}</div><p class="pet-health-note">Al compartir, los archivos serán públicos y aparecerán en este perfil.${isOwned && !canShareMedia ? ' Publica la ficha y hazla visible en Red animal para compartir contenido.' : ''}</p><div class="pet-public-gallery" data-pet-public-gallery><p class="empty-state">Cargando galería…</p></div><p class="form-message" data-pet-photo-message aria-live="polite"></p></section>
       <section class="pet-profile-section pet-community-media"><div class="pet-section-heading"><div><p class="kicker">Aprendizaje</p><h4>Mis trucos</h4></div>${canShareMedia ? '<button class="button button-dark" type="button" data-open-trick-upload>Subir video</button>' : ''}</div>${canShareMedia ? `<form class="trick-upload-form" data-trick-upload-form hidden><label class="field"><span>Video del truco</span><input type="file" name="video" accept="video/mp4,video/webm,video/quicktime" required><small>MP4, WebM o MOV · máximo 50 MB y 90 segundos.</small></label><label class="field"><span>Nombre del truco</span><input name="titulo" maxlength="80" placeholder="Ej.: Dar la pata" required></label><label class="field"><span>Estado</span><select name="estado"><option value="practicando">En práctica</option><option value="aprendido">Aprendido</option></select></label><label class="field"><span>Descripción (opcional)</span><input name="descripcion" maxlength="180" placeholder="Una nota breve sobre el video"></label><p class="pet-health-note">El video será público y aparecerá en este perfil y en el repertorio.</p><button class="button button-primary" type="submit" data-trick-submit>Publicar video</button><button class="text-button" type="button" data-cancel-trick-upload>Cancelar</button><p class="form-message" data-trick-upload-message aria-live="polite"></p></form>` : ''}<div class="pet-trick-videos" data-pet-trick-videos><p class="empty-state">Cargando videos…</p></div><a class="text-button trick-repertoire-link" href="#repertorio">Explorar repertorio completo →</a></section>
       <div class="pet-profile-sections">
+        ${petFamilyMarkup(animal, familyPet)}
         ${isOwned || hasPetField(animal, 'salud') ? `<section class="pet-profile-section is-private"><div class="pet-section-heading"><div><h4>Ficha de salud</h4><span class="privacy-badge">${isOwned ? 'Privada' : 'Compartida con amistades'}</span></div>${isOwned ? '<button class="section-edit-button" type="button" data-edit-pet-section="salud">Editar</button>' : ''}</div>${healthSummaryCardHtml(health, !isOwned)}<dl class="pet-health-summary">
           <div><dt>Antropometría</dt><dd>${animal.peso_kg ? `${Number(animal.peso_kg).toLocaleString('es-CL')} kg` : 'Peso sin registrar'}${health.altura_cm ? ` · ${escapeHtml(health.altura_cm)} cm` : ''}${health.condicion_corporal ? ` · condición corporal ${escapeHtml(health.condicion_corporal)}/9` : ''}</dd></div>
           <div><dt>Diagnóstico nutricional</dt><dd>${escapeHtml(animal.diagnostico_nutricional || 'Sin diagnóstico registrado')}</dd></div>
@@ -1699,10 +1704,128 @@
     }
     renderPetPhotos(view.querySelector('[data-pet-profile-gallery]'), animal);
     loadPetConnections(animal.id, view.querySelector('[data-pet-connections]'));
+    bindPetFamilyProfile(animal.id, view);
     bindProfileReportForm(view);
     document.dispatchEvent(new CustomEvent('mascota:perfil', { detail: { animal, puedeEditar: isOwned } }));
     if (!dialog.open) dialog.showModal();
   };
+
+  const petFamilyDev = ['dev.convergenciaaura.cl', 'dev--auraladra-convergencia-aura.netlify.app'].includes(location.hostname);
+  let petFamilyPilotUser = null;
+
+  const petFamilyMarkup = (animal, familyPet) => {
+    if (!petFamilyDev || !currentSession?.user || petFamilyPilotUser !== currentSession.user.id
+      || !['publicado', 'pendiente'].includes(animal.estado)) return '';
+    if (familyPet?.rol_familiar === 'secundario') {
+      return '<section class="pet-profile-section"><h4>Ficha compartida</h4><p>Estás vinculado a esta mascota.</p></section>';
+    }
+    if (!familyPet && (animal.estado !== 'publicado' || animal.mostrar_en_red === false)) return '';
+    return `<section class="pet-profile-section">
+      <h4>Compartir ficha</h4>
+      ${familyPet ? `<p>Eres responsable principal en Ladra. Este rol debe corresponder a la persona inscrita en el registro de mascotas de su país, cuando exista.</p>
+      <form data-pet-family-search>
+        <label class="field"><span>Alias en Convergencia</span><input name="alias" type="search" minlength="3" maxlength="80" required></label>
+        <button class="button button-dark" type="submit">Buscar persona</button>
+      </form><div class="pet-connections" data-pet-family-results></div>`
+      : '<button class="button button-dark" type="button" data-pet-family-request>Solicitar vinculación</button>'}
+      <p class="form-message" data-pet-family-message aria-live="polite"></p>
+    </section>`;
+  };
+
+  function bindPetFamilyProfile(animalId, view) {
+    const message = view.querySelector('[data-pet-family-message]');
+    if (!message) return;
+    const propose = async (button, profileId = null) => {
+      button.disabled = true;
+      const { error } = await db.rpc('proponer_familia_animal', { p_animal_id: animalId, p_perfil_id: profileId });
+      if (error) button.disabled = false;
+      setMessage(message, error?.message || (profileId ? 'Invitación enviada.' : 'Solicitud enviada a la persona responsable.'), error ? 'error' : 'success');
+      if (!error) await loadPetFamilyInbox();
+    };
+    const request = view.querySelector('[data-pet-family-request]');
+    request?.addEventListener('click', () => propose(request));
+    const search = view.querySelector('[data-pet-family-search]');
+    search?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = search.querySelector('button');
+      const results = search.nextElementSibling;
+      button.disabled = true;
+      results.replaceChildren();
+      setMessage(message);
+      const { data, error } = await db.rpc('arbol_buscar_personas', { p_texto: search.elements.alias.value.trim() });
+      button.disabled = false;
+      if (error || !data?.length) {
+        setMessage(message, error ? 'No pudimos buscar personas.' : 'No encontramos perfiles con ese alias.', error ? 'error' : '');
+        return;
+      }
+      for (const person of data) {
+        const invite = document.createElement('button');
+        invite.type = 'button';
+        invite.className = 'button button-dark';
+        invite.textContent = `Invitar a ${person.alias}`;
+        invite.addEventListener('click', () => propose(invite, person.perfil_id));
+        results.append(invite);
+      }
+    });
+  }
+
+  async function loadPetFamilyInbox() {
+    const list = document.querySelector('[data-pet-family-inbox]');
+    if (!list) return;
+    const section = list.closest('section');
+    const userId = currentSession?.user?.id;
+    if (!petFamilyDev || !userId) {
+      petFamilyPilotUser = null;
+      section.hidden = true;
+      return list.replaceChildren();
+    }
+    const permission = await db.rpc('tiene_piloto_familia');
+    if (currentSession?.user?.id !== userId) return;
+    petFamilyPilotUser = permission.data === true ? userId : null;
+    section.hidden = !petFamilyPilotUser;
+    if (section.hidden) return list.replaceChildren();
+    const { data, error } = await db.rpc('mis_solicitudes_familia_animal');
+    if (currentSession?.user?.id !== userId) return;
+    if (error || !data?.length) {
+      list.textContent = error ? 'No pudimos cargar las vinculaciones.' : 'Sin vinculaciones pendientes.';
+      return;
+    }
+    list.replaceChildren(...data.map((item) => {
+      const row = document.createElement('article');
+      row.className = 'my-profile-animal';
+      const detail = document.createElement('p');
+      const kind = item.invitacion ? 'Invitación' : 'Solicitud';
+      detail.textContent = `${item.mascota} · ${kind} ${item.recibida ? 'de' : 'para'} ${item.alias}`;
+      row.append(detail);
+      const actions = document.createElement('div');
+      actions.className = 'my-profile-animal-actions';
+      const decisions = item.recibida ? [['aceptar', 'Aceptar'], ['rechazar', 'Rechazar']] : [['cancelar', 'Cancelar']];
+      for (const [decision, label] of decisions) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.addEventListener('click', async () => {
+          const buttons = [...actions.querySelectorAll('button')];
+          buttons.forEach((action) => { action.disabled = true; });
+          const { error: responseError } = await db.rpc('responder_familia_animal', { p_id: item.id, p_decision: decision });
+          if (currentSession?.user?.id !== userId) return;
+          const message = document.querySelector('[data-pet-family-inbox-message]');
+          if (responseError) {
+            buttons.forEach((action) => { action.disabled = false; });
+            setMessage(message, responseError.message, 'error');
+            return;
+          }
+          const success = { aceptar: 'Vinculación confirmada.', rechazar: 'Vinculación rechazada.', cancelar: 'Vinculación cancelada.' };
+          setMessage(message, success[decision], 'success');
+          if (decision === 'aceptar') await loadCreatorWorkspace();
+          else await loadPetFamilyInbox();
+        });
+        actions.append(button);
+      }
+      row.append(actions);
+      return row;
+    }));
+  }
 
   const createProfileReportMarkup = (tipo, id) => `
     <section class="profile-report" data-profile-report>
@@ -2311,12 +2434,14 @@
       renderAnimalGrids();
       const linkSection = document.querySelector('[data-link-requests-section]');
       if (linkSection) linkSection.hidden = true;
+      await loadPetFamilyInbox();
       return;
     }
     const [animalsResult, profileResult, relationsResult] = await Promise.all([db.rpc('mis_animales'), db.rpc('mi_perfil_publico'), db.rpc('mi_relacion_con_animales')]);
     ownAnimals = animalsResult.error ? [] : await prepareOwnAnimalPhotos(animalsResult.data || []);
     animalRelations = relationsFromRpc(relationsResult);
     ownPublicProfile = profileResult.error ? null : (profileResult.data?.[0] || null);
+    await loadPetFamilyInbox();
     renderAccountAnimals();
     renderMyProfile();
     renderAnimalGrids();
