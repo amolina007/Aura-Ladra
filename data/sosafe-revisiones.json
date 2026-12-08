@@ -9582,8 +9582,8 @@
     },
     "tipo_aviso": {
       "valor": "encontrada",
-      "descripcion_sha256": "18fb02ddc308074d13a28bfa897771955adbd807fca2130a47ea6542ee7ef10f",
-      "motivo": "La persona vio al perro en la plaza y lo ingresó a su trabajo para darle agua y comida."
+      "descripcion_sha256": "b72f934a1f41e1d2b7cf5ba755bcecabeb0c5f4bc45c56864ff2b284f620e68b",
+      "motivo": "La descripción actualizada conserva el relato del perro que la persona vio en la plaza y llevó a su lugar de trabajo para darle comida y agua."
     }
   },
   "fa336ef5-25a0-5ec0-b114-867979adb354": {
@@ -9745,6 +9745,35 @@
     "exclusion": {
       "descripcion_sha256": "4e6be60896f76b1f997f743e08f0dd2ee31e1aa43c8d51c37904c78bc22a308b",
       "motivo": "El mismo aviso de Niño y Sacha remite al caso de Pedro Hurtado en el afiche."
+    }
+  },
+  "f6e7a304-cdd6-5f0c-89c8-680a0dbb8f29": {
+    "tipo_aviso": {
+      "valor": "encontrada",
+      "descripcion_sha256": "c935ea7f1c4aa3531930f8646f832f64363587032a995ee7bd588d6ea93b7ab6",
+      "motivo": "Reporta un perro avistado mientras caminaba desorientado."
+    }
+  },
+  "886acce1-cb1d-5e88-99ed-f9202337703d": {
+    "tipo_aviso": {
+      "valor": "encontrada",
+      "descripcion_sha256": "a43e33e56666e45bfa8efc18f15c389520229a6b37f3b4b73e4e5e5c5a4cc6f7",
+      "motivo": "El texto habla de un avistamiento en la feria de Campanario e indica que no tomaron fotos."
+    }
+  },
+  "6b632338-1713-5974-bf2a-be97d8fccf95": {
+    "tipo_aviso": {
+      "valor": "encontrada",
+      "descripcion_sha256": "b80eafbe3022a853e456652eeb5a28dc8a4893c5398a9cc905232bda5274c027",
+      "motivo": "El texto avisa de la presencia de una perrita aparentemente abandonada cerca del terminal."
+    }
+  },
+  "e05663c2-1508-59c9-806f-5519ec777848": {
+    "fecha_extravio_estimacion": {
+      "descripcion_sha256": "449a68c3b9fad6387d0f74e7c38dfbf40de94f0e478561ed0da90c3de1356a19",
+      "fecha": "2026-12-06",
+      "evidencia": "El aviso publicado a las 16:04 del 6 de diciembre indica que llevaba solo dos horas perdido.",
+      "criterio": "referencia relativa del aviso"
     }
   }
 }
