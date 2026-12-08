@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {JSDOM} from 'jsdom';
 const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
-const code=(await readFile(new URL('../js/feed.js',import.meta.url),'utf8')).replace("import('./feed-interacciones-ui.mjs?v=actividad-demo-20261203')",'Promise.resolve({montarInteracciones:async()=>{}})');
+const code=(await readFile(new URL('../js/feed.js',import.meta.url),'utf8')).replace(/import\('\.\/feed-interacciones-ui\.mjs[^']*'\)/,'Promise.resolve({montarInteracciones:async()=>{}})');
 const real={id:'real-leia',tipo:'post',remoto:true,texto:'Paseo real con Leia',mascota:{id:'leia',nombre:'Leia'},creado:'2026-11-27T12:00:00Z'};
 const foto={id:'foto-leia',tipo:'foto',ruta_archivo:'leia/foto.jpg',descripcion:'Foto real de Leia',creado_en:'2026-11-26T12:00:00Z',animales:real.mascota};
 const tick=()=>new Promise(r=>setTimeout(r,0));

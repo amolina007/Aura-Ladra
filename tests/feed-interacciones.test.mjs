@@ -30,10 +30,10 @@ function base(){
 }
 const tick=()=>new Promise(r=>setTimeout(r,0));
 async function esperar(condicion){for(let i=0;i<100;i++){if(condicion())return;await tick();}assert.fail('La interfaz no terminó de actualizarse');}
-const fuente=(await readFile(new URL('../js/feed-interacciones-ui.mjs',import.meta.url),'utf8')).replace(/^import[^\n]+\n/,'').replaceAll('export ','').replaceAll('import.meta.url',JSON.stringify('https://dev.convergenciaaura.cl/ladra/js/feed-interacciones-ui.mjs'))+'\nwindow.probarSocial={crearInteracciones,montarInteracciones};';
+const fuente=(await readFile(new URL('../js/feed-interacciones-ui.mjs',import.meta.url),'utf8')).replace(/^import[^\n]+\n/gm,'').replaceAll('export ','').replaceAll('import.meta.url',JSON.stringify('https://dev.convergenciaaura.cl/ladra/js/feed-interacciones-ui.mjs'))+'\nwindow.probarSocial={crearInteracciones,montarInteracciones};';
 function pagina(t,db,{contadores=cargarContadores,observador}={}){
  const dom=new JSDOM('<div id="social"></div>',{url:'https://dev.convergenciaaura.cl/ladra/#feed-ladra',runScripts:'outside-only'});t.after(()=>dom.window.close());
- const w=dom.window;w.crearClienteInteracciones=crearClienteInteracciones;w.cargarContadores=contadores;if(observador)w.IntersectionObserver=observador;w.eval(fuente);
+ const w=dom.window;w.participantesEnDev=()=>false;w.crearClienteInteracciones=crearClienteInteracciones;w.cargarContadores=contadores;if(observador)w.IntersectionObserver=observador;w.eval(fuente);
  return {w,d:w.document,db};
 }
 test('Demo usa el UUID del registro y comparte un solo catálogo entre consultas',async()=>{

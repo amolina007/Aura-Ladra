@@ -7,7 +7,7 @@ const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const code = await readFile(new URL('../js/feed-fotos.js', import.meta.url), 'utf8');
 const datosCode = await readFile(new URL('../js/feed-datos.js', import.meta.url), 'utf8');
 // El módulo social tiene sus propias pruebas; estas comprueban fotos y persistencia.
-const feedCode = (await readFile(new URL('../js/feed.js', import.meta.url), 'utf8')).replace("import('./feed-interacciones-ui.mjs')", 'Promise.resolve({montarInteracciones:async()=>{}})');
+const feedCode = (await readFile(new URL('../js/feed.js', import.meta.url), 'utf8')).replace(/import\('\.\/feed-interacciones-ui\.mjs[^']*'\)/, 'Promise.resolve({montarInteracciones:async()=>{}})');
 const flush = async () => { for (let i = 0; i < 6; i++) await new Promise(resolve => setTimeout(resolve, 0)); };
 
 async function app({ decodeFails = false, bitmapWorks = false, canvasWorks = true, store = { posts: [], files: new Map() }, actor = 'persona', legacy = [], lostResponse = false } = {}) {

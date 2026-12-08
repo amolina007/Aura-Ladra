@@ -1,3 +1,4 @@
+import { conectarParticipantesAura, participantesEnDev } from './feed-participantes.mjs';
 import { crearClienteInteracciones, cargarContadores } from './feed-interacciones-api.mjs?v=actividad-demo-20261203';
 const el=(tag,clase,texto)=>{const n=document.createElement(tag);if(clase)n.className=clase;if(texto!=null)n.textContent=texto;return n;};
 const fechaLegible=v=>new Date(v).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'});
@@ -17,6 +18,14 @@ export function crearInteracciones(item, obtenerUsuarioId, cliente) {
     const acciones = el('div', 'feed-acciones');
     const botonLike = el('button', 'feed-accion feed-accion-like');
     const botonComentarios = el('button', 'feed-accion feed-accion-comentarios');
+    if (participantesEnDev()) {
+      const botones = [[botonLike, 'Me gusta', 'me-gusta'], [botonComentarios, 'Comentarios', 'comentarios']];
+      const sitio = item.demo_clave ? 'ladra-demo' : 'ladra';
+      const referencia = item.demo_clave || item.publicacion_id;
+      for (const [boton, titulo, tipo] of botones) {
+        conectarParticipantesAura(boton, titulo, cliente, sitio, referencia, tipo, obtenerUsuarioId);
+      }
+    }
     const estado = el('p', 'feed-interacciones-estado');
     const panel = el('div', 'feed-comentarios-panel');
     const listaComentarios = el('div', 'feed-comentarios-lista');

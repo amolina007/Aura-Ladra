@@ -6,7 +6,7 @@
   const root = document.querySelector('[data-feed]');
   if (!root) return;
 
-  const interacciones=import('./feed-interacciones-ui.mjs?v=actividad-demo-20261203');
+  const interacciones=import('./feed-interacciones-ui.mjs?v=actividad-demo-20261203&participantes=1');
   const KEY = 'auraladra.demo.feed.v1';
   const KEY_VISTAS = 'auraladra.demo.feed.vistas.v1';
   const HORAS_HISTORIA = 24;
@@ -229,6 +229,13 @@
       setTimeout(()=>interacciones.then(m=>m.montarInteracciones(social,item,window.auraLadraDb)).catch(()=>{social.textContent='No se pudieron cargar los comentarios y Me gusta.';}),0);
     }
     if (!personal) art.append(acciones);
+    if (!personal && !p.remoto && !p.compartido && !p.demo) {
+      import('./feed-participantes.mjs').then(({ conectarParticipantes, participantesEnDev }) => {
+        if (participantesEnDev() && like.isConnected) conectarParticipantes(like, 'Me gusta', async () => ({
+          mensaje: 'Esta publicación está guardada solo en este navegador.',
+        }));
+      }).catch(() => {});
+    }
     if (p.remoto && p.autorId === sesion?.user.id) art.append(controlesPropios(p));
     else if (!p.remoto && !p.compartido && !p.demo) {
       art.append(el('p', 'fd-local', 'Guardada solo en este navegador.'));
