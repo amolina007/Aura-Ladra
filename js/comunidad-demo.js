@@ -52,7 +52,7 @@
       if(window.auraLadraDb){
         const i=publicaciones(p).indexOf(post),clave=`demo-post-${p.id}${i===0?'':'-'+post.id}`;
         const social=document.createElement('div');article.append(social);
-        setTimeout(()=>import('./feed-interacciones-ui.mjs?v=actividad-demo-20261203&participantes=1').then(m=>m.montarInteracciones(social,{sitio:'ladra',publicacion_id:clave,demo_clave:clave},window.auraLadraDb)).catch(()=>{social.textContent='No se pudieron cargar las interacciones.';}),0);
+        setTimeout(()=>import('./feed-interacciones-ui.mjs?v=contadores-20261208').then(m=>m.montarInteracciones(social,{sitio:'ladra',publicacion_id:clave,demo_clave:clave},window.auraLadraDb)).catch(()=>{social.textContent='No se pudieron cargar las interacciones.';}),0);
       }
     }
     dialog.querySelector('.demo-profile-body').append(gallery);

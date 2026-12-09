@@ -1,5 +1,5 @@
 import { conectarParticipantesAura, participantesEnDev } from './feed-participantes.mjs';
-import { crearClienteInteracciones, cargarContadores } from './feed-interacciones-api.mjs?v=actividad-demo-20261203';
+import { crearClienteInteracciones, cargarContadores } from './feed-interacciones-api.mjs?v=contadores-20261208';
 const el=(tag,clase,texto)=>{const n=document.createElement(tag);if(clase)n.className=clase;if(texto!=null)n.textContent=texto;return n;};
 const fechaLegible=v=>new Date(v).toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'});
 export function crearInteracciones(item, obtenerUsuarioId, cliente) {
@@ -54,8 +54,16 @@ export function crearInteracciones(item, obtenerUsuarioId, cliente) {
       botonComentarios.textContent = `Comentar · ${comentariosConocidos ? comentarios : '…'}`;
     }
     contenedor.actualizarContadores = datos => {
-      likes=Number(datos.me_gusta)||0;comentarios=Number(datos.comentarios)||0;gusta=Boolean(datos.me_gusta_mio);
-      likesConocidos=true;comentariosConocidos=true;actualizarAcciones();
+      if (Number.isFinite(datos.me_gusta)) {
+        likes = datos.me_gusta;
+        gusta = Boolean(datos.me_gusta_mio);
+        likesConocidos = true;
+      }
+      if (Number.isFinite(datos.comentarios)) {
+        comentarios = datos.comentarios;
+        comentariosConocidos = true;
+      }
+      actualizarAcciones();
     };
 
     function avisoInicioSesion() {
@@ -258,8 +266,18 @@ export async function montarInteracciones(nodo,item,cliente) {
   const cuenta=e.uid,version=item.versionInteracciones||0;estado.textContent='Cargando Me gusta y comentarios…';
   const stats=await cargarContadores(cliente,[item],cuenta);
   if(cuenta!==e.uid||!nodo.isConnected||nodo.firstElementChild!==controles)return;
-  if(stats[0]){if(version===(item.versionInteracciones||0))controles.actualizarContadores(stats[0]);estado.remove();}
-  else{estado.textContent='No se pudieron actualizar los contadores. ';const reintentar=el('button','feed-accion','Reintentar');reintentar.type='button';reintentar.onclick=()=>{reintentar.disabled=true;e.programar(cargar);};estado.append(reintentar);}
+  if (stats[0] && version === (item.versionInteracciones || 0)) {
+   controles.actualizarContadores(stats[0]);
+  }
+  if (Number.isFinite(item.interacciones?.me_gusta) && Number.isFinite(item.interacciones?.comentarios)) {
+   estado.remove();
+   return;
+  }
+  estado.textContent = 'Algunos contadores aún no están disponibles. ';
+  const reintentar = el('button', 'feed-accion', 'Reintentar');
+  reintentar.type = 'button';
+  reintentar.onclick = () => { reintentar.disabled = true; e.programar(cargar); };
+  estado.append(reintentar);
  };
  e.hosts.set(nodo,{item,cargar});
  if(e.observador){const objetivo=nodo.closest('.fd-post,.demo-profile-post')||nodo;e.objetivos.set(objetivo,nodo);e.observador.observe(objetivo);}else e.programar(cargar);

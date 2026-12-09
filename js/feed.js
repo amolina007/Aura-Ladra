@@ -6,7 +6,7 @@
   const root = document.querySelector('[data-feed]');
   if (!root) return;
 
-  const interacciones=import('./feed-interacciones-ui.mjs?v=actividad-demo-20261203&participantes=1');
+  const interacciones=import('./feed-interacciones-ui.mjs?v=contadores-20261208');
   const KEY = 'auraladra.demo.feed.v1';
   const KEY_VISTAS = 'auraladra.demo.feed.vistas.v1';
   const HORAS_HISTORIA = 24;

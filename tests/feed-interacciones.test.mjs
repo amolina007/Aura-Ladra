@@ -89,3 +89,54 @@ test('Renovar la misma sesión conserva comentarios y borrador; cambiar de cuent
  for(const evento of ['TOKEN_REFRESHED','SIGNED_IN']){notificar(evento,{user:{id:usuario}});await tick();assert.equal(host.querySelector('textarea'),campo);assert.equal(campo.value,'Borrador que quiero conservar');assert.equal(host.querySelector('.feed-comentarios-panel').hidden,false);}
  notificar('SIGNED_OUT',null);await tick();assert.notEqual(host.querySelector('textarea'),campo);assert.equal(host.querySelector('textarea').value,'');assert.equal(host.querySelector('.feed-comentarios-panel').hidden,true);
 });
+
+test('Una falla temporal al abrir el Feed se recupera sin pulsar Reintentar', async t => {
+ const {db} = base();
+ let reacciones = 0;
+ let comentarios = 0;
+ const api = db.schema;
+ db.schema = esquema => {
+  const client = api(esquema);
+  if (esquema === 'core') return {...client, rpc: async () => {
+   reacciones++;
+   if (reacciones === 1) return {status:503,error:{message:'Servicio temporalmente no disponible'}};
+   return {data:{me_gusta:2,me_gusta_mio:true,comentarios:0}};
+  }};
+  return {from: () => ({select: () => ({eq: async () => {
+   comentarios++;
+   return {count:3};
+  }})})};
+ };
+ const {w,d} = pagina(t, db);
+ const host = d.querySelector('#social');
+ await w.probarSocial.montarInteracciones(host,{sitio:'ladra',publicacion_id:publicacion},db);
+ assert.equal(host.querySelector('.feed-accion-like').disabled,true);
+ for (let i=0;i<75 && !host.textContent.includes('Te gusta · 2');i++) {
+  await new Promise(resolve => setTimeout(resolve,20));
+ }
+ assert.match(host.textContent,/Te gusta · 2/);
+ assert.match(host.textContent,/Comentar · 3/);
+ assert.doesNotMatch(host.textContent,/Reintentar/);
+ assert.equal(reacciones,2);
+ assert.equal(comentarios,1);
+});
+
+test('Una consulta de comentarios denegada conserva el contador exacto de Me gusta', async t => {
+ const {db,s} = base();
+ const api = db.schema;
+ let consultas = 0;
+ db.schema = esquema => esquema === 'core' ? api(esquema) : ({
+  from: () => ({select: () => ({eq: async () => {
+   consultas++;
+   return {status:403,error:{code:'42501',message:'Permiso denegado'}};
+  }})}),
+ });
+ const {w,d} = pagina(t, db);
+ const host = d.querySelector('#social');
+ await w.probarSocial.montarInteracciones(host,{sitio:'ladra',publicacion_id:publicacion},db);
+ await esperar(()=>host.textContent.includes('Me gusta · 2'));
+ assert.equal(host.querySelector('.feed-accion-like').disabled,false);
+ assert.equal(host.querySelector('.feed-accion-comentarios').textContent,'Comentar · …');
+ assert.equal(consultas,1);
+ assert.equal(s.llamadas.filter(c=>c.nombre==='feed_compartido_dev').length,1);
+});

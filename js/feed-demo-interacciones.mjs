@@ -11,7 +11,7 @@ async function publicacion(db,item,uid){
   entrada={uid};registros.set(db,entrada);
   entrada.listo=(async()=>{
    const r=await db.schema('core').from('demo_feed_publicaciones_dev').select('id,clave');
-   if(r.error)throw r.error;
+   if(r.error)throw {...r.error,status:r.status ?? r.error.status};
    return new Map((r.data||[]).filter(p=>claveValida(p.clave)&&uuid(p.id)).map(p=>[p.clave,p.id]));
   })().catch(error=>{if(registros.get(db)===entrada)registros.delete(db);throw error;});
  }
@@ -22,7 +22,7 @@ async function publicacion(db,item,uid){
 export async function estadoDemo(db,item,uid){
  const id=await publicacion(db,item,uid);
  const r=await db.schema('core').rpc('demo_feed_interaccion_dev',{p_publicacion_id:id,p_accion:'estado'});
- if(r.error)throw r.error;return r.data;
+ if(r.error)throw {...r.error,status:r.status ?? r.error.status};return r.data;
 }
 export function clienteDemo(db,item,getUid){return {async rpc(nombre,p={}){
  try{

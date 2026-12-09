@@ -1,8 +1,11 @@
-import {clienteDemo,estadoDemo} from './feed-demo-interacciones.mjs?v=tercera-publicacion';
+import {clienteDemo,estadoDemo} from './feed-demo-interacciones.mjs?v=contadores-20261208';
 // Comparte identidad y permisos del cliente del sitio. Nunca crea otra sesión.
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const first=data=>Array.isArray(data)?data[0]:data;
-const must=r=>{if(r.error)throw r.error;return r.data;};
+const must = result => {
+ if (result.error) throw Object.assign(new Error(result.error.message), result.error, { status: result.status ?? result.error.status });
+ return result.data;
+};
 const noticia=item=>item.sitio==='atlas'&&/^[a-f0-9]{64}$/.test(item.noticia_id||'');
 const native=(db,schema)=>db.schema(schema);
 const perfil='Cuenta de Convergencia';
@@ -35,6 +38,48 @@ async function videoRitmos(db,item){
  const video=rows.find(r=>r.url===(item.video_url||item.url))||rows.find(r=>r.oficial)||rows[0];
  if(!video)throw {code:'22023',message:'El video ya no está disponible.'};return video;
 }
+function errorTemporal(error) {
+ const {code, status} = error || {};
+ return [0, 408, 429].includes(status) || (status >= 500 && status < 600)
+  || error instanceof TypeError || /^08/.test(code || '')
+  || ['57014', '40001', 'PGRST000', 'PGRST001', 'PGRST002', 'PGRST003'].includes(code);
+}
+
+async function leerConReintento(consultar) {
+ const esperas = [350, 900];
+ for (const espera of esperas) {
+  try {
+   return await consultar();
+  } catch (error) {
+   if (!errorTemporal(error)) throw error;
+   await new Promise(resolve => setTimeout(resolve, espera));
+  }
+ }
+ return consultar();
+}
+
+async function conteoComentarios(db, esquema, tabla, columna, id) {
+ const result = await native(db, esquema).from(tabla)
+  .select('id', { count: 'exact', head: true }).eq(columna, id);
+ must(result);
+ return result.count ?? 0;
+}
+
+async function contadoresLadra(db, item) {
+ const [reacciones, comentarios] = await Promise.allSettled([
+  leerConReintento(() => generico(db, item, 'estado')),
+  leerConReintento(() => conteoComentarios(db, 'ladra', 'comentarios_feed', ladraDestino(item), item.publicacion_id)),
+ ]);
+ if (reacciones.status === 'rejected' && comentarios.status === 'rejected') throw reacciones.reason;
+ return {
+  ...(reacciones.status === 'fulfilled' && {
+   me_gusta: reacciones.value.me_gusta,
+   me_gusta_mio: reacciones.value.me_gusta_mio,
+  }),
+  ...(comentarios.status === 'fulfilled' && { comentarios: comentarios.value }),
+ };
+}
+
 async function stats(db,item,uid){
  if(item.demo_clave)return estadoDemo(db,item,uid);
  if(noticia(item)){
@@ -46,10 +91,7 @@ async function stats(db,item,uid){
  if(item.sitio==='respuestas'){const d=await leerRespuestas(db,item);return {me_gusta:d.question.likes,comentarios:d.comments?.length||0,me_gusta_mio:d.question.liked};}
  const d=await generico(db,item,'estado');
  if(item.sitio==='ritmos'&&item.tipo==='paso'){const v=await videoRitmos(db,item);d.me_gusta=v.likes;d.me_gusta_mio=v.mi_like;}
- if(['ladra','armonia'].includes(item.sitio)){
-  const schema=item.sitio==='ladra'?'ladra':'musica',table=item.sitio==='ladra'?'comentarios_feed':'comentarios',column=item.sitio==='ladra'?ladraDestino(item):'publicacion_id';
-  const result=await native(db,schema).from(table).select('id',{count:'exact',head:true}).eq(column,item.publicacion_id);if(result.error)throw result.error;d.comentarios=result.count||0;
- }
+ if(item.sitio==='armonia')d.comentarios=await conteoComentarios(db,'musica','comentarios','publicacion_id',item.publicacion_id);
  return d;
 }
 async function like(db,item,uid,activo){
@@ -87,6 +129,12 @@ async function borrar(db,item,id,uid){
 export function crearClienteInteracciones(db,item,getUid){if(item.demo_clave)return clienteDemo(db,item,getUid);return {async rpc(nombre,p){try{await publico(db,item);const uid=uidActual(getUid);let data;if(nombre==='feed_toggle_me_gusta')data=await like(db,item,uid,p.p_activo);else if(nombre==='feed_comentar')data=await comentar(db,item,uid,p.p_contenido);else if(nombre==='feed_comentarios')data=await comentarios(db,item,uid);else if(nombre==='feed_comentario_eliminar')data=await borrar(db,item,p.p_comentario_id,uid);else throw {code:'22023'};return {data,error:null};}catch(error){return {data:null,error};}}};}
 // Solo los elementos de la página visible. Fallos de una fuente no bloquean otras.
 export async function cargarContadores(db,items,uid){
- const resultado=await Promise.allSettled(items.slice(0,12).map(async item=>{if(!item.demo_clave)await publico(db,item);return {...await stats(db,item,uid),sitio:item.sitio,publicacion_id:item.publicacion_id};}));
+ const resultado=await Promise.allSettled(items.slice(0,12).map(async item=>{
+  if(!item.demo_clave)await publico(db,item);
+  const datos = item.sitio === 'ladra' && !item.demo_clave
+   ? await contadoresLadra(db, item)
+   : await leerConReintento(() => stats(db, item, uid));
+  return {...datos,sitio:item.sitio,publicacion_id:item.publicacion_id};
+ }));
  return resultado.filter(r=>r.status==='fulfilled').map(r=>r.value);
 }
