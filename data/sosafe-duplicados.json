@@ -397,13 +397,6 @@
   },
   {
     "ids": [
-      "8dc143f7-7b40-5667-a72f-b82759238a2a",
-      "be3cd0d4-5d3a-5205-bff1-6a42803526d4"
-    ],
-    "motivo": "Los dos afiches reproducen el mismo retrato de Perrito, mismo teléfono impreso, sector y pérdida del 7 de diciembre alrededor de las 20:00."
-  },
-  {
-    "ids": [
       "87130da8-e02f-5b29-96f1-ba3a89305cce",
       "b8e1c588-78cb-5555-8883-ab4eab7b8d43"
     ],
@@ -432,5 +425,92 @@
       "6bd2d014-9826-5b4b-9abe-8e8544024e3a"
     ],
     "motivo": "Fotos consecutivas del mismo perro negro con cuello blanco, pata delantera blanca y manchas en el costado, en la misma acera y calzada; los dos avisos posteriores comparten una misma foto y dicen «Encontrado»."
+  },
+  {
+    "ids": [
+      "04f7da92-c6ce-5535-866a-98ebb3da5a30",
+      "05b44a45-adca-581c-aa4c-f0baaebf3098",
+      "31b11462-8265-5fca-acee-ae30c2f30853",
+      "3490cb4b-801f-58ab-ba02-767fe2c2123d",
+      "3a7928dd-356b-5063-a040-46c2b6312235",
+      "42bf7193-365e-5fa4-9bd0-6cb9dc45727c",
+      "4965661b-1462-57e4-add1-048c0ba2ece3",
+      "4baa50d8-b8b7-5961-8bec-04761b03d5e4",
+      "51e704d6-21b3-5fde-be16-df4cc1280823",
+      "66501755-2924-52c3-8ba7-00b7ff20c21a",
+      "73bc1bea-0369-5e56-a94a-33517c95b169",
+      "842f7ea7-a096-52f3-9763-6c2d3e2a9990",
+      "98f148f3-5dd3-587e-a514-f3d0cecbb4c3",
+      "ad225bce-f7ff-5c33-87b2-1870c771ef39",
+      "ad2cffea-dc6c-5624-bdd1-1ce7247fedfb",
+      "b1be96fe-c349-5799-ad88-4418ec9f7bbf",
+      "c9980543-cae4-5c6e-8ca6-332ce15647e8",
+      "dd5e3dd0-181f-52a8-98d1-56849a490c42",
+      "f9306fe3-1aa1-53cc-a87e-27a8dbad6470",
+      "fff9a231-3576-536b-b4df-13310daac1a8"
+    ],
+    "motivo": "Todos corresponden a Benito. Cotejo de las fotos, la marca en E de la oreja, dientes ausentes y la desaparición del 3 de diciembre."
+  },
+  {
+    "ids": [
+      "065af8c8-cdd1-566a-8cbf-e3129ade46c8",
+      "2668a4e3-ed7e-585e-af87-c56cbab3c985",
+      "3d26376f-5098-5e51-8717-b2dea9a1179c",
+      "4018f835-8bec-5acc-812d-8cb1fd895f8c",
+      "4e05ea03-6b09-55bc-b2b5-77620b441a05",
+      "5cfccb93-a445-510a-af2e-a59e955bd9ca",
+      "607edff6-ff2a-58cd-8e88-6a164dd6a20e",
+      "67ee0554-1b5a-5a54-a8c7-345a8cb57f36",
+      "6a733b7d-17a5-5572-94e2-6e64fb99cefc",
+      "9f018364-b037-5cce-b3f1-11346d1322bf",
+      "b5a8ac60-43df-5da3-b7fe-2b363266743a",
+      "cfc222fc-6a12-5db4-81ac-ca4e8b14a86e",
+      "e9289317-c010-5af1-86bf-9428880dee8e",
+      "ec1eccc3-40ad-5fd8-9bdb-9ccc48e975bb",
+      "f3f3272a-54b5-57b9-b0a6-c3aa019b749d"
+    ],
+    "motivo": "Las fotos son tomas del mismo perro claro con cara castaña sobre el mismo suelo rojo. Coinciden nombre, contacto del aviso y lugar del extravío en el Unimarc de Tres Poniente con Silva Carvallo."
+  },
+  {
+    "ids": [
+      "9ccc00b3-5f84-564d-8cff-cc6533dbc80c",
+      "bec04928-9781-5e2b-9096-d7f38e8191a3"
+    ],
+    "motivo": "Los dos avistamientos ocurren con cinco minutos de diferencia en el Mall Arauco Maipú. Coinciden los dos perros blancos grandes y la faja posoperatoria en uno de ellos. Solo una publicación incluye la foto real.",
+    "principal_id": "bec04928-9781-5e2b-9096-d7f38e8191a3"
+  },
+  {
+    "ids": [
+      "8dc143f7-7b40-5667-a72f-b82759238a2a",
+      "be3cd0d4-5d3a-5205-bff1-6a42803526d4",
+      "f00b5d6c-fe26-5a22-aa82-cd3d2c77c3b8"
+    ],
+    "motivo": "El aviso de la recompensa adjunta el mismo afiche azul de Perrito. Coinciden la foto, contacto impreso, lugar y fecha."
+  },
+  {
+    "ids": [
+      "3783e968-c8ca-563c-a38d-38e1d14f4586",
+      "38afa3cb-782a-5762-988a-b440961dd962",
+      "4e4c5aa0-e54f-50b7-a937-16cea934411d"
+    ],
+    "motivo": "El afiche nombra a Cucho, de 11 meses, con el mismo pelaje gris, lugar y dirección en Avenida Pajaritos y Avenida Sur."
+  },
+  {
+    "ids": [
+      "74104707-c350-5d8c-8573-f89a04b55332",
+      "9f7f120a-258e-5135-b5f0-236e2bd24321",
+      "d6ae4966-9c24-5c06-92f8-44a321a8b3e3",
+      "e24ccc14-6530-57ff-af79-c43e77e45cec"
+    ],
+    "motivo": "Cada fuente repite la huida de Ito de 12 años durante su paseo en el mismo cruce, con el mismo contacto."
+  },
+  {
+    "ids": [
+      "84083325-6766-5a8a-a75a-dfa798d3f7d9",
+      "8c4097d6-22f8-5990-955f-4d1d37df945a",
+      "b63affcd-315d-5ba8-83eb-80300089bbe8",
+      "ed44260d-fac4-5959-93b7-3bbff377ad87"
+    ],
+    "motivo": "Texto y contacto idénticos sobre Kobu, perdido en Cerro Navia y avistado en Puente Lonquén."
   }
 ]
