@@ -4,9 +4,18 @@ import {readFile} from 'node:fs/promises';
 import {JSDOM} from 'jsdom';
 const code=await readFile(new URL('../js/comunidad-demo.js',import.meta.url),'utf8');
 const rows=JSON.parse(await readFile(new URL('../data/comunidad-demo.json',import.meta.url),'utf8'));
-function setup(host){const dom=new JSDOM('<div data-animal-group="descubrir"></div>',{url:`https://${host}/ladra/`,runScripts:'outside-only'});dom.window.fetch=async()=>({ok:true,json:async()=>rows});dom.window.HTMLDialogElement.prototype.showModal=function(){this.open=true;};dom.window.HTMLDialogElement.prototype.close=function(){this.open=false;};dom.window.eval(code);return dom;}
+function setup(host,path=''){const dom=new JSDOM('<div data-animal-group="descubrir"></div>',{url:`https://${host}/ladra/${path}`,runScripts:'outside-only'});dom.window.fetch=async()=>({ok:true,json:async()=>rows});dom.window.HTMLDialogElement.prototype.showModal=function(){this.open=true;};dom.window.HTMLDialogElement.prototype.close=function(){this.open=false;};dom.window.eval(code);return dom;}
 test('24 perfiles, fotos y ofertas sin crear cuentas o contactos reales',async()=>{const d=setup('dev.convergenciaaura.cl');await d.window.ladraDemo.ready;assert.equal(d.window.document.querySelectorAll('[data-demo-profile]').length,24);assert.equal(d.window.ladraDemo.servicios.length+d.window.ladraDemo.productos.length,24);for(const r of rows){assert.match(r.foto,/^assets\/demo\/perfil-\d{2}\.webp$/);assert.ok(r.precio>0);}d.window.ladraDemo.abrir(rows[0].id);assert.equal(d.window.document.querySelectorAll('.demo-profile .demo-badge').length,1);assert.equal(d.window.document.querySelectorAll('form').length,0);assert.equal(d.window.document.querySelectorAll('a[href^="tel:"]').length,0);d.window.close();});
 test('producción no carga ni muestra perfiles ficticios',async()=>{const d=setup('convergenciaaura.cl');await d.window.ladraDemo.ready;assert.equal(d.window.ladraDemo.personas.length,0);assert.equal(d.window.document.querySelectorAll('[data-demo-profile]').length,0);d.window.close();});
+test('el enlace directo abre la ficha demo de la mascota solicitada', async () => {
+  const pet = rows[1];
+  const dom = setup('dev.convergenciaaura.cl', `?ficha=${pet.id}#red`);
+  try {
+    await dom.window.ladraDemo.ready;
+    const profile = dom.window.document.querySelector('dialog.demo-profile[open]');
+    assert.equal(profile.querySelector('.demo-pet-line strong').textContent, pet.mascota);
+  } finally { dom.window.close(); }
+});
 const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const feedCode=(await readFile(new URL('../js/feed.js',import.meta.url),'utf8')).replace(/import\('\.\/feed-interacciones-ui\.mjs[^']*'\)/,'Promise.resolve({montarInteracciones:async()=>{}})');
 const redCode=await readFile(new URL('../js/descubrir.js',import.meta.url),'utf8');

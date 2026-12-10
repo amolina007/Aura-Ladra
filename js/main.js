@@ -3865,6 +3865,7 @@
   }
 
   async function initialize() {
+    const linkedPet = new URLSearchParams(window.location.search).get('ficha') || '';
     document.querySelector('[data-year]').textContent = new Date().getFullYear();
     setDefaultObservedDate();
     initializeMap();
@@ -3888,6 +3889,11 @@
     if (versionInicial === versionSesion) {
       await syncSession(data.session);
       if (versionInicial === versionSesion) completeMagicLinkReturn(data.session);
+    }
+    if (/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(linkedPet)) {
+      const opened = await openPetProfileById(linkedPet.toLowerCase()).catch(() => false);
+      const message = document.querySelector('[data-linked-pet-message]');
+      if (message) message.hidden = opened;
     }
     try { await refreshWanted(); } catch (error) { console.warn('AuraLadra: Most Wanted no cargó.', error); }
   }

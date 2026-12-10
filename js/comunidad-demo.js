@@ -4,6 +4,7 @@
   const enabled = ['dev.convergenciaaura.cl','dev--auraladra-convergencia-aura.netlify.app','localhost','127.0.0.1'].includes(location.hostname);
   const api = window.ladraDemo = { personas: [], servicios: [], productos: [], publicaciones: [], seguidos: () => [], ready: Promise.resolve() };
   if (!enabled) return;
+  const linkedPet = new URLSearchParams(location.search).get('ficha') || '';
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const money = n => '$' + Number(n).toLocaleString('es-CL');
   const photo = p => new URL(p.foto, document.baseURI).href;
@@ -76,5 +77,12 @@
       render();const form=document.querySelector('[data-desc-filtros]');form?.addEventListener('input',render);form?.addEventListener('change',render);form?.addEventListener('reset',()=>setTimeout(render,0));
     }
     notifyFollow();document.dispatchEvent(new Event('comunidad-demo:lista'));
-  }).catch(() => {});
+  }).catch(() => {}).then(() => {
+    if (!/^demo-\d+$/.test(linkedPet)) return;
+    if (api.personas.some(({ id }) => id === linkedPet)) api.abrir(linkedPet);
+    else {
+      const message = document.querySelector('[data-linked-pet-message]');
+      if (message) message.hidden = false;
+    }
+  });
 })();
