@@ -524,10 +524,35 @@
   },
   {
     "ids": [
+      "89c93343-0e1e-5007-a85d-33d9478da13b",
       "9a469125-d0f4-55f6-823f-ef7be17f708c",
       "e4a6ac11-bc1a-5ba2-bee4-b5919cc25778",
       "e797aa41-d270-5b62-a954-3cf31e59d427"
     ],
-    "motivo": "El afiche reúne las dos fotos de las fuentes separadas y confirma el collar morado, el extravío del 7 de diciembre y el sector Plaza Las Aralias de Maipú."
+    "motivo": "Chanel: mismo afiche y fotos, mismo collar morado, plaza Las Aralias y fecha del 7 de diciembre."
+  },
+  {
+    "ids": [
+      "0833db79-c66a-5e38-a6a9-087293ebadf5",
+      "25180e8d-362a-55ee-96bb-38e23635fccd",
+      "cf8b0d3b-bb3c-572f-98cf-3b941980e9e0",
+      "f8bbb509-46d1-5089-8c41-2941b283feb2"
+    ],
+    "motivo": "Bast: mismo afiche y gato de collar celeste con corte en la oreja. La publicación sin foto repite literalmente la descripción distintiva con un minuto de diferencia."
+  },
+  {
+    "ids": [
+      "20c525eb-a5ba-54f6-8e0c-8adf67ec8411",
+      "22d5e7bd-1a73-5465-985d-3544fb7629d3",
+      "dd7587fd-e2b1-53d8-b032-ee1c4cbeaa0b"
+    ],
+    "motivo": "Mismo avistamiento de Pajaritos con Teniente Cruz. Se repite literalmente el relato del atropello, además del perro, la rejilla y el borde amarillo en las imágenes adjuntas."
+  },
+  {
+    "ids": [
+      "d549c1ec-36c0-5b9f-a30b-c63846ad918d",
+      "fac8d531-5fe1-5727-b057-c4ce51436409"
+    ],
+    "motivo": "Baloo: la búsqueda y el aviso posterior de que el perro fue encontrado se publicaron el mismo día con una foto idéntica y en el mismo sector de Maipú."
   }
 ]
