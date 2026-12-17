@@ -554,5 +554,67 @@
       "fac8d531-5fe1-5727-b057-c4ce51436409"
     ],
     "motivo": "Baloo: la búsqueda y el aviso posterior de que el perro fue encontrado se publicaron el mismo día con una foto idéntica y en el mismo sector de Maipú."
+  },
+  {
+    "ids": [
+      "7154328f-b00a-5157-9444-ea6b498031a9",
+      "aa31b4a2-4a20-5751-b33f-76d6b180d922",
+      "b7d3475e-6a0d-50b9-b2f6-94051e1dd084",
+      "bb270cd6-f312-5004-a602-5b58dd638420",
+      "cb52a3ac-bd29-5a8e-b6a4-4bed756f40f8",
+      "dbb85a8c-ab94-5537-8995-b5d5269e6fff"
+    ],
+    "motivo": "Guardián: el afiche del reencuentro conserva foto y nombre del afiche de búsqueda; las otras publicaciones muestran exactamente al mismo perro sobre el sillón del afiche."
+  },
+  {
+    "ids": [
+      "03b30a31-836b-5dc6-95fd-594c4656625f",
+      "1a625b88-4239-5e81-81e2-dce6bfd3718f",
+      "690d9bc0-fcb1-5b54-9a5f-8278520d0830",
+      "c6a98517-987e-513f-ad78-5596619d951f"
+    ],
+    "motivo": "Mismo perro reportado fallecido. Las fotos coinciden con el relato detallado del atropello en Cuatro Poniente con Flores del Campo y la sepultura."
+  },
+  {
+    "ids": [
+      "42431820-c24b-512b-9b65-64335b4e1b2b",
+      "75bae749-0b08-576e-ac88-0c35161fbf41",
+      "937e3db6-c025-5b86-9924-08c101da99bf",
+      "bc449f24-a4de-531e-91c6-775a0b6e0342",
+      "f6d4894d-bd11-5af6-8f14-9de423959759",
+      "f7839100-3db9-5c69-82ca-222296dc95c8"
+    ],
+    "motivo": "Roky o Rocky/Toti: imágenes del mismo perro con franja blanca, manchas y pecho coincidentes, fecha y hora del escape, mismo sector de Quinta Vergara y descripción del collar verde con huesitos."
+  },
+  {
+    "ids": [
+      "d74dc723-d030-5997-8139-5efc4785fd5c",
+      "e84684c9-9b80-5ac1-a792-ee9b85410191"
+    ],
+    "motivo": "Ambos avisos muestran exactamente el mismo perro y la misma foto en la puerta sobre baldosas rojas; el aviso más completo indica búsqueda activa."
+  },
+  {
+    "ids": [
+      "287d85f6-8019-5f49-8a34-72549c75d7f2",
+      "56913e8d-e1c7-5aa2-8627-007666f7a640",
+      "c2d4b250-5556-5d02-8190-e7bcebfcc19c",
+      "efed5afc-0f76-52b5-a880-db44beb937dd",
+      "f8c312bd-a77e-532a-8041-065cff469eb5"
+    ],
+    "motivo": "Mismo gato gris y blanco: misma foto junto a la vereda en los avisos del mismo sector, con descripción de varios días de avistamientos."
+  },
+  {
+    "ids": [
+      "606f0d5e-f4a0-5e0c-b1eb-2908c8f2e896",
+      "92be2220-be6a-5fee-a178-05c7c3fedf5b"
+    ],
+    "motivo": "El afiche incluye la misma foto del perro sentado que el aviso del rescate en la Autopista 78, con cola corta y patrón de manchas coincidente."
+  },
+  {
+    "ids": [
+      "dc8119f8-55b8-5413-b85c-c82d60c01f5c",
+      "fcd8c8d2-a759-5873-80c2-ed58ae3f0def"
+    ],
+    "motivo": "Mismo perro blanco con arnés negro de estampado blanco y pelaje del hocico coincidente. Se reporta a pocos metros con 17 horas de diferencia y ambos relatos señalan que una persona ya lo buscaba."
   }
 ]
