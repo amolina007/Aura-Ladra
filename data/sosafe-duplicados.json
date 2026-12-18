@@ -577,17 +577,6 @@
   },
   {
     "ids": [
-      "42431820-c24b-512b-9b65-64335b4e1b2b",
-      "75bae749-0b08-576e-ac88-0c35161fbf41",
-      "937e3db6-c025-5b86-9924-08c101da99bf",
-      "bc449f24-a4de-531e-91c6-775a0b6e0342",
-      "f6d4894d-bd11-5af6-8f14-9de423959759",
-      "f7839100-3db9-5c69-82ca-222296dc95c8"
-    ],
-    "motivo": "Roky o Rocky/Toti: imágenes del mismo perro con franja blanca, manchas y pecho coincidentes, fecha y hora del escape, mismo sector de Quinta Vergara y descripción del collar verde con huesitos."
-  },
-  {
-    "ids": [
       "d74dc723-d030-5997-8139-5efc4785fd5c",
       "e84684c9-9b80-5ac1-a792-ee9b85410191"
     ],
@@ -616,5 +605,52 @@
       "fcd8c8d2-a759-5873-80c2-ed58ae3f0def"
     ],
     "motivo": "Mismo perro blanco con arnés negro de estampado blanco y pelaje del hocico coincidente. Se reporta a pocos metros con 17 horas de diferencia y ambos relatos señalan que una persona ya lo buscaba."
+  },
+  {
+    "ids": [
+      "15b864f0-715c-5aeb-afaf-86c9394ab16c",
+      "3b8afd82-d4f7-5de8-ad5f-af49ef6e6e46",
+      "42431820-c24b-512b-9b65-64335b4e1b2b",
+      "456fa985-3ee2-5c92-a972-4a08a0714b9a",
+      "75bae749-0b08-576e-ac88-0c35161fbf41",
+      "7fa1f4ea-ee24-54e6-abee-670233e89e91",
+      "934a3416-448f-563c-8b77-408c759ffb9d",
+      "937e3db6-c025-5b86-9924-08c101da99bf",
+      "bc449f24-a4de-531e-91c6-775a0b6e0342",
+      "c8034bd3-7c5c-5654-99f8-1ab200e815d5",
+      "cec7a1ed-87bc-52e8-b447-02669be405e9",
+      "f6d4894d-bd11-5af6-8f14-9de423959759",
+      "f7839100-3db9-5c69-82ca-222296dc95c8"
+    ],
+    "motivo": "Rocky/Toti: mismo sector de Quinta Vergara con Las Tinajas, misma descripción del collar y mismas fotos con pecho blanco. El aviso posterior de reencuentro reproduce la foto del perro detrás de la baranda."
+  },
+  {
+    "ids": [
+      "3d444c3b-0005-5044-bae5-b07d096c8320",
+      "b342e4d2-cf94-5453-b0ee-3348044ca7cc"
+    ],
+    "motivo": "Mismo perro bajo resguardo, con collar rosa y cascabel, pelo blanco y el mismo lugar interior visible en ambas fotos."
+  },
+  {
+    "ids": [
+      "23b347b6-ebc0-5e57-bd13-58fd1e270acc",
+      "3c420739-7b73-560a-8d82-e901505cb114",
+      "fa5ad8b5-542b-51e1-84ce-4da35dc70f81"
+    ],
+    "motivo": "Misma foto del cachorro café al lado de la caja de herramientas, hacia el mismo momento y con el mismo relato del riesgo de atropello."
+  },
+  {
+    "ids": [
+      "cc2e6a11-efae-5774-82fb-d42d3251efae",
+      "eb956634-e7e1-5627-a310-e9205a80c7d8"
+    ],
+    "motivo": "Mismo gato blanco y negro en el mismo pretil amarillo de Plaza Maipú. Las fotos consecutivas muestran las mismas manchas blancas y negras, cola y collar."
+  },
+  {
+    "ids": [
+      "7909faaa-129e-5903-ac1f-e7520e6b3cf3",
+      "cbce4bab-bbef-5eeb-8734-1ab263d9e8c6"
+    ],
+    "motivo": "Zeus: mismo afiche con fotos de la ninfa gris, fecha 12 de diciembre y sector La Farfana."
   }
 ]
