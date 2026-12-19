@@ -533,15 +533,6 @@
   },
   {
     "ids": [
-      "0833db79-c66a-5e38-a6a9-087293ebadf5",
-      "25180e8d-362a-55ee-96bb-38e23635fccd",
-      "cf8b0d3b-bb3c-572f-98cf-3b941980e9e0",
-      "f8bbb509-46d1-5089-8c41-2941b283feb2"
-    ],
-    "motivo": "Bast: mismo afiche y gato de collar celeste con corte en la oreja. La publicación sin foto repite literalmente la descripción distintiva con un minuto de diferencia."
-  },
-  {
-    "ids": [
       "20c525eb-a5ba-54f6-8e0c-8adf67ec8411",
       "22d5e7bd-1a73-5465-985d-3544fb7629d3",
       "dd7587fd-e2b1-53d8-b032-ee1c4cbeaa0b"
@@ -652,5 +643,41 @@
       "cbce4bab-bbef-5eeb-8734-1ab263d9e8c6"
     ],
     "motivo": "Zeus: mismo afiche con fotos de la ninfa gris, fecha 12 de diciembre y sector La Farfana."
+  },
+  {
+    "ids": [
+      "18e560cc-129c-5ca5-b3de-609be8dd06cb",
+      "63cfbaaa-9142-5fa7-9592-b39c114ba674",
+      "906e276d-a244-53c0-a366-efd54fab7036"
+    ],
+    "motivo": "Misma perra atigrada con el mismo arnés gris y collar multicolor. El aviso de reencuentro comparte la foto del perro en el sofá y es posterior a la búsqueda en el hogar temporal."
+  },
+  {
+    "ids": [
+      "6b5163c3-67d3-5cbe-971a-10649211aa0f",
+      "91d7671a-60cb-53ed-8a51-5107caeecdb3"
+    ],
+    "motivo": "Estrella: misma gata atigrada naranja, mismo collar, misma foto al lado del árbol navideño y nombre coincidente."
+  },
+  {
+    "ids": [
+      "0833db79-c66a-5e38-a6a9-087293ebadf5",
+      "25180e8d-362a-55ee-96bb-38e23635fccd",
+      "597d7c8d-7651-5c1b-981d-2180dad88285",
+      "c081fc6a-bee2-5aa6-9151-13e3eeafa149",
+      "cf8b0d3b-bb3c-572f-98cf-3b941980e9e0",
+      "e8d2a9ec-99d7-5b6e-82f6-283fec5a8c5c",
+      "ecf2c3b4-9cba-5391-b934-641bca6fa08e",
+      "f8bbb509-46d1-5089-8c41-2941b283feb2"
+    ],
+    "motivo": "Bast: las republicaciones reproducen el mismo afiche con el gato de collar celeste, el tajo en la misma oreja y el mismo sector."
+  },
+  {
+    "ids": [
+      "931c0789-ade0-50d9-8789-6f12db635c5c",
+      "f9e553b9-7aad-5556-a98e-8c4e8aea7982",
+      "feb08077-962d-501b-82c1-75b447fc6c1a"
+    ],
+    "motivo": "Mismo perro negro de pelaje áspero con hocico canoso, mancha en pecho e igual hora y relato del hallazgo. En las fotos se ve a la misma persona con polera negra de letras doradas, en la plaza y junto al pasaje del resguardo."
   }
 ]
