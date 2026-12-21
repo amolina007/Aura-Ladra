@@ -682,16 +682,6 @@
   },
   {
     "ids": [
-      "6b5163c3-67d3-5cbe-971a-10649211aa0f",
-      "7e01ec4b-1228-59b6-b84a-d3630162ff8b",
-      "91d7671a-60cb-53ed-8a51-5107caeecdb3",
-      "d0957491-4523-59ae-ab79-500aea12e233",
-      "e8453060-c9fb-50d1-b53a-537c66b62555"
-    ],
-    "motivo": "Misma gata de pelaje naranja con collar naranja; coincide con la foto junto al árbol y el afiche. Los contactos y el cruce del avistamiento corroboran."
-  },
-  {
-    "ids": [
       "7e54dd73-d18d-5d0a-ad8e-519e05abfef4",
       "85fa93b7-3f62-519e-8ef3-ca07a9f4fd9b"
     ],
@@ -764,5 +754,79 @@
       "faa20949-a965-5cf6-8b49-c7c1d6b31123"
     ],
     "motivo": "Mismo texto del rescate en 4 Álamos y aviso de que no localizaron a sus dueños."
+  },
+  {
+    "ids": [
+      "1a442e41-938d-5065-9f76-7b2e5abaf423",
+      "256fc48c-1e05-5582-babe-88d572888334",
+      "2e9b4778-0032-5075-a15f-4c2fb6ab1526",
+      "77d263f7-279a-537f-9195-39b73ec5e4a9",
+      "9299bb3c-8199-52d1-abf9-41dd7a9c9ecc",
+      "e25b2e41-7044-5b67-bb57-8e18d026bca7"
+    ],
+    "motivo": "Las republicaciones coinciden palabra por palabra en la fecha del extravío, el tratamiento y la zona con menos pelo de la cola, además del contacto y las fotos de Milka."
+  },
+  {
+    "ids": [
+      "a41fee95-78d0-547e-8aff-30ef99b7e903",
+      "f5833a10-acc1-5dcb-8389-4576aae2e63f"
+    ],
+    "motivo": "Las dos publicaciones consecutivas describen un avistamiento de la misma mascota con collar rojo en Relque con Germán Riesco."
+  },
+  {
+    "ids": [
+      "1794dff8-ad63-59a3-87af-f33a1fe37199",
+      "645c90d9-b785-5e07-a5b1-926daae7784f"
+    ],
+    "motivo": "Coinciden el contacto explícito, la gata mayor llamada Sofía y la distribución del pelaje gris y blanco del afiche y la foto anterior."
+  },
+  {
+    "ids": [
+      "57caca45-f191-5d8b-a971-093ee9d621b1",
+      "6b5163c3-67d3-5cbe-971a-10649211aa0f",
+      "7e01ec4b-1228-59b6-b84a-d3630162ff8b",
+      "91d7671a-60cb-53ed-8a51-5107caeecdb3",
+      "d0957491-4523-59ae-ab79-500aea12e233",
+      "e8453060-c9fb-50d1-b53a-537c66b62555"
+    ],
+    "motivo": "La publicación nueva vuelve a mostrar el afiche de Estrella. Coinciden la gata naranja, el collar, las dos vías de contacto y la foto del caso."
+  },
+  {
+    "ids": [
+      "85087e06-64cc-5cec-ad88-b58af94285d1",
+      "e59d24a8-abdc-5ce9-884d-1c1fa23d9172",
+      "fbc29354-6389-5395-9e5f-5e0d95e14396"
+    ],
+    "motivo": "Las tres publicaciones repiten la foto del mismo perro con arnés y manta, y el hallazgo en Parque 3 Poniente."
+  },
+  {
+    "ids": [
+      "2cd365c3-ca53-5ce3-aec2-031d2104a239",
+      "60b84f94-302c-5c34-97b0-65c250b8b5b5",
+      "e9f8ab38-07e3-5d7c-969e-15b1d060703b"
+    ],
+    "motivo": "La nueva búsqueda de Mino reproduce el retrato anterior y coincide el collar negro con dorado, la condición de castrado y el contacto."
+  },
+  {
+    "ids": [
+      "2c098596-c821-5807-bb7d-0bf9ba695821",
+      "ae297afd-19c8-5d8b-8c81-4d2f529de9d8",
+      "e752fcca-7b91-5cad-885f-1182b2c8c6e0"
+    ],
+    "motivo": "Las dos republicaciones del afiche reproducen el retrato exacto del aviso anterior de Lu y nombran el mismo sector."
+  },
+  {
+    "ids": [
+      "2fd66279-2aa5-5997-9623-c5aa4ad25af9",
+      "c4a800b4-66c6-58d5-8bce-eab321cc0350"
+    ],
+    "motivo": "Los avisos aparecen con un minuto de diferencia y el mismo contacto. Las fotos muestran el mismo bulldog francés de color canela con máscara negra y una mancha clara en el pecho."
+  },
+  {
+    "ids": [
+      "57bccce0-3330-5edf-93fd-985b2a56401d",
+      "d7b5e1e9-3d57-56c6-a404-56f1c29c6475"
+    ],
+    "motivo": "Las dos publicaciones muestran la misma foto, con dos perros juntos en la feria y la misma disposición de personas y cemento."
   }
 ]
