@@ -428,31 +428,6 @@
   },
   {
     "ids": [
-      "04f7da92-c6ce-5535-866a-98ebb3da5a30",
-      "05b44a45-adca-581c-aa4c-f0baaebf3098",
-      "31b11462-8265-5fca-acee-ae30c2f30853",
-      "3490cb4b-801f-58ab-ba02-767fe2c2123d",
-      "3a7928dd-356b-5063-a040-46c2b6312235",
-      "42bf7193-365e-5fa4-9bd0-6cb9dc45727c",
-      "4965661b-1462-57e4-add1-048c0ba2ece3",
-      "4baa50d8-b8b7-5961-8bec-04761b03d5e4",
-      "51e704d6-21b3-5fde-be16-df4cc1280823",
-      "66501755-2924-52c3-8ba7-00b7ff20c21a",
-      "73bc1bea-0369-5e56-a94a-33517c95b169",
-      "842f7ea7-a096-52f3-9763-6c2d3e2a9990",
-      "98f148f3-5dd3-587e-a514-f3d0cecbb4c3",
-      "ad225bce-f7ff-5c33-87b2-1870c771ef39",
-      "ad2cffea-dc6c-5624-bdd1-1ce7247fedfb",
-      "b1be96fe-c349-5799-ad88-4418ec9f7bbf",
-      "c9980543-cae4-5c6e-8ca6-332ce15647e8",
-      "dd5e3dd0-181f-52a8-98d1-56849a490c42",
-      "f9306fe3-1aa1-53cc-a87e-27a8dbad6470",
-      "fff9a231-3576-536b-b4df-13310daac1a8"
-    ],
-    "motivo": "Todos corresponden a Benito. Cotejo de las fotos, la marca en E de la oreja, dientes ausentes y la desaparición del 3 de diciembre."
-  },
-  {
-    "ids": [
       "065af8c8-cdd1-566a-8cbf-e3129ade46c8",
       "2668a4e3-ed7e-585e-af87-c56cbab3c985",
       "3d26376f-5098-5e51-8717-b2dea9a1179c",
@@ -729,13 +704,6 @@
   },
   {
     "ids": [
-      "ed0b3ba0-3b5d-5502-875e-87726b15cf2c",
-      "f0746052-8e64-54a2-9294-dd85aa61b86d"
-    ],
-    "motivo": "La búsqueda de Luli se republica con exactamente la misma imagen."
-  },
-  {
-    "ids": [
       "1011b218-4cc2-53f5-aec0-00bd19ae64d7",
       "b21795db-11a9-54f6-9920-9186caa970cb"
     ],
@@ -801,14 +769,6 @@
   },
   {
     "ids": [
-      "2cd365c3-ca53-5ce3-aec2-031d2104a239",
-      "60b84f94-302c-5c34-97b0-65c250b8b5b5",
-      "e9f8ab38-07e3-5d7c-969e-15b1d060703b"
-    ],
-    "motivo": "La nueva búsqueda de Mino reproduce el retrato anterior y coincide el collar negro con dorado, la condición de castrado y el contacto."
-  },
-  {
-    "ids": [
       "2c098596-c821-5807-bb7d-0bf9ba695821",
       "ae297afd-19c8-5d8b-8c81-4d2f529de9d8",
       "e752fcca-7b91-5cad-885f-1182b2c8c6e0"
@@ -828,5 +788,98 @@
       "d7b5e1e9-3d57-56c6-a404-56f1c29c6475"
     ],
     "motivo": "Las dos publicaciones muestran la misma foto, con dos perros juntos en la feria y la misma disposición de personas y cemento."
+  },
+  {
+    "ids": [
+      "04f7da92-c6ce-5535-866a-98ebb3da5a30",
+      "05b44a45-adca-581c-aa4c-f0baaebf3098",
+      "31b11462-8265-5fca-acee-ae30c2f30853",
+      "3490cb4b-801f-58ab-ba02-767fe2c2123d",
+      "3a7928dd-356b-5063-a040-46c2b6312235",
+      "42bf7193-365e-5fa4-9bd0-6cb9dc45727c",
+      "475ac494-6388-5a64-bd38-dc52abe9f225",
+      "4965661b-1462-57e4-add1-048c0ba2ece3",
+      "4baa50d8-b8b7-5961-8bec-04761b03d5e4",
+      "51e704d6-21b3-5fde-be16-df4cc1280823",
+      "66501755-2924-52c3-8ba7-00b7ff20c21a",
+      "73bc1bea-0369-5e56-a94a-33517c95b169",
+      "818402df-4a84-5302-822c-9490108987c1",
+      "842f7ea7-a096-52f3-9763-6c2d3e2a9990",
+      "98f148f3-5dd3-587e-a514-f3d0cecbb4c3",
+      "ad225bce-f7ff-5c33-87b2-1870c771ef39",
+      "ad2cffea-dc6c-5624-bdd1-1ce7247fedfb",
+      "b1be96fe-c349-5799-ad88-4418ec9f7bbf",
+      "c9980543-cae4-5c6e-8ca6-332ce15647e8",
+      "dd5e3dd0-181f-52a8-98d1-56849a490c42",
+      "e47e76a0-d1b5-5d29-9abd-d09273e7e0f2",
+      "f9306fe3-1aa1-53cc-a87e-27a8dbad6470",
+      "fff9a231-3576-536b-b4df-13310daac1a8"
+    ],
+    "motivo": "Las republicaciones muestran el mismo afiche de Benito y repiten la fecha, la «E» marcada en una oreja y la falta de colmillos."
+  },
+  {
+    "ids": [
+      "2cd365c3-ca53-5ce3-aec2-031d2104a239",
+      "32f19b06-0bd6-50e9-a2fb-ffd3def07128",
+      "60b84f94-302c-5c34-97b0-65c250b8b5b5",
+      "e9f8ab38-07e3-5d7c-969e-15b1d060703b"
+    ],
+    "motivo": "La publicación reproduce el retrato anterior de Mino. Coinciden el nombre, el contacto y la condición de castrado."
+  },
+  {
+    "ids": [
+      "31e217d5-a368-5129-95f6-779805cf3408",
+      "59ec869c-7539-51ac-a31a-caa57cec69cf",
+      "ed0b3ba0-3b5d-5502-875e-87726b15cf2c",
+      "f0746052-8e64-54a2-9294-dd85aa61b86d"
+    ],
+    "motivo": "La captura de seguimiento de Luli reproduce dos de sus publicaciones anteriores y el retrato original. El aviso de la misma tarde reitera esa búsqueda en el mismo sector."
+  },
+  {
+    "ids": [
+      "19b33c7e-5e1e-586f-aa40-e811f5016a1c",
+      "353dabf1-58e3-5df6-a884-d9de60c8e819",
+      "45bc792d-31e3-5281-a8a3-9ff2d2649bdd",
+      "553782ed-0129-50bb-8581-b38522c83e52",
+      "5bf3c9e3-3ed5-5b63-94de-27e76833f432",
+      "8d09d842-4a3c-5df0-9bb8-04ea37c427ff"
+    ],
+    "motivo": "Misma fotografía del perro Atho de pie junto a una silla y una pelota, reproducida también en tres afiches; coinciden las marcas y el contacto."
+  },
+  {
+    "ids": [
+      "3256cdd8-f166-5f3d-b391-0dbd97867a38",
+      "fb28aa17-c9ea-55d6-8375-cb512856f1c6"
+    ],
+    "motivo": "Mismo afiche y fotografía del perro pequeño negro encontrado en Plaza de Maipú, con el mismo contacto."
+  },
+  {
+    "ids": [
+      "4ad87f73-63a3-58c7-a37c-ed3a0436f773",
+      "710399bc-8e4a-5001-8f87-84ceef7d5b00",
+      "bdf6dd2a-9904-5431-90aa-f0360bcd7a84",
+      "c08f56d6-be95-5144-87df-bce8f194748c"
+    ],
+    "motivo": "Los avisos muestran exactamente al mismo perro con arnés, correa clara, piso y mueble de fondo. La descripción y el sector coinciden."
+  },
+  {
+    "ids": [
+      "1640b4e5-1911-53a6-9aff-684fd4a42e42",
+      "1c45599c-d76a-5968-91aa-bb89b092d3f7",
+      "2b048b57-f7c8-5f50-b68d-7a77293d7054",
+      "50799faf-56f1-5f9b-8333-2b88c893d4e5",
+      "90b2d1b9-69d6-5baa-8aba-18601c447cf2",
+      "93f6d2ad-1f7a-56b3-a7a7-ee9835661cf4",
+      "e9826c46-9d9e-5f5a-9068-0f93aec5bead"
+    ],
+    "motivo": "Misma fotografía del poodle blanco con collar rojo y misma calle Silva Carvallo, cruce con Julio Verne. Los avisos describen el mismo hallazgo."
+  },
+  {
+    "ids": [
+      "3478f773-b502-5f3d-9277-4fe42ef32078",
+      "9a23d906-1050-5167-851d-540afe291c49",
+      "bbec1efe-a982-5a08-b649-2e533fe522d3"
+    ],
+    "motivo": "Las actualizaciones reproducen el afiche de Cholito con la misma foto, el mismo collar, la zona y el contacto."
   }
 ]
