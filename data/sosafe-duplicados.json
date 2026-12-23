@@ -629,19 +629,6 @@
   },
   {
     "ids": [
-      "0833db79-c66a-5e38-a6a9-087293ebadf5",
-      "25180e8d-362a-55ee-96bb-38e23635fccd",
-      "597d7c8d-7651-5c1b-981d-2180dad88285",
-      "c081fc6a-bee2-5aa6-9151-13e3eeafa149",
-      "cf8b0d3b-bb3c-572f-98cf-3b941980e9e0",
-      "e8d2a9ec-99d7-5b6e-82f6-283fec5a8c5c",
-      "ecf2c3b4-9cba-5391-b934-641bca6fa08e",
-      "f8bbb509-46d1-5089-8c41-2941b283feb2"
-    ],
-    "motivo": "Bast: las republicaciones reproducen el mismo afiche con el gato de collar celeste, el tajo en la misma oreja y el mismo sector."
-  },
-  {
-    "ids": [
       "931c0789-ade0-50d9-8789-6f12db635c5c",
       "f9e553b9-7aad-5556-a98e-8c4e8aea7982",
       "feb08077-962d-501b-82c1-75b447fc6c1a"
@@ -881,5 +868,70 @@
       "bbec1efe-a982-5a08-b649-2e533fe522d3"
     ],
     "motivo": "Las actualizaciones reproducen el afiche de Cholito con la misma foto, el mismo collar, la zona y el contacto."
+  },
+  {
+    "ids": [
+      "2622bbea-229e-5177-928b-97c7a1af0fa6",
+      "7c8a5abd-990e-59d7-b02b-e99429ac4190",
+      "a6690db6-938d-5146-a164-b52fc49c58bb"
+    ],
+    "motivo": "Las tres publicaciones reproducen el mismo retrato de Churrasco junto a la ventana y coinciden su nombre y pelaje."
+  },
+  {
+    "ids": [
+      "097babb3-39e5-5f3d-80ba-dbbd710e880a",
+      "23a2e97b-80fd-5355-9f07-91177225b840",
+      "35bd3404-3023-5d06-91e3-e63381ea5a5a",
+      "7a3ea0b2-35c4-5723-afcb-cdd1a49bbc3e",
+      "b41ae915-c370-5448-b45c-aa293d07b136",
+      "cf31d9e4-f5ea-5c75-bda1-4ca7c5f00dd0"
+    ],
+    "motivo": "Los avisos coinciden en la misma perra negra Luly, collar rojo y contacto. Las fotos muestran sus rasgos y el mismo piso en las tomas de interior."
+  },
+  {
+    "ids": [
+      "0833db79-c66a-5e38-a6a9-087293ebadf5",
+      "15a7654f-9891-55e6-a47c-91ea9fa5c7bb",
+      "25180e8d-362a-55ee-96bb-38e23635fccd",
+      "2b6529c3-f710-5059-b0cb-90f4e41593b2",
+      "53cc2438-5c1d-5aec-814f-a64e1dc92531",
+      "597d7c8d-7651-5c1b-981d-2180dad88285",
+      "69cde736-a0a2-59c2-ba2f-eb584aeb181d",
+      "c081fc6a-bee2-5aa6-9151-13e3eeafa149",
+      "cf8b0d3b-bb3c-572f-98cf-3b941980e9e0",
+      "e8d2a9ec-99d7-5b6e-82f6-283fec5a8c5c",
+      "ecf2c3b4-9cba-5391-b934-641bca6fa08e",
+      "f8bbb509-46d1-5089-8c41-2941b283feb2"
+    ],
+    "motivo": "El nuevo afiche reproduce el retrato de Bast con collar calipso y coincide con las marcas de la oreja y la barbilla descritas antes."
+  },
+  {
+    "ids": [
+      "0068b713-27d4-5246-9933-85c017a04d76",
+      "0485276e-20dd-5bbc-8c83-04265780f559",
+      "12fa41af-e69f-505e-8c70-167594a3a9a2",
+      "1311569e-f742-5331-bf70-a1940be53625",
+      "1f53fbaa-41e3-594c-a9be-f6cab0fd8271",
+      "27d11e4d-7b9a-52fb-938f-78aefd55f68d",
+      "37b93f3d-5a24-5798-872f-5714289647ba",
+      "53e1db89-8a52-5225-aae0-d7b286eeff6b",
+      "5d2ff222-5325-5805-b4b3-48cdeeafe98b",
+      "6911975f-70fa-54ab-9de6-3d3f604d8be9",
+      "697ea16c-deba-5f5a-acbc-289c87d5401d",
+      "6da8c3fd-78e7-57d7-a11a-5fb477dfe8d1",
+      "7ae3543e-4eba-5c92-909c-d25bac6b44a8",
+      "aaf65015-a1a1-5780-a950-6126d56e58af",
+      "bdb7b471-05fd-5397-93f0-e365172bdd80",
+      "ef1c62b3-fc73-5ce7-b93b-1b76ffec5dfe",
+      "f372d2e2-a019-52ce-916a-ff602984414f"
+    ],
+    "motivo": "Los avisos vuelven a usar las mismas fotos de Loki en el cerro, el campo, la playa y dentro de casa. Coinciden el pelaje, el contacto y la fecha de extravío cuando figura en la descripción."
+  },
+  {
+    "ids": [
+      "0b9d0a82-3beb-56be-91a4-8b248aecaac6",
+      "795635f1-ed90-558b-a048-a569d416a653"
+    ],
+    "motivo": "Las dos fotos muestran al mismo perro pequeño con lomo oscuro, orejas y cara características, al lado de la misma rampa y de la misma persona, con escasos minutos de diferencia."
   }
 ]
