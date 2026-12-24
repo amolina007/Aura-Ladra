@@ -723,13 +723,6 @@
   },
   {
     "ids": [
-      "a41fee95-78d0-547e-8aff-30ef99b7e903",
-      "f5833a10-acc1-5dcb-8389-4576aae2e63f"
-    ],
-    "motivo": "Las dos publicaciones consecutivas describen un avistamiento de la misma mascota con collar rojo en Relque con Germán Riesco."
-  },
-  {
-    "ids": [
       "1794dff8-ad63-59a3-87af-f33a1fe37199",
       "645c90d9-b785-5e07-a5b1-926daae7784f"
     ],
@@ -907,6 +900,42 @@
   },
   {
     "ids": [
+      "0b9d0a82-3beb-56be-91a4-8b248aecaac6",
+      "795635f1-ed90-558b-a048-a569d416a653"
+    ],
+    "motivo": "Las dos fotos muestran al mismo perro pequeño con lomo oscuro, orejas y cara características, al lado de la misma rampa y de la misma persona, con escasos minutos de diferencia."
+  },
+  {
+    "ids": [
+      "164727ca-c40a-5db0-9ac8-90f72ca56f29",
+      "3b50c941-3f54-586f-a741-076e6bfdcd0a",
+      "b0040a2c-b284-5779-b06f-3a61b71782b8",
+      "ec81de3e-df3c-5000-86ea-5995709f8517"
+    ],
+    "motivo": "La misma fotografía muestra al perro junto al recipiente de comida y la misma reja. Las publicaciones indican el mismo avistamiento frente a la Dicarco."
+  },
+  {
+    "ids": [
+      "bf23568c-a22f-577c-883d-8d27b6fd39aa",
+      "c21b4cf6-011a-5724-a80c-4a8d20f892b5"
+    ],
+    "motivo": "La misma fotografía, con la misma perrita café de collar rosado, vehículo y vereda. Los avisos se publicaron con minutos de diferencia."
+  },
+  {
+    "ids": [
+      "096d2515-0dc5-5a67-be43-145a202596ca",
+      "2d5e7325-64d3-50ed-90ed-ca8391a39119",
+      "446c583a-aeed-58e0-bb9f-277ad928e218",
+      "66e7dd1a-716c-5fb9-a09c-c46094f9487c",
+      "83db09fe-cff7-5e4b-a815-ea98dbf7b77f",
+      "b513bbca-cac4-5783-93c1-8fc3f3501421",
+      "c6007dd5-0d1c-5912-bf1d-4a2f5fc0f827",
+      "ebf653ce-d3d4-5a07-b6d9-f6a9aca8ab04"
+    ],
+    "motivo": "Los avisos comparten la fotografía de Canela sobre las mismas baldosas, el nombre y el contacto; el afiche reutiliza esa imagen."
+  },
+  {
+    "ids": [
       "0068b713-27d4-5246-9933-85c017a04d76",
       "0485276e-20dd-5bbc-8c83-04265780f559",
       "12fa41af-e69f-505e-8c70-167594a3a9a2",
@@ -918,20 +947,45 @@
       "5d2ff222-5325-5805-b4b3-48cdeeafe98b",
       "6911975f-70fa-54ab-9de6-3d3f604d8be9",
       "697ea16c-deba-5f5a-acbc-289c87d5401d",
+      "6c79316a-de41-5657-9f4d-7d96383cacf5",
       "6da8c3fd-78e7-57d7-a11a-5fb477dfe8d1",
       "7ae3543e-4eba-5c92-909c-d25bac6b44a8",
+      "83a2448c-5e98-5ed4-85ca-ea540daf0b69",
       "aaf65015-a1a1-5780-a950-6126d56e58af",
       "bdb7b471-05fd-5397-93f0-e365172bdd80",
       "ef1c62b3-fc73-5ce7-b93b-1b76ffec5dfe",
       "f372d2e2-a019-52ce-916a-ff602984414f"
     ],
-    "motivo": "Los avisos vuelven a usar las mismas fotos de Loki en el cerro, el campo, la playa y dentro de casa. Coinciden el pelaje, el contacto y la fecha de extravío cuando figura en la descripción."
+    "motivo": "Los avisos reutilizan la foto de Loki de pie en el camino, con el mismo pelaje y contacto; remiten al lunes 21 de diciembre."
   },
   {
     "ids": [
-      "0b9d0a82-3beb-56be-91a4-8b248aecaac6",
-      "795635f1-ed90-558b-a048-a569d416a653"
+      "4f3972b1-68bc-5d66-b1bf-4321c8019824",
+      "6ac8fb2d-8daf-5337-ac02-68c615e6c3a2"
     ],
-    "motivo": "Las dos fotos muestran al mismo perro pequeño con lomo oscuro, orejas y cara características, al lado de la misma rampa y de la misma persona, con escasos minutos de diferencia."
+    "motivo": "La misma fotografía muestra a Ramón sobre la misma cama y en idéntica postura."
+  },
+  {
+    "ids": [
+      "5c0c3ed3-0bf8-5f0b-94f2-05c2aeb26c53",
+      "ac7ffee2-9419-5a0f-b909-4b7703784d03",
+      "b42cbeac-4645-532b-a2fd-8b298fc14c50"
+    ],
+    "motivo": "Los avisos comparten el mismo afiche con las dos fotos de Pulgarcito y un contacto idéntico."
+  },
+  {
+    "ids": [
+      "5de72d86-9be8-5d78-b26f-d5a84184135a",
+      "a41fee95-78d0-547e-8aff-30ef99b7e903",
+      "f5833a10-acc1-5dcb-8389-4576aae2e63f"
+    ],
+    "motivo": "La publicación reproduce la foto del perro detrás de la misma reja. Ambas fuentes describen el mismo collar rojo y el sector de Germán Riesco."
+  },
+  {
+    "ids": [
+      "67a70a68-c0e6-5954-986e-2e9d727477dd",
+      "720802b0-bcce-5605-9835-582480f392d3"
+    ],
+    "motivo": "El mismo autor repite el avistamiento dentro de la planta de revisión técnica. Las fotos muestran el mismo perro negro de pelo largo y hocico canoso."
   }
 ]
