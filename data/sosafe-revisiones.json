@@ -21832,12 +21832,22 @@
       "original_sha256": "11da4a339bd86cdee3142c2eb83c421ec25f39b6d16e5453786ffc885bcfe0ff",
       "imagen_sha256": "8a35d4689bd302253da5e780148167788c19415a83499ce5081496f0b7f88b1d",
       "estado": "rechazada",
-      "motivo": "La separación elimina el plato y deja un corte abrupto en el borde de la pata delantera. Hay otra foto revisada de este reporte."
+      "motivo": "La separación pierde el borde de una pata junto al plato. El recorte conserva al perro y el plato, con el sello fuera del encuadre."
     },
     "tipo_aviso": {
       "descripcion_sha256": "09e6480d5368f4b6ad2a56109ceca50e26877d3377646c1f2857668228700cb8",
       "valor": "encontrada",
       "motivo": "El aviso describe el avistamiento de una mascota aparentemente extraviada."
+    },
+    "afiche_recortado": {
+      "original_sha256": "11da4a339bd86cdee3142c2eb83c421ec25f39b6d16e5453786ffc885bcfe0ff",
+      "encuadre": [
+        0.041,
+        0.155,
+        0.92,
+        0.817
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
     }
   },
   "a745c0e0-226b-5d72-a131-c50f5ed7d524": {
@@ -21981,6 +21991,871 @@
     "exclusion": {
       "descripcion_sha256": "1d967c25194f816b3e906592d85ae353aa205ad0cc24455b208eb615535c6774",
       "motivo": "Solicita rescate y adopción por abandono; no describe una búsqueda activa del animal o de su familia."
+    }
+  },
+  "9a220237-9fd5-56da-8070-db3e73812d58": {
+    "segmentacion": {
+      "original_sha256": "3d056acab46b1269f425d43bc65bc60809d93466342c3555ffbe3c1b6e0dfa3e",
+      "imagen_sha256": "8a34cca2ade8fe5b183f05a045ecfd29130d73f900618cb40c20cf1bd1212b1d",
+      "estado": "aprobada",
+      "motivo": "Contorno comparado con el original. Conserva los rasgos visibles y deja fuera el fondo y el sello."
+    }
+  },
+  "bd4bd4fb-6115-5131-9dce-ae470d0393ba": {
+    "segmentacion": {
+      "original_sha256": "c03e3ae7354615781ec6e9e30805b7fb528ee349cf2c1f1a78bfb60c2a99ebb6",
+      "imagen_sha256": "b0af86e8d5a3c75adb329dca5394b6e687452bc26c1aa4779ea24e1e92e4e5dd",
+      "estado": "aprobada",
+      "motivo": "Contorno comparado con el original. Conserva los rasgos visibles y deja fuera el fondo y el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "ea555d8118e863e09427158f71a102af6b992d7d2c367cecacfe4059cbbf16aa",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "594251f7-43b4-5ab2-8ad6-349e17f8615a": {
+    "segmentacion": {
+      "original_sha256": "2c7768e5bf91d1454fe3b9d7723e928aedce52d17f5e9be69bab6061992ca1f8",
+      "imagen_sha256": "d16f5b48a39d4286101e3087addb6dd29966d03b2a9ac9116712891ac4f2e58c",
+      "estado": "aprobada",
+      "motivo": "Contorno comparado con el original. Conserva los rasgos visibles y deja fuera el fondo y el sello."
+    }
+  },
+  "7f1cff2f-6c65-5342-a166-21ddf2626fbd": {
+    "segmentacion": {
+      "original_sha256": "2c7768e5bf91d1454fe3b9d7723e928aedce52d17f5e9be69bab6061992ca1f8",
+      "imagen_sha256": "d16f5b48a39d4286101e3087addb6dd29966d03b2a9ac9116712891ac4f2e58c",
+      "estado": "aprobada",
+      "motivo": "Contorno comparado con el original. Conserva los rasgos visibles y deja fuera el fondo y el sello."
+    }
+  },
+  "5c795224-9fd7-549e-aa6b-4cd37a38401d": {
+    "segmentacion": {
+      "original_sha256": "378bf6d8d474281fc088a0ff89bd0209011b52e58974ce6a4bafc31727955212",
+      "imagen_sha256": "ff405f8a33ce2a697036ed42bdc21ded5c4331145eb6f2f134c4f7cf7ba4e2d1",
+      "estado": "aprobada",
+      "motivo": "Contorno comparado con el original. Conserva los rasgos visibles y deja fuera el fondo y el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "26180217a140421855de70f25b627417c85f382cbe47aef602c18c0e7f8696e5",
+      "valor": "perdida",
+      "motivo": "Las fotos difundidas piden ayuda para localizar a la perrita Manchas, que escapó con la pirotecnia."
+    }
+  },
+  "0ca29ede-330e-58d8-b346-8b9558654613": {
+    "segmentacion": {
+      "original_sha256": "7b4d525bfefcc950f3113cd60f7f915ecb88baf59e4acdbc8ce7c2cd1f4b2aee",
+      "imagen_sha256": "bd9d00e8605f7550cde04c3b888400085edec06452dd028c95973eb4ade07fe3",
+      "estado": "aprobada",
+      "motivo": "Contorno comparado con el original. Conserva los rasgos visibles y deja fuera el fondo y el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "60ce15b44d1ddb577680d0e7698ceff563769aa0745c7ac25426b1f979d26156",
+      "valor": "perdida",
+      "motivo": "La publicación pide localizar a Rayita, perra negra grande que salió de casa durante la noche."
+    },
+    "fecha_extravio_estimacion": {
+      "descripcion_sha256": "60ce15b44d1ddb577680d0e7698ceff563769aa0745c7ac25426b1f979d26156",
+      "fecha": "2026-12-24",
+      "evidencia": "El aviso del 25 dice «Anoche salió y no ha regresado».",
+      "criterio": "referencia relativa del aviso"
+    }
+  },
+  "f650e20a-6bbc-5858-a090-d40172b4fe41": {
+    "segmentacion": {
+      "original_sha256": "cd34077279f63551e1cbb6801143c1f5a53eff063d4042a82f8f90a96ccc51e3",
+      "imagen_sha256": "f5f251f6578b12d7017eb42c24fe235fd9edbf02214eec2e939548dbaa13fff5",
+      "estado": "aprobada",
+      "motivo": "Contorno comparado con el original. Conserva los rasgos visibles y deja fuera el fondo y el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "9843882440ebd64dd1006958a7ae3beb5ade3967b1ab2e56d82e0580de3519e5",
+      "valor": "perdida",
+      "motivo": "El texto o afiche pide ayuda para encontrar a la mascota extraviada."
+    }
+  },
+  "b0c6cdff-461b-5a2c-9d47-333677c4c339": {
+    "segmentacion": {
+      "original_sha256": "8bab4b560d21ca0d26c5e3197f18835b607ddd6fc2ec1449c4be0e9955e1f7a6",
+      "imagen_sha256": "b2e0a955365cf845fbf73ddfbe144538fab7999f65d2957fec74126994db640a",
+      "estado": "aprobada",
+      "motivo": "Contorno comparado con el original. Conserva los rasgos visibles y deja fuera el fondo y el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "e64f1a51e4d3af1218844abf8263e8483a717de8ee33562b0e54623b5ff04e1a",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "4d71fa53-f0c3-5e6d-a3d2-ba842940a051": {
+    "segmentacion": {
+      "original_sha256": "79788477d4da26c5cc778d88360f7bbb4b5edac9f971494191465f0ba6bcd76d",
+      "imagen_sha256": "526940ad613067f463980c3de4e1398de8abb48adb58aa16e5eb4896adfd499b",
+      "estado": "aprobada",
+      "motivo": "Contorno comparado con el original. Conserva los rasgos visibles y deja fuera el fondo y el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "9af8f6a447bedc2abc720452cee349e64ef5b9e265a02b582575dc5338bd96b7",
+      "valor": "perdida",
+      "motivo": "Se solicita ubicar al cachorro que vio la persona y cuya familia sigue buscándolo."
+    }
+  },
+  "a3eb83c0-d7d9-5135-b790-b18438ac9ec7": {
+    "segmentacion": {
+      "original_sha256": "5c17818bf93c3ac36a3af259bdd27c744f86ddc0a1023f8875f58f268c61ab96",
+      "imagen_sha256": "14a3f4ab8ba0ba9a64c403cb931b21734941957a2a05b261e98c927ee9d850d8",
+      "estado": "aprobada",
+      "motivo": "Contorno comparado con el original. Conserva los rasgos visibles y deja fuera el fondo y el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "ec4d2d96e57278a7c58cdd3f518d60e9f0c09a42d1c598b1dc9fea6c98d2f0d6",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "7e21e8b2-a626-5d74-97c0-436adf14fef7": {
+    "segmentacion": {
+      "original_sha256": "bdd7639bfc127d8c83afaacff661f0a358c0b7d63e1fd062bd379dac38627d7f",
+      "imagen_sha256": "e6bbb6d14f3ad8b68945fdb8d1b7180aced8bd211d20bff153c9d5d39919c22c",
+      "estado": "aprobada",
+      "motivo": "Contorno comparado con el original. Conserva los rasgos visibles y deja fuera el fondo y el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "7483fc03879706d456377a6b49ed0e99fdb47b13fae44516b92be5c07155ecac",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "17c0a9c9-0d9b-50dc-8e36-88929f381e3c": {
+    "segmentacion": {
+      "original_sha256": "4542888b8f2fa94233c0a7666ddc9cd4e46ad7182f44302a9a684f0a12237b21",
+      "imagen_sha256": "01e021a179c1773d1d81201eb1aa42d3f61c196d90bdc4fbe61cf67bc5f8981d",
+      "estado": "rechazada",
+      "motivo": "La máscara deja un fragmento separado del fondo y confunde el contorno cerca del hocico."
+    },
+    "afiche_recortado": {
+      "original_sha256": "4542888b8f2fa94233c0a7666ddc9cd4e46ad7182f44302a9a684f0a12237b21",
+      "encuadre": [
+        0.01,
+        0.015,
+        0.58,
+        0.63
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "fb9f6a90d18cbdd7719b02af7cc642ff17e0f273056ccbc47038162995c1c99c",
+      "valor": "encontrada",
+      "motivo": "Describe el hallazgo o avistamiento de una mascota aparentemente extraviada."
+    }
+  },
+  "6b2a2563-780e-5e83-bb0d-24a2a70d7e58": {
+    "segmentacion": {
+      "original_sha256": "2d36c2ddc57b1848dd748e5212c62bb1f8b0978457fe59ad8cda456cd2104b24",
+      "imagen_sha256": "4a3de5a87164f4d00df59ece68467b4f79e71e12f9a401c7ef4baa48b5206640",
+      "estado": "rechazada",
+      "motivo": "La máscara conserva una mancha oscura por encima de la oreja."
+    },
+    "afiche_recortado": {
+      "original_sha256": "2d36c2ddc57b1848dd748e5212c62bb1f8b0978457fe59ad8cda456cd2104b24",
+      "encuadre": [
+        0.2,
+        0.25,
+        0.85,
+        0.635
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "78adaed5d7bee99583598d85763f4a0c973a92c58787dfdcdb86283a3a29feb5",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "e840aa9b-0881-52e2-8f61-5c2b84859279": {
+    "segmentacion": {
+      "original_sha256": "2d36c2ddc57b1848dd748e5212c62bb1f8b0978457fe59ad8cda456cd2104b24",
+      "imagen_sha256": "4a3de5a87164f4d00df59ece68467b4f79e71e12f9a401c7ef4baa48b5206640",
+      "estado": "rechazada",
+      "motivo": "La máscara conserva una mancha oscura por encima de la oreja."
+    },
+    "afiche_recortado": {
+      "original_sha256": "2d36c2ddc57b1848dd748e5212c62bb1f8b0978457fe59ad8cda456cd2104b24",
+      "encuadre": [
+        0.2,
+        0.25,
+        0.85,
+        0.635
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "f64da818ca86d80a68b767c299ee0078b16bf62502906a40a0c273e6b5346400",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "2d1806b6-8b3d-52df-9ef1-45767206fd9d": {
+    "segmentacion": {
+      "original_sha256": "3266efa08f703d4b2aebc1bd7cbec57cca8635964c23b770be3df39a6de4611f",
+      "imagen_sha256": "16b44c8fe97b8f22fa56554661a66079bb3cfe8baa1455d5456a6abdbcdd5e49",
+      "estado": "rechazada",
+      "motivo": "La máscara deja restos de la reja y de vegetación en torno a las patas."
+    },
+    "afiche_recortado": {
+      "original_sha256": "3266efa08f703d4b2aebc1bd7cbec57cca8635964c23b770be3df39a6de4611f",
+      "encuadre": [
+        0.28,
+        0.47,
+        0.84,
+        0.795
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "0ebaef628cccda32720bdafc043d74bbfb6633c55aaa3a888540e1344916abd0",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "f121fa95-4aa5-5bef-b44a-5c3d3ef08a92": {
+    "segmentacion": {
+      "original_sha256": "63aeff78f486850afc807304ff96722da818d56da53b2b5198afc0dc8f7442bc",
+      "imagen_sha256": "f4242d0cb3befd1a610c6857272611faae9ba0b815989b1cdb15d5f1bccb09b3",
+      "estado": "rechazada",
+      "motivo": "La máscara conserva elementos de la reja y pierde el contorno de las patas."
+    },
+    "afiche_recortado": {
+      "original_sha256": "63aeff78f486850afc807304ff96722da818d56da53b2b5198afc0dc8f7442bc",
+      "encuadre": [
+        0.11,
+        0.245,
+        0.97,
+        0.74
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "c8263a7d5d1af077ee9d791c530212ac8b3a20114a0324b09643caab6eac705c",
+      "valor": "perdida",
+      "motivo": "Las fotos difundidas piden ayuda para localizar a la perrita Manchas, que escapó con la pirotecnia."
+    }
+  },
+  "759dae19-2b96-59f7-a41e-eb735442ac74": {
+    "segmentacion": {
+      "original_sha256": "ef016a0bac5f2b4359a3a52975c343a07fb39b1b40cec80970119edc609fa4d4",
+      "imagen_sha256": "bbe15eb4c4b61952533a500875d4490dad002f30d2c6e79f7bb2f908596d42a9",
+      "estado": "rechazada",
+      "motivo": "La máscara conserva la mano que sostiene al perro. El recorte acerca el rostro."
+    },
+    "afiche_recortado": {
+      "original_sha256": "ef016a0bac5f2b4359a3a52975c343a07fb39b1b40cec80970119edc609fa4d4",
+      "encuadre": [
+        0.27,
+        0.12,
+        0.78,
+        0.53
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "da8fc5eef4ae51eb1b56fdae8e22a7715d17c52710dd43926702a3fbb3a0c0de",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "8102067e-b7fc-570c-81fb-401d58115ea2": {
+    "segmentacion": {
+      "original_sha256": "7cabcc42db4fe7c5cb2412018ea63b3c36a13a4c6556517669af53bca272041b",
+      "imagen_sha256": "a9acff5dd99de4ffcefa9d0aa7b6757345d2da32253a3aac168f05d668e113e5",
+      "estado": "rechazada",
+      "motivo": "La máscara conserva parte de los bordes del afiche y recorta el contorno de las patas."
+    },
+    "afiche_recortado": {
+      "original_sha256": "7cabcc42db4fe7c5cb2412018ea63b3c36a13a4c6556517669af53bca272041b",
+      "encuadre": [
+        0.036,
+        0.164,
+        0.599,
+        0.725
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "deb2d2bea605eb738651758e12e2665fccfb676124bf719b55bb7164d262aa0c",
+      "valor": "perdida",
+      "motivo": "El texto o afiche pide ayuda para encontrar a la mascota extraviada."
+    },
+    "fecha_extravio_estimacion": {
+      "descripcion_sha256": "deb2d2bea605eb738651758e12e2665fccfb676124bf719b55bb7164d262aa0c",
+      "fecha": "2026-12-25",
+      "evidencia": "El texto publicado el 25 indica «Perdida hoy en la madrugada de Navidad».",
+      "criterio": "referencia relativa del aviso"
+    },
+    "sha256": "7cabcc42db4fe7c5cb2412018ea63b3c36a13a4c6556517669af53bca272041b",
+    "nombres": [
+      {
+        "nombre": "Cloe",
+        "evidencia": "El título del afiche dice «Cloe» y la franja al pie muestra el número de WhatsApp.",
+        "etiqueta": "Nombre de la mascota"
+      }
+    ],
+    "celulares": [
+      "+56941424175"
+    ]
+  },
+  "ec80b380-4267-5ebf-b41e-a2cdcd48849a": {
+    "segmentacion": {
+      "original_sha256": "7cabcc42db4fe7c5cb2412018ea63b3c36a13a4c6556517669af53bca272041b",
+      "imagen_sha256": "a9acff5dd99de4ffcefa9d0aa7b6757345d2da32253a3aac168f05d668e113e5",
+      "estado": "rechazada",
+      "motivo": "La máscara conserva parte de los bordes del afiche y recorta el contorno de las patas."
+    },
+    "afiche_recortado": {
+      "original_sha256": "7cabcc42db4fe7c5cb2412018ea63b3c36a13a4c6556517669af53bca272041b",
+      "encuadre": [
+        0.036,
+        0.164,
+        0.599,
+        0.725
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "deb2d2bea605eb738651758e12e2665fccfb676124bf719b55bb7164d262aa0c",
+      "valor": "perdida",
+      "motivo": "El texto o afiche pide ayuda para encontrar a la mascota extraviada."
+    },
+    "fecha_extravio_estimacion": {
+      "descripcion_sha256": "deb2d2bea605eb738651758e12e2665fccfb676124bf719b55bb7164d262aa0c",
+      "fecha": "2026-12-25",
+      "evidencia": "El texto publicado el 25 indica «Perdida hoy en la madrugada de Navidad».",
+      "criterio": "referencia relativa del aviso"
+    },
+    "sha256": "7cabcc42db4fe7c5cb2412018ea63b3c36a13a4c6556517669af53bca272041b",
+    "nombres": [
+      {
+        "nombre": "Cloe",
+        "evidencia": "El título del afiche dice «Cloe» y la franja al pie muestra el número de WhatsApp.",
+        "etiqueta": "Nombre de la mascota"
+      }
+    ],
+    "celulares": [
+      "+56941424175"
+    ]
+  },
+  "bb3db139-daec-5e93-a891-d99e48bdfda7": {
+    "segmentacion": {
+      "original_sha256": "5c3280a94a1b406dac0fbe69fb580c10e20593600516d749eecbec4e76c332b0",
+      "imagen_sha256": "074c301cec6323a021352fd080d6293a79302ee8e4ef1e2b6d2dd821303f452e",
+      "estado": "rechazada",
+      "motivo": "La máscara conserva fragmentos de hojas en el borde inferior y alrededor de las patas."
+    },
+    "afiche_recortado": {
+      "original_sha256": "5c3280a94a1b406dac0fbe69fb580c10e20593600516d749eecbec4e76c332b0",
+      "encuadre": [
+        0.12,
+        0.025,
+        0.88,
+        0.883
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "e95d79c9dcaa3b9acc3425316f4493df639e3a59b7e9cce9d924596efe4d59e2",
+      "valor": "perdida",
+      "motivo": "El texto o afiche pide ayuda para encontrar a la mascota extraviada."
+    }
+  },
+  "24c14a71-c893-56d8-bbc8-19cdd5d7eced": {
+    "segmentacion": {
+      "original_sha256": "9bbc15080d464b438ceb41cacf781be255f59cc511123bc67421beb481ffe72b",
+      "imagen_sha256": "f2abfb5b595dd9e259b69d460d7e365977dcb7eeb277d09aa0fbf665bd1898d8",
+      "estado": "rechazada",
+      "motivo": "La máscara corta el contorno de las patas en el borde de la sombra."
+    },
+    "afiche_recortado": {
+      "original_sha256": "9bbc15080d464b438ceb41cacf781be255f59cc511123bc67421beb481ffe72b",
+      "encuadre": [
+        0.06,
+        0.06,
+        0.99,
+        0.874
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "2a8c53b5fcb4e811ddd65e72f5a9d63671aceb9c30094399a4b18581d02bd1f3",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "3770154f-a5d0-53d5-ba00-f7e3743c09ae": {
+    "segmentacion": {
+      "original_sha256": "14181842288e0aef475550ef46336bdd36ca17dcd3e160f050fd67ca8d06be00",
+      "imagen_sha256": "b9172802b8c8222543d335ed81b52ad8eee13b99abcb0f3c531b232ae2654f93",
+      "estado": "rechazada",
+      "motivo": "La máscara conserva un fragmento de fondo separado en el borde superior."
+    },
+    "afiche_recortado": {
+      "original_sha256": "14181842288e0aef475550ef46336bdd36ca17dcd3e160f050fd67ca8d06be00",
+      "encuadre": [
+        0.155,
+        0,
+        0.775,
+        0.758
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "643e02a8c8b5c7aef5fdec6671e45a0a090498c4d6a6a640b621023937584ec8",
+      "valor": "perdida",
+      "motivo": "El texto o afiche pide ayuda para encontrar a la mascota extraviada."
+    }
+  },
+  "42b3b6cd-88a8-54ad-b8ea-354f0936c336": {
+    "segmentacion": {
+      "original_sha256": "819ab759dbd9c5f408bba1882d18c356730f9641f1c2ffecee48b29f315e2d99",
+      "imagen_sha256": "6091d32f7cefaf9bdd0971e757875ddc9dabb67d98bcf250f9d3a59e61b0faee",
+      "estado": "rechazada",
+      "motivo": "La máscara absorbe tela del sillón y corta la pata delantera."
+    },
+    "afiche_recortado": {
+      "original_sha256": "819ab759dbd9c5f408bba1882d18c356730f9641f1c2ffecee48b29f315e2d99",
+      "encuadre": [
+        0.15,
+        0.158,
+        0.89,
+        0.525
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "851d34c0bdc23fa65135d8912accde0409247db146d5e105561b20eac38d20c7",
+      "valor": "perdida",
+      "motivo": "La persona está buscando a la gata que se le escapó de su hogar temporal."
+    }
+  },
+  "aa5ed36b-562d-5aae-ae02-b3991d3d33e1": {
+    "segmentacion": {
+      "original_sha256": "c2d0c98ddb9d132cb84b620a57391a60ea4b6f84b8ab673d74e1722848e45600",
+      "imagen_sha256": "4b59a82d258c38bc92d2e94fa1119c208d265a58bc6f8208be4401d5c065a2fc",
+      "estado": "rechazada",
+      "motivo": "La máscara pierde patas que se distinguen en la foto completa."
+    },
+    "afiche_recortado": {
+      "original_sha256": "c2d0c98ddb9d132cb84b620a57391a60ea4b6f84b8ab673d74e1722848e45600",
+      "encuadre": [
+        0.16,
+        0.17,
+        0.92,
+        0.736
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "12bf11e4a64f5b5c38a80bdbf3e3ed32504b255b5b948aacb6db41180c5bb452",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "68e23466-c100-5367-8fe1-6f541df26ccb": {
+    "segmentacion": {
+      "original_sha256": "f44824ceb79865953d3086c8bb26663616e4da9892bee2a29a3df9d7f850ce06",
+      "imagen_sha256": "484eb723d072e1f0ac94f3715f7372690d11ab203621d98129cb810258b8968b",
+      "estado": "rechazada",
+      "motivo": "La silueta conserva un zapato y un fragmento de la vestimenta."
+    },
+    "afiche_recortado": {
+      "original_sha256": "f44824ceb79865953d3086c8bb26663616e4da9892bee2a29a3df9d7f850ce06",
+      "encuadre": [
+        0.172,
+        0.267,
+        0.917,
+        0.895
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "7959a8f8d24d6deba07d8442f0f852920ab24adbc620cccea6b03da2d9a89dea",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "f4b761f2-7ad5-5647-8ccf-b08b8a6afca6": {
+    "segmentacion": {
+      "original_sha256": "7d16cff097bc7837c7a7b648244f3d2d16cead4c8ecbbfbe36414969cf4d9b8b",
+      "imagen_sha256": "df5c9b9c33e3a0b3b333c9e536b3afc4e71a107b77e9ed5dcd7ae889e97f8f0a",
+      "estado": "rechazada",
+      "motivo": "La máscara conserva pasto en la zona de la cola y el lomo."
+    },
+    "afiche_recortado": {
+      "original_sha256": "7d16cff097bc7837c7a7b648244f3d2d16cead4c8ecbbfbe36414969cf4d9b8b",
+      "encuadre": [
+        0.185,
+        0.203,
+        0.778,
+        0.715
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "25a34d2837bea261beb9b48e02dac4698a1e94e01dacbf3c0e3a3229017c69b9",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "f1768ab3-3582-5e7d-b837-b43715465613": {
+    "segmentacion": {
+      "original_sha256": "b2c4f92451f36b322b1b95b79acd8ca4cd2982412a649c78f0a01cc2576ed051",
+      "imagen_sha256": "38bc245622c78a28e8774a5d14bebb652491621939f07b4b529fe407b727d3e5",
+      "estado": "rechazada",
+      "motivo": "La máscara confunde patas y sombras en la zona más oscura."
+    },
+    "afiche_recortado": {
+      "original_sha256": "b2c4f92451f36b322b1b95b79acd8ca4cd2982412a649c78f0a01cc2576ed051",
+      "encuadre": [
+        0.13,
+        0.292,
+        0.951,
+        0.723
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "d1959e5b0dbc3c8f8c9e0b747563c4db42fb2458dfb97d3569163d92578c0351",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "96524c27-88b5-5e92-82eb-a3783054a1dc": {
+    "segmentacion": {
+      "original_sha256": "66cfe4bf84cca999ebe91228e58d7e968a7e8893678881bc2c0255bc60aa43a2",
+      "imagen_sha256": "9e66ce7127dee9aa55b038cff38c688ec78fbf1dce8b68bb5cdb733372375175",
+      "estado": "rechazada",
+      "motivo": "La máscara reproduce como si fuera una pata parte de la banca y deja fuera el contorno de la cabeza."
+    },
+    "afiche_recortado": {
+      "original_sha256": "66cfe4bf84cca999ebe91228e58d7e968a7e8893678881bc2c0255bc60aa43a2",
+      "encuadre": [
+        0.251,
+        0.338,
+        0.844,
+        0.659
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "114ff31d2a294d3338158be8c1075c9785448c7ad26e8e521c1e15350411314c",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "61a10525-ce69-5d1e-8d38-f042fbe99f0f": {
+    "segmentacion": {
+      "original_sha256": "ac77e87714082818b76efcd9ace0881805b8741e2814491253d505a79a4f1433",
+      "imagen_sha256": "0e5a1293089fa8f6230f1172d5e8bb0d33a4b8207d1541b65aa008bd18f4f11d",
+      "estado": "rechazada",
+      "motivo": "La foto tomada de lejos aparece borrosa y la máscara altera el perfil de las patas."
+    },
+    "afiche_recortado": {
+      "original_sha256": "ac77e87714082818b76efcd9ace0881805b8741e2814491253d505a79a4f1433",
+      "encuadre": [
+        0.325,
+        0.355,
+        0.713,
+        0.606
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "8b794ec42084c0ca895b701fb282347cd3ead76b96e97877a92b31ed0a10743e",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "bd4e6d73-12e5-5612-9888-57e0546e9991": {
+    "segmentacion": {
+      "original_sha256": "49ddb3f4c523feac1ae3d82d6a8dbc2f82bc7ac0a0bbf8200f975a3ba3130342",
+      "imagen_sha256": "b938c1666512588145ad2469a80fc2e4bdf41b815f9bff5cae86d9d57b08df1c",
+      "estado": "rechazada",
+      "motivo": "La máscara acentúa el desenfoque y corta el contorno de las patas. El recorte aproxima el original."
+    },
+    "afiche_recortado": {
+      "original_sha256": "49ddb3f4c523feac1ae3d82d6a8dbc2f82bc7ac0a0bbf8200f975a3ba3130342",
+      "encuadre": [
+        0.285,
+        0.267,
+        0.738,
+        0.554
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "0516029634654779c1c82ff1e169cd65ad3491373b7152acb3914e0cbb7376e4",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "f09d1ec6-aeb4-5efb-90d4-f2a4f013cf00": {
+    "segmentacion": {
+      "original_sha256": "a16f8ee998249671eefb833a3bd786ebe8cc9cf0b9a4d6946a3e022fd825c60c",
+      "imagen_sha256": "93512c73ec9ac8f7639797863ccf79f0027e42a642999f8ad207dcc9fea25bf1",
+      "estado": "rechazada",
+      "motivo": "La máscara confunde el contorno de la silueta con el pavimento oscuro."
+    },
+    "afiche_recortado": {
+      "original_sha256": "a16f8ee998249671eefb833a3bd786ebe8cc9cf0b9a4d6946a3e022fd825c60c",
+      "encuadre": [
+        0.33,
+        0.292,
+        0.665,
+        0.581
+      ],
+      "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "400c3ed14bb4b197a4ec95e88ab76aaa4b78227f3652d1aab7774af66768719d",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "36aa63b4-a267-5fec-bdd5-cdd613f99e8f": {
+    "segmentacion": {
+      "original_sha256": "3041808adc7d4294cb1147105c258fb23d40177fe5c65599dc14dd30caac3d9e",
+      "imagen_sha256": "e69987edc32d9dff5f9110c366b1e87041ba2cfb119efce4cc34919f54efeb89",
+      "estado": "rechazada",
+      "motivo": "La máscara conserva dedos y altera la zona del collar. El aviso sigue vinculado a las fotos revisadas de Loki."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "3684ff447d38609b90859110ace5a06511d2dc8d282440ce430cf7f85f62b66e",
+      "valor": "perdida",
+      "motivo": "El aviso pide ayuda para localizar a una mascota que está extraviada."
+    }
+  },
+  "d165135f-bae1-59c5-a0c5-fc3b107c7f7a": {
+    "segmentacion": {
+      "original_sha256": "3041808adc7d4294cb1147105c258fb23d40177fe5c65599dc14dd30caac3d9e",
+      "imagen_sha256": "e69987edc32d9dff5f9110c366b1e87041ba2cfb119efce4cc34919f54efeb89",
+      "estado": "rechazada",
+      "motivo": "La máscara conserva dedos y altera la zona del collar. El aviso sigue vinculado a las fotos revisadas de Loki."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "3684ff447d38609b90859110ace5a06511d2dc8d282440ce430cf7f85f62b66e",
+      "valor": "perdida",
+      "motivo": "El aviso pide ayuda para localizar a una mascota que está extraviada."
+    }
+  },
+  "3afa44e0-99e2-5f16-af34-b214b7d923a2": {
+    "segmentacion": {
+      "original_sha256": "ac00221f7c5474e13ade1b03c08c631b3c0adb0c973b6a983897e61e1cf75003",
+      "imagen_sha256": "06ca0545c1b1a9c3543f064d29aa268248fed10a305b244a099e6132d60151d0",
+      "estado": "rechazada",
+      "motivo": "La máscara retiene la leyenda roja del afiche; se utiliza la foto real sin la leyenda del mismo cachorro."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "b90aa750c78757a9e73bd8d1e81cc954d7652f2406d7d75301228c4e39d64109",
+      "valor": "perdida",
+      "motivo": "Se solicita ubicar al cachorro que vio la persona y cuya familia sigue buscándolo."
+    }
+  },
+  "6875a38a-dce1-5186-b5a8-63b07833216f": {
+    "segmentacion": {
+      "original_sha256": "ac00221f7c5474e13ade1b03c08c631b3c0adb0c973b6a983897e61e1cf75003",
+      "imagen_sha256": "06ca0545c1b1a9c3543f064d29aa268248fed10a305b244a099e6132d60151d0",
+      "estado": "rechazada",
+      "motivo": "La máscara retiene la leyenda roja del afiche; se utiliza la foto real sin la leyenda del mismo cachorro."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "860d82b771905616a2c2b8f8e1abec065e428456bc2eb88cd47ea7875024597e",
+      "valor": "perdida",
+      "motivo": "Se solicita ubicar al cachorro que vio la persona y cuya familia sigue buscándolo."
+    }
+  },
+  "5bf0a938-77b9-52ad-8fd6-637a576e5eb4": {
+    "segmentacion": {
+      "original_sha256": "670116cd66f047ada8912144df43558d2a85d596ab5d6f027a25cae5902a4f61",
+      "imagen_sha256": "aa3f9a15db4527ab1df55ab56f7d42608bef74b0a8b4cd465c18b534e0672651",
+      "estado": "rechazada",
+      "motivo": "La máscara deja texto del aviso o fondo y corta las patas. Hay otra foto revisada de la misma mascota."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "011f418520cbbd9765614746af6817907d1e13ed23db8d262b13f22dfe5ff19f",
+      "valor": "perdida",
+      "motivo": "El aviso pide ayuda para localizar a una mascota que está extraviada."
+    },
+    "fecha_extravio_estimacion": {
+      "descripcion_sha256": "011f418520cbbd9765614746af6817907d1e13ed23db8d262b13f22dfe5ff19f",
+      "fecha": "2026-12-24",
+      "evidencia": "El aviso del 25 describe a Rayito como «extraviada anoche».",
+      "criterio": "referencia relativa del aviso"
+    }
+  },
+  "c5fd7f08-4ad5-5b3f-8a37-24e55b222b67": {
+    "segmentacion": {
+      "original_sha256": "8b0b8908cd73d3daa5f414698950b5e92c2758a191806cb3affac8e027232e7b",
+      "imagen_sha256": "531151b5345067771c41306abf0de21c60b611a963ebe285490628f07fca5a2c",
+      "estado": "rechazada",
+      "motivo": "La máscara deja texto del aviso o fondo y corta las patas. Hay otra foto revisada de la misma mascota."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "0c50662d2feed8df9bb651a1a68504bb413792c2ab7e01471ea23e17a19d0238",
+      "valor": "perdida",
+      "motivo": "La publicación pide localizar a Rayita, perra negra grande que salió de casa durante la noche."
+    }
+  },
+  "ec09e8ea-77e8-5006-a843-45ce014a784c": {
+    "segmentacion": {
+      "original_sha256": "d6168fd63afce2dba844551713e66d0ba8cf03ed6f724b1a376f91ebfc05260c",
+      "imagen_sha256": "6891fe96ed3ff2db2ae7d011cd7cb2696ed53eef30638bd7dec0433f58c904af",
+      "estado": "rechazada",
+      "motivo": "La máscara conserva bordes impresos. Se usa la foto real de la misma perrita."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "a8d63931b91f2f0e8d44fb31bb6ff2cf4f91b9d4f9f2b55197b3464efbedfc9e",
+      "valor": "perdida",
+      "motivo": "El aviso pide ayuda para localizar a una mascota que está extraviada."
+    },
+    "fecha_extravio_estimacion": {
+      "descripcion_sha256": "a8d63931b91f2f0e8d44fb31bb6ff2cf4f91b9d4f9f2b55197b3464efbedfc9e",
+      "fecha": "2026-12-24",
+      "evidencia": "El aviso del 25 dice «Perrita perdida anoche, por pirotecnia».",
+      "criterio": "referencia relativa del aviso"
+    },
+    "sha256": "d6168fd63afce2dba844551713e66d0ba8cf03ed6f724b1a376f91ebfc05260c",
+    "nombres": [
+      {
+        "nombre": "Mancha",
+        "evidencia": "El afiche dice «Se llama Mancha» y muestra el número en la franja amarilla.",
+        "etiqueta": "Nombre de la mascota"
+      }
+    ],
+    "celulares": [
+      "+56995795797"
+    ]
+  },
+  "53d1a169-7696-5327-8200-6b2ec51f1a4b": {
+    "segmentacion": {
+      "original_sha256": "c0549ddfd815b81e499315a6ba961d089b4c505c7230724a50a0c7e02cb1b387",
+      "imagen_sha256": "0f12fc38113cc47dcba23ee7007f4c44eaf0dc6d4f57aa3ed2f948a39838bf5b",
+      "estado": "rechazada",
+      "motivo": "El perro se ve lejos y la máscara aísla solo la cara con vegetación. Mantener el aviso en revisión."
+    },
+    "tipo_aviso": {
+      "descripcion_sha256": "47881153b1d23dcd2cf264a6073bf4c7557a77302331042ecd0b1cb7239330d2",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "2efeb855-6a85-5347-b4cf-8b67ed03163d": {
+    "tipo_aviso": {
+      "descripcion_sha256": "8d68f100a9105a37a35a90f1fd125c5ffd949d5947d6e76e251316140a52909e",
+      "valor": "fallecida",
+      "motivo": "La descripción indica un hallazgo sin vida."
+    }
+  },
+  "e2008fb4-56fb-5b6b-88ac-dfaa6ba14a7a": {
+    "tipo_aviso": {
+      "descripcion_sha256": "0ee7fe61202eef793c4ca6526b43c932b920a93d24db4689b7fccfc0a2061038",
+      "valor": "encontrada",
+      "motivo": "Describe el hallazgo o avistamiento de una mascota aparentemente extraviada."
+    }
+  },
+  "8afa998b-4e3c-5c02-a44d-d08017641f01": {
+    "tipo_aviso": {
+      "descripcion_sha256": "844f685adad784269d8dd23b1053b928fcedbf3a0a86a25b043c7eda0c646dd8",
+      "valor": "perdida",
+      "motivo": "El aviso pide ayuda para localizar a una mascota que está extraviada."
+    },
+    "fecha_extravio_estimacion": {
+      "descripcion_sha256": "844f685adad784269d8dd23b1053b928fcedbf3a0a86a25b043c7eda0c646dd8",
+      "fecha": "2026-12-24",
+      "evidencia": "El aviso del 25 dice que Anakin arrancó «ayer» al escuchar los fuegos artificiales.",
+      "criterio": "referencia relativa del aviso"
+    }
+  },
+  "74b1b8ce-b52e-57bc-b1db-0ac6578c6ab0": {
+    "tipo_aviso": {
+      "descripcion_sha256": "e816397cc1e006eb0e12bb20c2f0958542939582fa12ae32a362c2ceb996cb83",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "c1ba1a7e-1b78-5193-b4bf-1b1131f17240": {
+    "tipo_aviso": {
+      "descripcion_sha256": "211115a7a823412d4080520eaf83748f907215a42523ca6aa66e06ea7c2c8302",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "c322148e-e383-5542-baeb-0c7f2b1aa104": {
+    "tipo_aviso": {
+      "descripcion_sha256": "b0df23dd38591b8989bcff32140df7f157e394c91f07808eebaa96608d15e9e5",
+      "valor": "encontrada",
+      "motivo": "El aviso informa un hallazgo o un avistamiento y pide identificar a la mascota o a su familia."
+    }
+  },
+  "1ca23788-ff46-5343-8a6d-94d8678f1743": {
+    "tipo_aviso": {
+      "descripcion_sha256": "37c5821e2fe7ac3f0c114d7d326eccfb83d5ea2a2ca6a5006396000ae9c0f88b",
+      "valor": "perdida",
+      "motivo": "La persona está buscando a la gata que se le escapó de su hogar temporal."
+    }
+  },
+  "6b536196-ed8c-5346-a84b-c313cadb435d": {
+    "tipo_aviso": {
+      "descripcion_sha256": "e1332016cc5b09d149cda36c971eaccbfe7e610d81e0f8385376d5be0f425d0a",
+      "valor": "perdida",
+      "motivo": "La familia sigue buscando a Cholito. El aviso incluye el último avistamiento informado, Pajaritos con Hugo Bravo, Maipú."
+    }
+  },
+  "960b507e-df24-58bf-b07b-cef4a9701203": {
+    "tipo_aviso": {
+      "descripcion_sha256": "e1332016cc5b09d149cda36c971eaccbfe7e610d81e0f8385376d5be0f425d0a",
+      "valor": "perdida",
+      "motivo": "La familia sigue buscando a Cholito. El aviso incluye el último avistamiento informado, Pajaritos con Hugo Bravo, Maipú."
+    }
+  },
+  "ac76e0f2-7f0f-525e-8d24-64556132308f": {
+    "tipo_aviso": {
+      "descripcion_sha256": "e1332016cc5b09d149cda36c971eaccbfe7e610d81e0f8385376d5be0f425d0a",
+      "valor": "perdida",
+      "motivo": "La familia sigue buscando a Cholito. El aviso incluye el último avistamiento informado, Pajaritos con Hugo Bravo, Maipú."
+    }
+  },
+  "efc990fd-f68a-5ed4-ad93-86f36075a612": {
+    "tipo_aviso": {
+      "descripcion_sha256": "c05b8a34e07e44bfaaa50a3935961e5550df4983a3dcf5a3605c234be313597f",
+      "valor": "por_confirmar",
+      "motivo": "El aviso repite solo «Encontrado» con un mensaje de celebración y muestra la mascota dentro de un hogar. Mantener en revisión hasta aclarar si el hogar es el suyo."
+    },
+    "exclusion": {
+      "descripcion_sha256": "c05b8a34e07e44bfaaa50a3935961e5550df4983a3dcf5a3605c234be313597f",
+      "motivo": "Los avisos repiten el mismo mensaje de celebración y foto en el sofá, sin una búsqueda vigente de la mascota ni de su familia."
+    }
+  },
+  "a5f4d787-edef-5c38-b881-f3bff83e9cac": {
+    "tipo_aviso": {
+      "descripcion_sha256": "c05b8a34e07e44bfaaa50a3935961e5550df4983a3dcf5a3605c234be313597f",
+      "valor": "por_confirmar",
+      "motivo": "El aviso repite solo «Encontrado» con un mensaje de celebración y muestra la mascota dentro de un hogar. Mantener en revisión hasta aclarar si el hogar es el suyo."
+    },
+    "exclusion": {
+      "descripcion_sha256": "c05b8a34e07e44bfaaa50a3935961e5550df4983a3dcf5a3605c234be313597f",
+      "motivo": "Los avisos repiten el mismo mensaje de celebración y foto en el sofá, sin una búsqueda vigente de la mascota ni de su familia."
+    }
+  },
+  "c05fa52b-9f39-587d-aa7d-e8a58d902724": {
+    "exclusion": {
+      "descripcion_sha256": "b83399a0499b9ecc2c4e607d01beceb610fe35335b69f7c931deef6f8059cd7c",
+      "motivo": "El texto y el afiche de Rubia sitúan el extravío en Peñalolén."
+    }
+  },
+  "6c8e9454-b9c0-57e2-a219-ebfd6e89e669": {
+    "exclusion": {
+      "descripcion_sha256": "5d5b89f3c4fc89468e5547166c00672e64706e7d66aa137d6603fc0b203eb5de",
+      "motivo": "La publicación solo contiene un enlace y carece de foto y descripción propias."
     }
   }
 }
