@@ -946,36 +946,6 @@
   },
   {
     "ids": [
-      "04f7da92-c6ce-5535-866a-98ebb3da5a30",
-      "05b44a45-adca-581c-aa4c-f0baaebf3098",
-      "281bb6f8-29ed-57dd-b903-10999c0fc3f2",
-      "31b11462-8265-5fca-acee-ae30c2f30853",
-      "3490cb4b-801f-58ab-ba02-767fe2c2123d",
-      "3a7928dd-356b-5063-a040-46c2b6312235",
-      "42bf7193-365e-5fa4-9bd0-6cb9dc45727c",
-      "475ac494-6388-5a64-bd38-dc52abe9f225",
-      "4965661b-1462-57e4-add1-048c0ba2ece3",
-      "4baa50d8-b8b7-5961-8bec-04761b03d5e4",
-      "51e704d6-21b3-5fde-be16-df4cc1280823",
-      "51f0be53-7823-58b6-8fcd-d4d51450a84f",
-      "66501755-2924-52c3-8ba7-00b7ff20c21a",
-      "73bc1bea-0369-5e56-a94a-33517c95b169",
-      "818402df-4a84-5302-822c-9490108987c1",
-      "842f7ea7-a096-52f3-9763-6c2d3e2a9990",
-      "98f148f3-5dd3-587e-a514-f3d0cecbb4c3",
-      "ad225bce-f7ff-5c33-87b2-1870c771ef39",
-      "ad2cffea-dc6c-5624-bdd1-1ce7247fedfb",
-      "b1be96fe-c349-5799-ad88-4418ec9f7bbf",
-      "c9980543-cae4-5c6e-8ca6-332ce15647e8",
-      "dd5e3dd0-181f-52a8-98d1-56849a490c42",
-      "e47e76a0-d1b5-5d29-9abd-d09273e7e0f2",
-      "f9306fe3-1aa1-53cc-a87e-27a8dbad6470",
-      "fff9a231-3576-536b-b4df-13310daac1a8"
-    ],
-    "motivo": "Se repite la foto de Benito, las marcas de la cara y las rayas, el collar de la foto, el afiche del 3 de diciembre y la E en la oreja."
-  },
-  {
-    "ids": [
       "015d22bb-4073-5095-9acf-b7f478a01cec",
       "057ae6f3-b59a-5a58-abe3-2dd56737ce8d",
       "267eb838-a7b9-5fb2-ba3a-dc4b8a3c4cf6",
@@ -1062,29 +1032,11 @@
   },
   {
     "ids": [
-      "0616347b-53e5-5cc3-ba1e-b6f0c029e02e",
-      "364ccace-0bb3-588d-bd7e-3f47b872e937",
-      "6b536196-ed8c-5346-a84b-c313cadb435d",
-      "960b507e-df24-58bf-b07b-cef4a9701203",
-      "ac76e0f2-7f0f-525e-8d24-64556132308f"
-    ],
-    "motivo": "Mismo afiche, perro y texto de Cholito. Las tres publicaciones son reiteraciones del aviso por el avistamiento en Pajaritos con Hugo Bravo."
-  },
-  {
-    "ids": [
       "0ca29ede-330e-58d8-b346-8b9558654613",
       "5bf0a938-77b9-52ad-8fd6-637a576e5eb4",
       "c5fd7f08-4ad5-5b3f-8a37-24e55b222b67"
     ],
     "motivo": "Coinciden el pelo negro largo, el hocico canoso y el pecho de color más claro, los nombres Raya y Rayita y Rayito inscritos en los avisos, el tamaño grande, la noche de extravío y el sector."
-  },
-  {
-    "ids": [
-      "5c795224-9fd7-549e-aa6b-4cd37a38401d",
-      "ec09e8ea-77e8-5006-a843-45ce014a784c",
-      "f121fa95-4aa5-5bef-b44a-5c3d3ef08a92"
-    ],
-    "motivo": "El afiche reproduce las fotos compartidas de la perrita de oreja negra y pelaje moteado. Coinciden el nombre Mancha o Manchas, el extravío por la pirotecnia y Villa El Abrazo."
   },
   {
     "ids": [
@@ -1095,6 +1047,29 @@
   },
   {
     "ids": [
+      "61a10525-ce69-5d1e-8d38-f042fbe99f0f",
+      "bd4e6d73-12e5-5612-9888-57e0546e9991"
+    ],
+    "motivo": "Dos imágenes de una perrita de tamaño y pelaje coincidentes, con corte reciente, corriendo casi al mismo tiempo en el mismo punto exacto del reporte."
+  },
+  {
+    "ids": [
+      "0429c610-a2a9-50b9-8324-05926ebc8662",
+      "f6371437-4f46-5fdd-b03b-889b2305e723"
+    ],
+    "motivo": "Ambos avisos confirman la recuperación y reproducen exactamente la foto de la misma mascota."
+  },
+  {
+    "ids": [
+      "422b6d8d-0946-5ea5-b185-6f6cfbe993c8",
+      "6a01abe5-00c2-5d99-b1df-6f9eec935b3a",
+      "8b22576f-9fcd-5e52-ba89-40f940a3d214",
+      "c7aaeac2-8b28-5ccb-af08-c6849674173a"
+    ],
+    "motivo": "Corresponden al Loki de pelaje negro: búsqueda en El Rosal tras el avistamiento de Cordillera de los Andes, dos versiones de la misma captura y confirmación posterior del reencuentro en ese sector. El Loki blanco de La Farfana es otro perro."
+  },
+  {
+    "ids": [
       "0068b713-27d4-5246-9933-85c017a04d76",
       "0485276e-20dd-5bbc-8c83-04265780f559",
       "12fa41af-e69f-505e-8c70-167594a3a9a2",
@@ -1102,6 +1077,7 @@
       "1f53fbaa-41e3-594c-a9be-f6cab0fd8271",
       "27d11e4d-7b9a-52fb-938f-78aefd55f68d",
       "36aa63b4-a267-5fec-bdd5-cdd613f99e8f",
+      "37493fef-3147-5450-8c88-2876fb36de68",
       "37b93f3d-5a24-5798-872f-5714289647ba",
       "53e1db89-8a52-5225-aae0-d7b286eeff6b",
       "5d2ff222-5325-5805-b4b3-48cdeeafe98b",
@@ -1119,13 +1095,120 @@
       "ef1c62b3-fc73-5ce7-b93b-1b76ffec5dfe",
       "f372d2e2-a019-52ce-916a-ff602984414f"
     ],
-    "motivo": "Mismo contacto y fecha indicada del 21 de diciembre. La foto nueva de perfil muestra el mismo pelaje y collar que otra foto de Loki publicada desde el mismo cerro, con idéntico fondo."
+    "motivo": "Se repite exactamente el afiche del Loki blanco con orejas café claro, visto por última vez en La Farfana el 21 de diciembre."
   },
   {
     "ids": [
-      "61a10525-ce69-5d1e-8d38-f042fbe99f0f",
-      "bd4e6d73-12e5-5612-9888-57e0546e9991"
+      "5c795224-9fd7-549e-aa6b-4cd37a38401d",
+      "cecbca71-dfdf-5e49-a6b2-3a965b10a489",
+      "ec09e8ea-77e8-5006-a843-45ce014a784c",
+      "f121fa95-4aa5-5bef-b44a-5c3d3ef08a92"
     ],
-    "motivo": "Dos imágenes de una perrita de tamaño y pelaje coincidentes, con corte reciente, corriendo casi al mismo tiempo en el mismo punto exacto del reporte."
+    "motivo": "La perra del aviso de reencuentro tiene el mismo patrón de pelaje moteado y orejas con parches negros de Mancha. El marcador coincide con la búsqueda original en Villa El Abrazo."
+  },
+  {
+    "ids": [
+      "3a500ae8-b3b4-57d6-bbb0-ca86cc43abb3",
+      "80b33256-5cdf-509c-a789-75cd53520c63"
+    ],
+    "motivo": "Reproducen la misma foto del perro negro y señalan la salida Monte Tabor de Jumbo de Arauco Maipú."
+  },
+  {
+    "ids": [
+      "1e37889b-69dd-5969-8b97-5e5c19320b49",
+      "2f09b245-445f-5bf4-9bec-3d560574e200",
+      "83b54922-44b6-5133-a84e-67f0aa5a4399",
+      "913287e8-2fb6-5d97-8bd1-d83c0b11a7d4",
+      "930c3fe3-9440-5125-8f32-7a45d767f0eb",
+      "a586ff29-f1c4-5799-969e-c79f8b94a4dc",
+      "d3816c31-9836-5091-943b-d0e15e48ecbc",
+      "fa1fba43-7fcd-5a45-a564-69dbd8f32bc3"
+    ],
+    "motivo": "Misma descripción de Ramón y coincidencia de las fotos en las manchas marrones de cabeza y lomo y el hocico. El aviso más largo identifica el sector de Renzo Pecchenino."
+  },
+  {
+    "ids": [
+      "850913a2-a1ef-5486-b4c8-bf5b8b0e040e",
+      "9428fcf5-716d-5413-ae77-274675bda95f",
+      "9b7789b9-e326-58de-8fab-e69ccb410f8a",
+      "fd86916d-d763-54fc-a9e2-a723796c35af",
+      "ff9d62e8-7cd1-58bc-bc4d-b62a9adc3636"
+    ],
+    "motivo": "El afiche de Kira reproduce la foto de la gata gris frente a la ventana, con el mismo collar y fondo. Los avisos la nombran o describen."
+  },
+  {
+    "ids": [
+      "4ce10ef2-beda-568a-bcfb-9fb7407aef54",
+      "50f1c84d-ee47-5919-b72d-a25fbf272252",
+      "78958c6a-96a7-51e8-989e-fb7ddcf1e673"
+    ],
+    "motivo": "El afiche y los otros dos avisos repiten la misma foto de Canela blanca, junto a la camiseta amarilla, su edad y el sector de pasaje Barcelona."
+  },
+  {
+    "ids": [
+      "276dc9ff-a141-558a-86d4-00e72687c3db",
+      "2fedc169-cc14-5017-9320-bbdcae1aad71",
+      "43afa71f-672e-5c80-ae59-89d8fc647e4d",
+      "4d923d14-162b-53a0-aa19-eea9a0abc7f4"
+    ],
+    "motivo": "Versiones del mismo afiche de Alaska con igual retrato, contacto, fecha y antecedentes ya publicados de su tratamiento."
+  },
+  {
+    "ids": [
+      "04f7da92-c6ce-5535-866a-98ebb3da5a30",
+      "05b44a45-adca-581c-aa4c-f0baaebf3098",
+      "0ea7c315-20fb-5f01-beec-881982ecfc66",
+      "281bb6f8-29ed-57dd-b903-10999c0fc3f2",
+      "31b11462-8265-5fca-acee-ae30c2f30853",
+      "3490cb4b-801f-58ab-ba02-767fe2c2123d",
+      "3a7928dd-356b-5063-a040-46c2b6312235",
+      "42bf7193-365e-5fa4-9bd0-6cb9dc45727c",
+      "475ac494-6388-5a64-bd38-dc52abe9f225",
+      "4965661b-1462-57e4-add1-048c0ba2ece3",
+      "4baa50d8-b8b7-5961-8bec-04761b03d5e4",
+      "51e704d6-21b3-5fde-be16-df4cc1280823",
+      "51f0be53-7823-58b6-8fcd-d4d51450a84f",
+      "66501755-2924-52c3-8ba7-00b7ff20c21a",
+      "73bc1bea-0369-5e56-a94a-33517c95b169",
+      "74979ac6-3448-5bfc-ae78-a4dc75144e20",
+      "818402df-4a84-5302-822c-9490108987c1",
+      "842f7ea7-a096-52f3-9763-6c2d3e2a9990",
+      "98f148f3-5dd3-587e-a514-f3d0cecbb4c3",
+      "ad225bce-f7ff-5c33-87b2-1870c771ef39",
+      "ad2cffea-dc6c-5624-bdd1-1ce7247fedfb",
+      "b1be96fe-c349-5799-ad88-4418ec9f7bbf",
+      "c9980543-cae4-5c6e-8ca6-332ce15647e8",
+      "dd5e3dd0-181f-52a8-98d1-56849a490c42",
+      "e47e76a0-d1b5-5d29-9abd-d09273e7e0f2",
+      "f9306fe3-1aa1-53cc-a87e-27a8dbad6470",
+      "fff9a231-3576-536b-b4df-13310daac1a8"
+    ],
+    "motivo": "Se repite el retrato del afiche de Benito, la E en una oreja, la fecha de extravío y el pedido de retenerlo."
+  },
+  {
+    "ids": [
+      "835df86b-bd3b-50ab-9cbf-bd0a1b656db7",
+      "c1a03a1f-2745-5276-b578-ad71f83f87f6"
+    ],
+    "motivo": "La captura reproduce exactamente la foto de Perla que ya acompaña el aviso, con su collar naranja y el mismo entorno."
+  },
+  {
+    "ids": [
+      "0616347b-53e5-5cc3-ba1e-b6f0c029e02e",
+      "364ccace-0bb3-588d-bd7e-3f47b872e937",
+      "68f27635-781d-597a-8532-1ff36a30c477",
+      "6b536196-ed8c-5346-a84b-c313cadb435d",
+      "960b507e-df24-58bf-b07b-cef4a9701203",
+      "ac76e0f2-7f0f-525e-8d24-64556132308f",
+      "c08d8bca-34f2-57b1-b9de-e4f0490162bf"
+    ],
+    "motivo": "Reutilizan el afiche del mismo Cholito, el teléfono publicado, la fecha del 13 de diciembre y el relato del perro mayor con arnés verde."
+  },
+  {
+    "ids": [
+      "95db0357-5f4d-5484-b98f-526120b352d5",
+      "ceaa82e0-9035-5de6-bdd9-57002277da5b"
+    ],
+    "motivo": "Coinciden los parches negros de la oreja y el ojo y el gran parche sobre el lomo. Las dos publicaciones indican el mismo cruce de Balmaceda con 4 Poniente."
   }
 ]
