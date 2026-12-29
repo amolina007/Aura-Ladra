@@ -1078,52 +1078,12 @@
   },
   {
     "ids": [
-      "4ce10ef2-beda-568a-bcfb-9fb7407aef54",
-      "50f1c84d-ee47-5919-b72d-a25fbf272252",
-      "78958c6a-96a7-51e8-989e-fb7ddcf1e673"
-    ],
-    "motivo": "El afiche y los otros dos avisos repiten la misma foto de Canela blanca, junto a la camiseta amarilla, su edad y el sector de pasaje Barcelona."
-  },
-  {
-    "ids": [
       "276dc9ff-a141-558a-86d4-00e72687c3db",
       "2fedc169-cc14-5017-9320-bbdcae1aad71",
       "43afa71f-672e-5c80-ae59-89d8fc647e4d",
       "4d923d14-162b-53a0-aa19-eea9a0abc7f4"
     ],
     "motivo": "Versiones del mismo afiche de Alaska con igual retrato, contacto, fecha y antecedentes ya publicados de su tratamiento."
-  },
-  {
-    "ids": [
-      "04f7da92-c6ce-5535-866a-98ebb3da5a30",
-      "05b44a45-adca-581c-aa4c-f0baaebf3098",
-      "0ea7c315-20fb-5f01-beec-881982ecfc66",
-      "281bb6f8-29ed-57dd-b903-10999c0fc3f2",
-      "31b11462-8265-5fca-acee-ae30c2f30853",
-      "3490cb4b-801f-58ab-ba02-767fe2c2123d",
-      "3a7928dd-356b-5063-a040-46c2b6312235",
-      "42bf7193-365e-5fa4-9bd0-6cb9dc45727c",
-      "475ac494-6388-5a64-bd38-dc52abe9f225",
-      "4965661b-1462-57e4-add1-048c0ba2ece3",
-      "4baa50d8-b8b7-5961-8bec-04761b03d5e4",
-      "51e704d6-21b3-5fde-be16-df4cc1280823",
-      "51f0be53-7823-58b6-8fcd-d4d51450a84f",
-      "66501755-2924-52c3-8ba7-00b7ff20c21a",
-      "73bc1bea-0369-5e56-a94a-33517c95b169",
-      "74979ac6-3448-5bfc-ae78-a4dc75144e20",
-      "818402df-4a84-5302-822c-9490108987c1",
-      "842f7ea7-a096-52f3-9763-6c2d3e2a9990",
-      "98f148f3-5dd3-587e-a514-f3d0cecbb4c3",
-      "ad225bce-f7ff-5c33-87b2-1870c771ef39",
-      "ad2cffea-dc6c-5624-bdd1-1ce7247fedfb",
-      "b1be96fe-c349-5799-ad88-4418ec9f7bbf",
-      "c9980543-cae4-5c6e-8ca6-332ce15647e8",
-      "dd5e3dd0-181f-52a8-98d1-56849a490c42",
-      "e47e76a0-d1b5-5d29-9abd-d09273e7e0f2",
-      "f9306fe3-1aa1-53cc-a87e-27a8dbad6470",
-      "fff9a231-3576-536b-b4df-13310daac1a8"
-    ],
-    "motivo": "Se repite el retrato del afiche de Benito, la E en una oreja, la fecha de extravío y el pedido de retenerlo."
   },
   {
     "ids": [
@@ -1172,41 +1132,6 @@
       "dda17a15-7bb5-55d0-aed0-643b51fff61a"
     ],
     "motivo": "Misma fotografía de dos perros sobre el mismo sofá y el mismo relato acerca del perro recogido en Autoplanet."
-  },
-  {
-    "ids": [
-      "0616347b-53e5-5cc3-ba1e-b6f0c029e02e",
-      "364ccace-0bb3-588d-bd7e-3f47b872e937",
-      "68f27635-781d-597a-8532-1ff36a30c477",
-      "6b536196-ed8c-5346-a84b-c313cadb435d",
-      "78ca1f8e-352b-5b3c-a487-7944da65a67e",
-      "960b507e-df24-58bf-b07b-cef4a9701203",
-      "ac76e0f2-7f0f-525e-8d24-64556132308f",
-      "c08d8bca-34f2-57b1-b9de-e4f0490162bf",
-      "d28c38c8-efca-5c3d-bbda-95a02d719bcc"
-    ],
-    "motivo": "Mismo afiche de Cholito, mismo teléfono y misma fecha del 13 de diciembre. Las publicaciones previas del grupo conservan el avistamiento localizado en Maipú."
-  },
-  {
-    "ids": [
-      "0c5806c3-9fe1-57c2-a4e2-adc8a274549d",
-      "1e37889b-69dd-5969-8b97-5e5c19320b49",
-      "26230045-6bff-539b-9aa1-2f23c584c0d0",
-      "2f09b245-445f-5bf4-9bec-3d560574e200",
-      "3c17bb5b-5119-5857-a194-3c1936538e27",
-      "83b54922-44b6-5133-a84e-67f0aa5a4399",
-      "913287e8-2fb6-5d97-8bd1-d83c0b11a7d4",
-      "930c3fe3-9440-5125-8f32-7a45d767f0eb",
-      "a586ff29-f1c4-5799-969e-c79f8b94a4dc",
-      "a63ab0f9-11c5-5e70-b7bf-5bd008b6a20a",
-      "b9b6bdb9-b453-532a-9761-b77574886d53",
-      "bce84b67-9d6c-5fde-8218-74bdcc2b746e",
-      "be621e76-3622-500d-95b0-efd7829e9052",
-      "ce17786a-fde6-5f7c-897c-6548ae85824e",
-      "d3816c31-9836-5091-943b-d0e15e48ecbc",
-      "fa1fba43-7fcd-5a45-a564-69dbd8f32bc3"
-    ],
-    "motivo": "El afiche reciente de Ramón trae el mismo retrato, manchas y arnés del grupo anterior y confirma el sector de Renzo Pecchenino."
   },
   {
     "ids": [
@@ -1285,5 +1210,122 @@
       "98aedb0e-758a-5558-8cf1-c1002fae0a40"
     ],
     "motivo": "El avistamiento de Adobes con Borgoño vuelve a mostrar al perro café claro con el mismo arnés oscuro. Los tres avisos de esa tarde coinciden en el cruce y los rasgos."
+  },
+  {
+    "ids": [
+      "27e8ec81-ba73-5459-b6e5-8949515bcb2d",
+      "3917477c-a2fa-5729-8c43-eac06fd99bf7",
+      "5936d5c6-0ba9-530c-bb75-cdf068c5e618",
+      "6629e030-88c4-5e60-be71-ff8339996535",
+      "cc7bb3b7-ba71-52aa-bef3-c019b67e19cd"
+    ],
+    "motivo": "La secuencia trata de los dos dálmatas extraviados cerca de Las Naciones: uno con muchas manchas negras y otro con pelaje mayormente blanco, en las fotos de la familia y del Templo. Los avisos sin foto del mismo trayecto describen ambos perros juntos y el aviso del Templo confirma que volvieron con sus dueños."
+  },
+  {
+    "ids": [
+      "5e6943c3-762b-54d7-9122-6a3b2e1cecb9",
+      "7c3b2541-7396-59ba-9dbc-8890e8fcbc81",
+      "9ea8202f-459b-5cee-ac3e-f0cb6cea403a",
+      "d2e61ad2-b2ae-5ec0-b255-00364099959a",
+      "f6bcbe86-a41d-5fdd-b747-f98b9a42294e"
+    ],
+    "motivo": "Misma perrita de pelo claro con la misma forma de orejas, fotografiada en el mismo acceso frente a la reja. Las publicaciones coinciden en el 27 de diciembre."
+  },
+  {
+    "ids": [
+      "0c5806c3-9fe1-57c2-a4e2-adc8a274549d",
+      "1e37889b-69dd-5969-8b97-5e5c19320b49",
+      "26230045-6bff-539b-9aa1-2f23c584c0d0",
+      "2f09b245-445f-5bf4-9bec-3d560574e200",
+      "33524947-f655-5622-96ce-c96061891de6",
+      "3c17bb5b-5119-5857-a194-3c1936538e27",
+      "83b54922-44b6-5133-a84e-67f0aa5a4399",
+      "8ff771a6-d2a2-532a-a0ab-5149063254c2",
+      "913287e8-2fb6-5d97-8bd1-d83c0b11a7d4",
+      "930c3fe3-9440-5125-8f32-7a45d767f0eb",
+      "a586ff29-f1c4-5799-969e-c79f8b94a4dc",
+      "a63ab0f9-11c5-5e70-b7bf-5bd008b6a20a",
+      "b4e47629-add7-51b2-8773-93f05a4abc78",
+      "b9b6bdb9-b453-532a-9761-b77574886d53",
+      "bce84b67-9d6c-5fde-8218-74bdcc2b746e",
+      "be621e76-3622-500d-95b0-efd7829e9052",
+      "ce17786a-fde6-5f7c-897c-6548ae85824e",
+      "d3816c31-9836-5091-943b-d0e15e48ecbc",
+      "fa1fba43-7fcd-5a45-a564-69dbd8f32bc3"
+    ],
+    "motivo": "El afiche de Ramón reproduce las mismas fotos y el arnés de los avisos previos y sitúa su búsqueda en Renzo Pecchenino."
+  },
+  {
+    "ids": [
+      "0616347b-53e5-5cc3-ba1e-b6f0c029e02e",
+      "364ccace-0bb3-588d-bd7e-3f47b872e937",
+      "68f27635-781d-597a-8532-1ff36a30c477",
+      "6b536196-ed8c-5346-a84b-c313cadb435d",
+      "78ca1f8e-352b-5b3c-a487-7944da65a67e",
+      "960b507e-df24-58bf-b07b-cef4a9701203",
+      "ac76e0f2-7f0f-525e-8d24-64556132308f",
+      "c08d8bca-34f2-57b1-b9de-e4f0490162bf",
+      "d28c38c8-efca-5c3d-bbda-95a02d719bcc",
+      "d2c202f8-c384-52a1-a5a5-1068a367d6e3",
+      "f2ca025c-6c6f-5d7a-8c2c-6b80b7bd7f62"
+    ],
+    "motivo": "Los dos avisos comparten el afiche de Cholito, sus rasgos y el teléfono de la búsqueda vigente iniciada el 13 de diciembre."
+  },
+  {
+    "ids": [
+      "04f7da92-c6ce-5535-866a-98ebb3da5a30",
+      "05b44a45-adca-581c-aa4c-f0baaebf3098",
+      "0ea7c315-20fb-5f01-beec-881982ecfc66",
+      "0f5b60cc-1153-5e14-9bf6-0328b360fcf9",
+      "281bb6f8-29ed-57dd-b903-10999c0fc3f2",
+      "31b11462-8265-5fca-acee-ae30c2f30853",
+      "3490cb4b-801f-58ab-ba02-767fe2c2123d",
+      "3a7928dd-356b-5063-a040-46c2b6312235",
+      "42bf7193-365e-5fa4-9bd0-6cb9dc45727c",
+      "475ac494-6388-5a64-bd38-dc52abe9f225",
+      "4965661b-1462-57e4-add1-048c0ba2ece3",
+      "4baa50d8-b8b7-5961-8bec-04761b03d5e4",
+      "51e704d6-21b3-5fde-be16-df4cc1280823",
+      "51f0be53-7823-58b6-8fcd-d4d51450a84f",
+      "66501755-2924-52c3-8ba7-00b7ff20c21a",
+      "73bc1bea-0369-5e56-a94a-33517c95b169",
+      "74979ac6-3448-5bfc-ae78-a4dc75144e20",
+      "818402df-4a84-5302-822c-9490108987c1",
+      "842f7ea7-a096-52f3-9763-6c2d3e2a9990",
+      "98f148f3-5dd3-587e-a514-f3d0cecbb4c3",
+      "ad225bce-f7ff-5c33-87b2-1870c771ef39",
+      "ad2cffea-dc6c-5624-bdd1-1ce7247fedfb",
+      "b1be96fe-c349-5799-ad88-4418ec9f7bbf",
+      "bd39aaa1-6b03-5f8b-afb2-574d30199d0f",
+      "c9980543-cae4-5c6e-8ca6-332ce15647e8",
+      "dd5e3dd0-181f-52a8-98d1-56849a490c42",
+      "e47e76a0-d1b5-5d29-9abd-d09273e7e0f2",
+      "f9306fe3-1aa1-53cc-a87e-27a8dbad6470",
+      "fff9a231-3576-536b-b4df-13310daac1a8"
+    ],
+    "motivo": "Reproducen el mismo afiche de Benito con la E de la oreja, imagen y fecha de extravío del 3 de diciembre."
+  },
+  {
+    "ids": [
+      "06eae8bf-9f11-52ec-b82d-46cee982de92",
+      "4ce10ef2-beda-568a-bcfb-9fb7407aef54",
+      "50f1c84d-ee47-5919-b72d-a25fbf272252",
+      "78958c6a-96a7-51e8-989e-fb7ddcf1e673"
+    ],
+    "motivo": "El nuevo collage muestra la misma foto de Canela junto a la camiseta amarilla, confirma la edad de 14 años, el chip y la ausencia de collar."
+  },
+  {
+    "ids": [
+      "47971159-b60e-57a2-b749-ef20a3d588d9",
+      "d6738ed4-8d6f-54e4-88fa-db8140033934"
+    ],
+    "motivo": "El afiche de Tokio repite la misma fotografía de la gata tricolor en el sillón y la ubicación de Teatro Municipal con Pachamama."
+  },
+  {
+    "ids": [
+      "a4246b65-2ebc-5fa0-8e41-99e0dcf77b5f",
+      "c9accac5-df5b-527a-8eff-21c21c0da317"
+    ],
+    "motivo": "Las fotos muestran a la misma perrita de pelo rizado color crema, con la oreja más oscura, sostenida por una persona sobre el mismo pavimento gris. Los dos reportes de ese hallazgo están a pocos minutos de diferencia."
   }
 ]
