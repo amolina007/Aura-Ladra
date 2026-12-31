@@ -22949,15 +22949,15 @@
   },
   "1e37889b-69dd-5969-8b97-5e5c19320b49": {
     "segmentacion": {
-      "original_sha256": "4ead577abaa5cd88a89c6c0b11267a96e5fc9a017d614944b7898332e832d09e",
-      "imagen_sha256": "dd32a4632acc5f812241788026b87c996080f381f85b8bea654b5f1052eaa9ad",
-      "estado": "aprobada",
-      "motivo": "Contorno comparado con el original. Conserva los rasgos visibles y deja fuera el fondo y el sello."
+      "original_sha256": "2614ccf98490ebb3fd52c1e64029b51f0dc8bba65aaa9ab40a7a68c2739e9caa",
+      "imagen_sha256": "efb06d54fb633700cb341425d669071bfaef9c310a648cbf98f42bf2f581e892",
+      "estado": "rechazada",
+      "motivo": "La máscara conserva pasto y el borde de la foto impresa junto a la lengua y al arnés. Se conservan las demás fotos revisadas de Ramón."
     },
     "tipo_aviso": {
-      "descripcion_sha256": "3cb7bab04c7933d76547d8f7f902576c70a2d824157d9078d8f3edc9cbddb6d7",
+      "descripcion_sha256": "e971c92a960e1d61d00c2af5398c6f547c8ff04faddb5e30068fb83a19e621e2",
       "valor": "perdida",
-      "motivo": "La familia busca a Ramón, un perro mayor extraviado en el sector de Renzo Pecchenino."
+      "motivo": "El afiche actualizado sigue pidiendo ayuda para localizar a Ramón."
     }
   },
   "913287e8-2fb6-5d97-8bd1-d83c0b11a7d4": {
@@ -22975,15 +22975,15 @@
   },
   "fa1fba43-7fcd-5a45-a564-69dbd8f32bc3": {
     "segmentacion": {
-      "original_sha256": "1f086ffdd8e9811d68a803d0dcce4686241fb609a8fa66d80c2e6e58b84c446f",
-      "imagen_sha256": "ea5c8dbeb1945d75bcecff583208969a0e14dd11c9fa2b7d686c63b506ddc1e9",
-      "estado": "aprobada",
-      "motivo": "Contorno comparado con el original. Conserva los rasgos visibles y deja fuera el fondo y el sello."
+      "original_sha256": "2614ccf98490ebb3fd52c1e64029b51f0dc8bba65aaa9ab40a7a68c2739e9caa",
+      "imagen_sha256": "efb06d54fb633700cb341425d669071bfaef9c310a648cbf98f42bf2f581e892",
+      "estado": "rechazada",
+      "motivo": "La máscara conserva pasto y el borde de la foto impresa junto a la lengua y al arnés. Se conservan las demás fotos revisadas de Ramón."
     },
     "tipo_aviso": {
-      "descripcion_sha256": "3cb7bab04c7933d76547d8f7f902576c70a2d824157d9078d8f3edc9cbddb6d7",
+      "descripcion_sha256": "81eca9e185addf872d806f480827dea60641ad4794bcce7aaf13e1de8159bcbc",
       "valor": "perdida",
-      "motivo": "La familia busca a Ramón, un perro mayor extraviado en el sector de Renzo Pecchenino."
+      "motivo": "El afiche actualizado sigue pidiendo ayuda para localizar a Ramón."
     }
   },
   "6bbfb59c-7de4-54fc-80f3-81b40672e9fe": {
@@ -23229,17 +23229,17 @@
       "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
     },
     "tipo_aviso": {
-      "descripcion_sha256": "3cb7bab04c7933d76547d8f7f902576c70a2d824157d9078d8f3edc9cbddb6d7",
+      "descripcion_sha256": "cea87cb7b714c1832c387bc683d7e84a518e9830b924fb6f452b14f29fa0a7ab",
       "valor": "perdida",
-      "motivo": "La familia busca a Ramón, un perro mayor extraviado en el sector de Renzo Pecchenino."
+      "motivo": "El aviso actualizado sigue pidiendo ayuda para localizar a Ramón."
     }
   },
   "a586ff29-f1c4-5799-969e-c79f8b94a4dc": {
     "segmentacion": {
-      "original_sha256": "20bb5260cc76ebc2308ea32e2f583347d922f618d5ec04a066f474c38148258d",
-      "imagen_sha256": "7f48139d806880a5a790ed367dc066c62b969a374326cf25c559b9c0d9d6020e",
+      "original_sha256": "2614ccf98490ebb3fd52c1e64029b51f0dc8bba65aaa9ab40a7a68c2739e9caa",
+      "imagen_sha256": "efb06d54fb633700cb341425d669071bfaef9c310a648cbf98f42bf2f581e892",
       "estado": "rechazada",
-      "motivo": "La máscara conserva un borde rosa del sello."
+      "motivo": "La máscara conserva pasto y el borde de la foto impresa junto a la lengua y al arnés. Se conservan las demás fotos revisadas de Ramón."
     },
     "afiche_recortado": {
       "original_sha256": "20bb5260cc76ebc2308ea32e2f583347d922f618d5ec04a066f474c38148258d",
@@ -23252,9 +23252,9 @@
       "motivo": "Encuadre revisado en el original. Conserva los rasgos visibles y deja fuera todo el sello."
     },
     "tipo_aviso": {
-      "descripcion_sha256": "3cb7bab04c7933d76547d8f7f902576c70a2d824157d9078d8f3edc9cbddb6d7",
+      "descripcion_sha256": "5dfaa4142c006f4f4d2638157ff9f4794d9104ebcf7ae0e89f89aeceba7dfb57",
       "valor": "perdida",
-      "motivo": "La familia busca a Ramón, un perro mayor extraviado en el sector de Renzo Pecchenino."
+      "motivo": "El afiche actualizado sigue pidiendo ayuda para localizar a Ramón."
     }
   },
   "0dd3f816-8c67-5568-9ad4-55b962860da1": {
@@ -23761,9 +23761,9 @@
       "motivo": "La máscara conserva un borde impreso junto al pelo y el arnés. La ficha conserva otras fotos del mismo perro."
     },
     "tipo_aviso": {
-      "descripcion_sha256": "12b0bc472da5f6df1091a93bd937638f35feab0f7df2cac3d71ab8188b30f2e1",
+      "descripcion_sha256": "ccd4f880ccf0091c4e211de2883831bc37ff0ccb7568c06e829602b380421378",
       "valor": "perdida",
-      "motivo": "La publicación pide ayuda para localizar a una mascota extraviada."
+      "motivo": "El aviso actualizado sigue pidiendo ayuda para localizar a Ramón."
     }
   },
   "78958c6a-96a7-51e8-989e-fb7ddcf1e673": {
@@ -23884,9 +23884,9 @@
   },
   "2f09b245-445f-5bf4-9bec-3d560574e200": {
     "tipo_aviso": {
-      "descripcion_sha256": "3cb7bab04c7933d76547d8f7f902576c70a2d824157d9078d8f3edc9cbddb6d7",
+      "descripcion_sha256": "89930cabcf00b5a5641f2ab3443cb76bd34a0a46c003db6d43d723ec658d7f33",
       "valor": "perdida",
-      "motivo": "La familia busca a Ramón, un perro mayor extraviado en el sector de Renzo Pecchenino."
+      "motivo": "El aviso actualizado sigue pidiendo ayuda para localizar a Ramón."
     },
     "segmentacion": {
       "original_sha256": "4625981d03285e4147024e91f5dbc0404fbc5a8284466fcd3726de8eaaccc766",
