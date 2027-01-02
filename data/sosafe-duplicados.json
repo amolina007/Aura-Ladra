@@ -1229,15 +1229,6 @@
   },
   {
     "ids": [
-      "06eae8bf-9f11-52ec-b82d-46cee982de92",
-      "4ce10ef2-beda-568a-bcfb-9fb7407aef54",
-      "50f1c84d-ee47-5919-b72d-a25fbf272252",
-      "78958c6a-96a7-51e8-989e-fb7ddcf1e673"
-    ],
-    "motivo": "El nuevo collage muestra la misma foto de Canela junto a la camiseta amarilla, confirma la edad de 14 años, el chip y la ausencia de collar."
-  },
-  {
-    "ids": [
       "47971159-b60e-57a2-b749-ef20a3d588d9",
       "d6738ed4-8d6f-54e4-88fa-db8140033934"
     ],
@@ -1252,47 +1243,10 @@
   },
   {
     "ids": [
-      "0c5806c3-9fe1-57c2-a4e2-adc8a274549d",
-      "1e37889b-69dd-5969-8b97-5e5c19320b49",
-      "26230045-6bff-539b-9aa1-2f23c584c0d0",
-      "2f09b245-445f-5bf4-9bec-3d560574e200",
-      "33524947-f655-5622-96ce-c96061891de6",
-      "3c17bb5b-5119-5857-a194-3c1936538e27",
-      "716a495c-c581-5b70-bbb9-be1a24bea5cb",
-      "7ff7a4bb-7b9d-5bc3-99e0-d9bac134dd18",
-      "83b54922-44b6-5133-a84e-67f0aa5a4399",
-      "8ff771a6-d2a2-532a-a0ab-5149063254c2",
-      "913287e8-2fb6-5d97-8bd1-d83c0b11a7d4",
-      "930c3fe3-9440-5125-8f32-7a45d767f0eb",
-      "a586ff29-f1c4-5799-969e-c79f8b94a4dc",
-      "a63ab0f9-11c5-5e70-b7bf-5bd008b6a20a",
-      "b4e47629-add7-51b2-8773-93f05a4abc78",
-      "b9b6bdb9-b453-532a-9761-b77574886d53",
-      "bce84b67-9d6c-5fde-8218-74bdcc2b746e",
-      "be621e76-3622-500d-95b0-efd7829e9052",
-      "ce17786a-fde6-5f7c-897c-6548ae85824e",
-      "d3816c31-9836-5091-943b-d0e15e48ecbc",
-      "d6fe7158-6b46-5783-9928-a7e3d14c6dc1",
-      "fa1fba43-7fcd-5a45-a564-69dbd8f32bc3",
-      "ff2c6dcf-d924-5399-b13f-e5049e6bf382"
-    ],
-    "motivo": "Mismo Ramón, con las mismas manchas canela de la cabeza, hocico y lomo visibles en el retrato nuevo y en las fotos revisadas de la búsqueda anterior. Los avisos nuevos comparten exactamente su foto y texto."
-  },
-  {
-    "ids": [
       "2bfa165a-615b-5edc-bf6f-ab87d6aa4091",
       "7b02f9ba-9a81-5004-933a-01449406ea53"
     ],
     "motivo": "Repiten la misma foto, el pelo negro con marcas blancas, el collar y el mismo cruce de Vespucio con Miserinos."
-  },
-  {
-    "ids": [
-      "4f4bc97f-5cbf-5f8a-86c1-c49d28f8cdb5",
-      "7e1eda6b-d1cd-5e17-8a36-3f17235e0607",
-      "c8ae40f3-ff81-5e9f-a7ec-b74b3a1f1c6f",
-      "d028acd9-566f-589f-b83a-bfbb50bde20c"
-    ],
-    "motivo": "Las cuatro versiones muestran a Chispita en el mismo umbral, con las mismas manchas canela, hocico canoso y pecho blanco."
   },
   {
     "ids": [
@@ -1404,5 +1358,163 @@
       "f372d2e2-a019-52ce-916a-ff602984414f"
     ],
     "motivo": "El nuevo aviso reproduce el afiche del Loki blanco, con la misma foto, contacto y fecha indicada del 21 de diciembre en La Farfana."
+  },
+  {
+    "ids": [
+      "49b26db5-b47b-5b1c-9aaf-98018bb009ed",
+      "d088a686-4313-5a28-8b6c-dc7330d7ce02"
+    ],
+    "motivo": "Los dos avisos reproducen el mismo afiche de Simba con las mismas fotos, fecha y contacto. Uno confirma que volvió a casa."
+  },
+  {
+    "ids": [
+      "023d2506-7dab-5f6a-9c42-9bac8536c539",
+      "11100e75-3c47-572f-9318-83f7e89a3eef",
+      "12f6ec66-77ae-57d9-8fc9-73a7f45102d1",
+      "4458dff2-f26a-59fd-9a75-c2768597fce9",
+      "4f4bc97f-5cbf-5f8a-86c1-c49d28f8cdb5",
+      "70c2b899-c9cb-5bb3-831d-c7b4bbe2f874",
+      "7e1eda6b-d1cd-5e17-8a36-3f17235e0607",
+      "96baf01e-7516-5174-b09c-409954fb0e8d",
+      "a8b76694-37bc-5dde-b43c-d17aac69ee8e",
+      "c8ae40f3-ff81-5e9f-a7ec-b74b3a1f1c6f",
+      "ce705d35-c958-5923-8d47-965179214ba7",
+      "d028acd9-566f-589f-b83a-bfbb50bde20c",
+      "db63fc12-8f8b-5e5a-afee-af39bc159f35",
+      "ebeb3bf5-4e75-5d94-8dcb-eeb5b2a402df",
+      "fed72b81-85e0-5343-8bb0-7b23f52a953b"
+    ],
+    "motivo": "Se repiten los contactos de la búsqueda de Chispita, su hocico canoso, pecho blanco y cola corta, y los avisos nuevos describen la misma desaparición."
+  },
+  {
+    "ids": [
+      "45b8213a-9c24-570d-91a7-27343259280a",
+      "64bdbda0-0b49-58be-9dd8-1f0dd14876b0",
+      "b826047e-51a0-5026-954a-a143fdd0b3b5",
+      "d44b63bf-bcbb-58d2-b75f-67fc6711aab6"
+    ],
+    "motivo": "El mismo perro beige con pelo largo, prenda roja y la misma persona sujetándolo sobre el patio de baldosas."
+  },
+  {
+    "ids": [
+      "0c5806c3-9fe1-57c2-a4e2-adc8a274549d",
+      "1e37889b-69dd-5969-8b97-5e5c19320b49",
+      "26230045-6bff-539b-9aa1-2f23c584c0d0",
+      "2f09b245-445f-5bf4-9bec-3d560574e200",
+      "33524947-f655-5622-96ce-c96061891de6",
+      "3c17bb5b-5119-5857-a194-3c1936538e27",
+      "48b31a5c-08da-5ceb-b4ec-16162eab23da",
+      "716a495c-c581-5b70-bbb9-be1a24bea5cb",
+      "7ff7a4bb-7b9d-5bc3-99e0-d9bac134dd18",
+      "83b54922-44b6-5133-a84e-67f0aa5a4399",
+      "8ff771a6-d2a2-532a-a0ab-5149063254c2",
+      "913287e8-2fb6-5d97-8bd1-d83c0b11a7d4",
+      "930c3fe3-9440-5125-8f32-7a45d767f0eb",
+      "a586ff29-f1c4-5799-969e-c79f8b94a4dc",
+      "a63ab0f9-11c5-5e70-b7bf-5bd008b6a20a",
+      "b4e47629-add7-51b2-8773-93f05a4abc78",
+      "b9b6bdb9-b453-532a-9761-b77574886d53",
+      "bce84b67-9d6c-5fde-8218-74bdcc2b746e",
+      "be621e76-3622-500d-95b0-efd7829e9052",
+      "ce17786a-fde6-5f7c-897c-6548ae85824e",
+      "d3816c31-9836-5091-943b-d0e15e48ecbc",
+      "d6fe7158-6b46-5783-9928-a7e3d14c6dc1",
+      "fa1fba43-7fcd-5a45-a564-69dbd8f32bc3",
+      "ff2c6dcf-d924-5399-b13f-e5049e6bf382"
+    ],
+    "motivo": "El afiche de Ramón reproduce el retrato de la búsqueda vigente, menciona que fue dejado en la calle el 23 de diciembre y usa el mismo teléfono de contacto."
+  },
+  {
+    "ids": [
+      "0652d37d-8938-54b3-addd-6d91a8007f4d",
+      "07d14dc8-6deb-51cf-a9fa-2a2509e9d22f",
+      "1e3bf54a-7d3d-53d8-a831-1ff7c17c45ed",
+      "236ec3eb-a287-52e1-ad7a-9c9f50eb63a4",
+      "238f11d1-d394-53d1-869a-487bac322600",
+      "2ea57530-42fe-5911-883e-b3b76dd08a5c",
+      "43885c91-3c79-5650-a689-8b02c97e4f34",
+      "49755250-1d0a-55bd-ae05-2a2bbdcbaaa9",
+      "5c699591-6ba5-5d0c-9bf8-6f162c620574",
+      "723a43f3-f8c2-53ac-8eaf-172c31876646",
+      "8b5f81cf-4083-5c15-8e4f-dfe8f9013d6e",
+      "8ceab12d-b957-5955-a102-bf1a54315a53",
+      "8f683497-db46-5a8f-ba29-5bc1c6439b3c",
+      "93abec23-e643-5c38-9739-93bb79eee1dc",
+      "a61e7039-7e88-516e-a10f-e980d8e16abe",
+      "b32f3816-194a-57ef-b3ec-7d48481ffb69",
+      "b6f8b302-fae1-5fba-b465-a9b68ad602c8",
+      "b85fd6a0-12c0-5dae-9d9b-a6bb0110085e",
+      "b8a1726a-eee5-528c-80b5-3333fba4bd0b",
+      "bd3759c6-72c8-5798-ae1f-b76ed0408fc0",
+      "c69a2046-0418-5412-9c09-47a704242a0d",
+      "d3cc74f8-6ae0-5c6c-8efc-81fac9a0ec3a",
+      "d5c76be0-c18e-50b5-97dd-f734887a7bb1",
+      "eb878419-08a0-5354-b952-167391a5fcdc",
+      "f6744a58-bace-564b-90cc-e4a0cd1b2f5f",
+      "f69b7db6-2f06-5d41-a56c-3073ee4d1f1e"
+    ],
+    "motivo": "Los afiches reproducen las fotos de la misma perrita salchicha con el patrón de su prenda rosa. Las versiones identifican a Michu y las mismas referencias del extravío."
+  },
+  {
+    "ids": [
+      "06eae8bf-9f11-52ec-b82d-46cee982de92",
+      "0f650ee1-6590-54f3-8664-cba2be07fbf4",
+      "4ce10ef2-beda-568a-bcfb-9fb7407aef54",
+      "50f1c84d-ee47-5919-b72d-a25fbf272252",
+      "78958c6a-96a7-51e8-989e-fb7ddcf1e673"
+    ],
+    "motivo": "Los avisos de esta Canela comparten el teléfono, la edad y la falta de dientes. El nuevo aviso reproduce la búsqueda de la poodle pequeña en el sector Barcelona."
+  },
+  {
+    "ids": [
+      "392a7516-7370-5d28-b119-85209c6c3280",
+      "c92cbead-c094-5edd-975c-308eadc03f6c",
+      "f2a05a66-333d-5290-8325-b9c724e26649"
+    ],
+    "motivo": "Reproducen el mismo afiche de Kiara, con la perrita de pelo claro vestida de rosa y sostenida frente a la misma reja."
+  },
+  {
+    "ids": [
+      "4a9eef9e-5a94-5331-a584-96bda5f307a9",
+      "bcb9f7c3-d6f5-52e3-bf31-35148613545e"
+    ],
+    "motivo": "Coinciden el contacto y el relato del avistamiento en Tres Poniente. Las fotos muestran a Lola con las mismas marcas oscuras en el hocico y orejas."
+  },
+  {
+    "ids": [
+      "3d5e6e83-d9b4-5d6c-91cc-e90418d1bd9c",
+      "ea8b464b-a11b-507a-b4ca-7eba85be003c"
+    ],
+    "motivo": "El mismo aviso de Choclo comparte contacto, marcas anaranjadas y blancas, Villa El Abrazo y la referencia de hace tres días."
+  },
+  {
+    "ids": [
+      "04ed5223-24b0-59f3-b720-88d654719a3c",
+      "7a6e7b2b-8388-58eb-8fa0-114ed6ac7348",
+      "9f188576-f8a0-5d49-906a-7c10a9f7ad4e"
+    ],
+    "motivo": "Las publicaciones describen al mismo Oreo, negro con mancha blanca en el pecho, extraviado cerca de El Descanso y Longitudinal a las 22:20. Las dos versiones con foto muestran el mismo perro junto al portón."
+  },
+  {
+    "ids": [
+      "b4e48af3-c40f-5063-94da-d3b53ff53286",
+      "e06f1171-c7ff-56d6-af1b-fca578ebdb74"
+    ],
+    "motivo": "Los avistamientos muestran al mismo perro negro en el mismo portón de madera y sobre el mismo pavimento, con el mismo texto de búsqueda."
+  },
+  {
+    "ids": [
+      "750d3268-8bf3-5212-84e6-ab7fb2009143",
+      "dad88f31-7ca2-5d5e-b410-d2be0c17f608"
+    ],
+    "motivo": "El segundo aviso dice que vuelve a reportar al gato, ubicado en el mismo árbol frente a su casa. Las fotos conservan el pelaje atigrado, pecho blanco y ubicación en el tronco."
+  },
+  {
+    "ids": [
+      "0b18af9d-98f1-56f5-a99c-7b711bea6f59",
+      "2d2690c6-fc4f-5299-8e44-c915abb68c5c",
+      "ca2d603e-f22e-5f45-ae81-9269b3594240"
+    ],
+    "motivo": "Las fotos muestran al mismo perro crema de hocico canoso y pelo liso en las orejas, con la misma prenda roja y en el mismo punto durante doce minutos."
   }
 ]
